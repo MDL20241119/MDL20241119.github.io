@@ -4,9 +4,11 @@
   const links = [...nav.querySelectorAll('a')], panels = [...document.querySelectorAll('[data-oa-panel]')];
   function apply() {
     const id = location.hash.slice(1);
-    const canonical = ['recent'].includes(id) ? 'citywide' : ['weekday','observed','reports'].includes(id) ? 'previous' : id;
+    const canonical = ['recent','mode-share','city-policy','time-gaps','districts','next-check'].includes(id) ? 'citywide' : ['weekday','observed','reports','prefecture-archive'].includes(id) ? 'previous' : id;
     const active = panels.find(x => x.id === canonical)?.id || 'citywide';
     for (const p of panels) p.hidden = p.id !== active;
+    if (id === 'weekday') document.querySelector('#prefecture-archive').open = true;
+    if (id && id !== active && document.getElementById(id)) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     for (const l of links) if (l.hash === '#'+active) l.setAttribute('aria-current','location'); else l.removeAttribute('aria-current');
   }
   nav.addEventListener('click', e => {

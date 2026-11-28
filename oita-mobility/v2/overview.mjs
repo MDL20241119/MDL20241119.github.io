@@ -1,8 +1,11 @@
 const q = new URLSearchParams(location.search);
 const city = /^44\d{3}$/.test(q.get('city') ?? '') ? q.get('city') : '44201';
-const mapURL = code => 'atlas.html?city='+encodeURIComponent(code)+'#atlas-time-gaps';
+const mapURL = code => '/oita-mobility/?view=trip&city='+encodeURIComponent(/^44\d{3}$/.test(code) ? code : city);
 if(document.documentElement.classList.contains('atlas-detail-mode')){
-  document.querySelector('#detail-back').href=mapURL(city);
+  const back = document.querySelector('#detail-back');
+  const chooser = document.querySelector('#city');
+  back.href = mapURL(city);
+  chooser?.addEventListener('change', () => { back.href = mapURL(chooser.value); });
   import('./atlas.mjs?v=atlas301128');
 }else{
   const frame=document.querySelector('#overview-frame');
