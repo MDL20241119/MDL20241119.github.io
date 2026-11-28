@@ -75,7 +75,7 @@
     for(const tab of shell.querySelectorAll('[data-atlas-tab]')){
       tab.toggleAttribute('aria-current',tab.dataset.atlasTab===s.group);
       if(tab.hasAttribute('aria-current'))tab.setAttribute('aria-current','true');
-      tab.href=scoped(groups[tab.dataset.atlasTab][1],city);
+      if(!tab.hasAttribute('data-story-entry'))tab.href=scoped(groups[tab.dataset.atlasTab][1],city);
     }
     for(const m of menu){m.el.href=scoped(m.href,city);
       if(m.href===s.key&&m.key===s.group)m.el.setAttribute('aria-current','location');else m.el.removeAttribute('aria-current');
