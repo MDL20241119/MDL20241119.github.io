@@ -31,7 +31,15 @@ function updateLinks(){
  for(const a of document.querySelectorAll('[data-city-link]')){
   const u=new URL(a.href);u.searchParams.set('city',city);a.href=u.href;
  }
+ for(const a of document.querySelectorAll('[data-story-entry]')){
+  const u=new URL(a.href);u.searchParams.set('city',city);
+  u.searchParams.set('backView',showTour?'tour':mode==='map'?'map':'trip');
+  const d=(mode==='map'?travelDate:$('#date')?.value)||page().u.searchParams.get('journeyDate');
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d||''))u.searchParams.set('journeyDate',d);else u.searchParams.delete('journeyDate');
+  a.href=u.href;
+ }
 }
+document.addEventListener('change',e=>{if(e.target.id==='date')updateLinks();});
 function syncCity(code){
  if(!/^44\d{3}$/.test(code??''))return;
  city=code;
@@ -106,7 +114,7 @@ window.addEventListener('popstate',()=>render());
 render(true);
 </script><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=neo-font6"><script defer src="/oita-mobility/nav/shell.js?v=action9"></script></head><body class="atlas30"><a class="skip" href="#main">本文へ移動</a><header class="atlas-shell" data-atlas-group="map" data-atlas-label="行って帰れる？" data-atlas-label-url=""><div class="atlas-shell__row">
 <a class="atlas-shell__brand" href="/oita-mobility/" aria-label="大分市の交通空白マップの入口">交通空白マップ</a>
-<nav class="atlas-shell__tabs" aria-label="アトラスの大項目"><a href="/oita-mobility/" data-atlas-tab="map" aria-current="true">地図</a><a href="/oita-mobility/overview.html" data-atlas-tab="data">改善を考える</a></nav>
+<nav class="atlas-shell__tabs" aria-label="アトラスの大項目"><a href="/oita-mobility/" data-atlas-tab="map" aria-current="true">地図</a><a href="/oita-mobility/overview.html" data-atlas-tab="data" data-story-entry>改善を考える</a></nav>
 <details class="atlas-shell__directory"><summary>全体<span class="atlas-shell__arrow" aria-hidden="true">⌄</span></summary>
 <div class="atlas-shell__panel" aria-label="アトラス全体の構成"><noscript><a href="/oita-mobility/tools.html">全体の目次・資料</a></noscript></div></details>
 </div><nav class="atlas-shell__crumb" aria-label="現在地"><a href="/oita-mobility/">大分市</a><span aria-hidden="true">›</span><a href="/oita-mobility/" data-atlas-parent>地図</a><span aria-hidden="true" data-atlas-separator>›</span><b aria-current="location" data-atlas-current>行って帰れる？</b></nav></header>
@@ -187,7 +195,7 @@ render(true);
 <details class="start-advanced" id="atlas-toc">
   <summary>改善を考える</summary>
   <div class="start-tool-grid">
-    <a href="overview.html" data-city-link><b>現状分析</b><span>市の計画・交通分担率と、地域ごとの課題を読む。</span></a>
+    <a href="overview.html" data-city-link data-story-entry><b>現状分析</b><span>市の計画・交通分担率と、地域ごとの課題を読む。</span></a>
     <a href="atlas.html?view=detail&amp;city=44201#city-form" data-city-link><b>地域別の詳しい分析</b><span>停留所まで歩けるかと、用事を済ませて帰れるかを別々に確認。</span></a>
     <a href="transport-gaps.html?city=44201#time-gaps" data-city-link><b>交通空白の判定を詳しく見る</b><span>距離や便数を変え、送迎など地域にある移動手段を確認。</span></a>
     <a href="policy.html?city=44201" data-city-link><b>改善案を比べる</b><span>バスの増便・時刻変更を試算。ほかの手段は仮定と費用を入力して比較。</span></a>
