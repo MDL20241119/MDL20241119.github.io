@@ -6,8 +6,8 @@
   <meta name="description" content="大分の交通データを使った公開デモ。本番開発のご相談はモビリティデザインラボへ。自治体ごとに停留所距離・運行本数・目的地への往復条件を設定し、大分県の交通空白候補と地域の輸送資源を地図で確認。">
   <title>公開デモ｜交通空白と地域の輸送資源｜大分 交通データ</title>
   <link rel="icon" href="assets/favicon.svg?v=10"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="access/map.css"><link rel="stylesheet" href="gaps/gaps.css?v=20261128-atlas30">
-  <script defer src="assets/leaflet.js"></script><script type="module" src="gaps/app.mjs?v=atlas-nav3"></script>
-<link rel="stylesheet" href="assets/atlas-design.css?v=9"><script type="module" src="assets/atlas-ui.mjs?v=7"></script><link rel="stylesheet" href="assets/neo-swiss.css?v=10"><link rel="stylesheet" href="catalog/integration.css?v=1"><link rel="stylesheet" href="v2/atlas-30.css?v=1"><style>#gap-legend .legend-extra{border-inline-start:1px solid #b9b2a9;padding-inline-start:8px;font-weight:600}</style><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=neo-font6"><script defer src="/oita-mobility/nav/shell.js?v=action9"></script></head>
+  <script defer src="assets/leaflet.js"></script><script type="module" src="gaps/app.mjs?v=flow1"></script>
+<link rel="stylesheet" href="assets/atlas-design.css?v=9"><script type="module" src="assets/atlas-ui.mjs?v=7"></script><link rel="stylesheet" href="assets/neo-swiss.css?v=10"><link rel="stylesheet" href="catalog/integration.css?v=1"><link rel="stylesheet" href="v2/atlas-30.css?v=1"><link rel="stylesheet" href="gaps/hour-example.css?v=flow1"><style>#gap-legend .legend-extra{border-inline-start:1px solid #b9b2a9;padding-inline-start:8px;font-weight:600}</style><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=neo-font6"><script defer src="/oita-mobility/nav/shell.js?v=action9"></script></head>
 <body class="atlas page-gaps">
 <a class="skip" href="#main">地図と条件へ</a>
 <header class="atlas-shell" data-atlas-group="map" data-atlas-label="この時間の交通の詳細" data-atlas-label-url="/oita-mobility/"><div class="atlas-shell__row">
@@ -22,7 +22,7 @@
   <div class="screen-jumps"><button data-ui-jump="#gap-controls" data-ui-tab="criteria" disabled>判定条件を変える</button><button data-ui-jump="#gap-controls" data-ui-tab="resources" disabled>地域の送迎を見る</button></div><div class="workspace">
     <section class="map-column" aria-label="交通空白マップ">
       <div class="time-gap-panel" id="time-gaps" aria-label="時間帯別の交通空白">
-        <div class="time-gap-head"><h2>時間帯で見る交通空白</h2><details class="time-gap-settings"><summary>判定日・バス停と駅までの距離</summary><div class="time-gap-filters"><label>判定日<input id="quick-date" type="date"></label><label>バス停までの目安<select id="quick-walk"><option value="250">5分相当（直線250m）</option><option value="500" selected>10分相当（直線500m）</option><option value="750">15分相当（直線750m）</option></select></label><label>駅までの目安<select id="quick-rail"><option value="800" selected>800m（都市機能の拠点）</option><option value="1000">1km（居住推奨区域）</option></select></label></div></details></div>
+        <div class="time-gap-head"><h2>時間帯で見る交通空白</h2><details class="time-gap-settings"><summary>調べる日・乗り場までの距離</summary><div class="time-gap-filters"><label>調べる日<input id="quick-date" type="date"></label><label>バス停までの目安<select id="quick-walk"><option value="250">5分相当（直線250m）</option><option value="500" selected>10分相当（直線500m）</option><option value="750">15分相当（直線750m）</option></select></label><label>駅までの目安<select id="quick-rail"><option value="800" selected>800m（都市機能の拠点）</option><option value="1000">1km（居住推奨区域）</option></select></label></div></details></div>
         <div class="time-gap-tabs" role="group" aria-label="地図を時間帯で切り替える">
           <button type="button" data-gap-band="morning" aria-pressed="false" disabled>朝<span>06–09時</span></button>
           <button type="button" data-gap-band="daytime" aria-pressed="false" disabled>昼<span>09–16時</span></button>
@@ -42,16 +42,28 @@
         <div id="gap-legend" class="legend"><span><i style="--dot:#c53635"></i>空白候補：設定条件に該当</span><span><i style="--dot:#237b92"></i>空白条件に非該当</span><span><i style="--dot:#788491"></i>データ不足・未計算</span><span><i style="--dot:#c38918"></i>輸送資源の拠点</span></div>
         <p id="overlay-notice" class="overlay-notice" role="status"></p><div id="map-tip" class="map-tip">区域を押すと、距離・便数と該当した理由が確認できます。</div>
       </div>
+      <section class="hour-example" id="hour-example" hidden aria-labelledby="hour-example-title">
+<p class="hour-example-kicker">地図の見方 / 大分市・2026年11月28日（土）の例</p>
+<h2 id="hour-example-title">時間を変えると、乗れる場所が変わる。</h2>
+<p class="hour-example-compare"><strong>538</strong> 区域（16時台） <span aria-hidden="true">→</span> <strong>281</strong> 区域（21時台）</p>
+<p id="hour-example-status">集計例です。今の地図が別の条件なら、下のボタンで事例の条件に切り替えられます。</p>
+<button id="hour-example-open" type="button" class="button compact">この日の条件で地図を見る</button>
+<div id="hour-example-bars" class="hour-example-bars" role="group" aria-label="6時台から21時台の区域数"></div>
+<p id="hour-example-read" aria-live="polite">16時台：バス519区域 ＋ JRのみ19区域 ＝ 538区域</p>
+<p class="hour-example-key"><span>バスに乗れる区域</span><span>JRにだけ乗れる区域</span></p>
+<details><summary>何を数えた？</summary><p>居住人口がある1,088区域（約500m四方）のうち、バス停から直線500m・駅から直線800mを目安に、その時間に収録されたバスかJRに乗れる区域を数えました。両方ある区域はバスに含め、重複はありません。住民の人数、目的地への往復、グリスロ・ふれあい交通などの利用可否を示すものではありません。</p></details>
+<p><a href="#map">地図に戻る ↑</a>　 <a href="/oita-mobility/overview.html#districts" target="_top">大分市の地域別の課題を読む ↗</a></p>
+<script type="application/json" id="hour-example-data">[[250,62],[482,33],[447,30],[496,33],[470,31],[450,37],[515,22],[443,42],[480,27],[510,24],[519,19],[410,38],[504,26],[377,39],[307,65],[203,78]]</script></section>
       <div class="time-gap-meta"><p id="time-gap-note">バスの運行と、バス停・駅までの距離で色分け。列車の時刻は未判定。</p>
-        <details><summary>基準とデータの読み方</summary><p>直線500mは大分市の立地適正化計画のバス停徒歩圏（徒歩10分の目安）。5分・15分相当は同じ換算で比較するための仮の条件です。大分市は立地適正化計画で、都市機能の拠点には駅800mを目安、居住推奨区域には駅1kmを基本としています。この地図は初期値を800mとし、1kmにも切り替えられます。国の統一指定ではありません。国交省は距離だけでなく、便数、移動の目的や時間帯、坂道、予約型交通なども見て自治体が判断する考え方です。実際の道路・坂・横断歩道は未反映です。駅の距離に加え、選んだ日・時間に発車する列車の確認結果がある場所のみ、別の色で示します。目的地への往復や乗継を保証しません。バス便ありは目的地への到着・帰宅を保証しません。タクシー・未収録の乗合交通は含みません。バス線は公開GTFSに経路形状があるもの。線は時間帯を問わず表示します。<a href="https://www.city.oita.oita.jp/o169/documents/ooitasirittitekiseikakeikaku.pdf">大分市の計画</a> ／ <a href="https://www.mlit.go.jp/sogoseisaku/transport/content/001973970.pdf">国交省の考え方</a> ／ <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html">鉄道駅の出典</a></p></details></div>
+        <details><summary>この地図の見方とデータ</summary><p>直線500mは大分市の立地適正化計画のバス停徒歩圏（徒歩10分の目安）。5分・15分相当は同じ換算で比較するための仮の条件です。大分市は立地適正化計画で、都市機能の拠点には駅800mを目安、居住推奨区域には駅1kmを基本としています。この地図は初期値を800mとし、1kmにも切り替えられます。国の統一指定ではありません。国交省は距離だけでなく、便数、移動の目的や時間帯、坂道、予約型交通なども見て自治体が判断する考え方です。実際の道路・坂・横断歩道は未反映です。駅の距離に加え、選んだ日・時間に発車する列車の確認結果がある場所のみ、別の色で示します。目的地への往復や乗継を保証しません。バス便ありは目的地への到着・帰宅を保証しません。タクシー・未収録の乗合交通は含みません。バス線は公開GTFSに経路形状があるもの。線は時間帯を問わず表示します。<a href="https://www.city.oita.oita.jp/o169/documents/ooitasirittitekiseikakeikaku.pdf">大分市の計画</a> ／ <a href="https://www.mlit.go.jp/sogoseisaku/transport/content/001973970.pdf">国交省の考え方</a> ／ <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html">鉄道駅の出典</a></p></details></div>
       <div class="scope-note"><strong id="result-summary">公表されたバスデータによる一次診断</strong><p id="scope-caption">赤い区域は自治体が確認する候補です。鉄道・タクシー・未収録交通を含む、正式な交通空白の指定ではありません。</p></div>
       <div id="cell-detail" class="detail-panel"><h2>気になる区域を押してください</h2><p>区域内の代表地点で判定します。境界付近では、停留所と実際の居住地点も確認してください。</p></div>
-      <details class="gap-metrics"><summary>市全体の区域数を見る</summary><div class="metric-row" id="metrics"><div><span>交通空白候補</span><b>—</b></div><div><span>条件を満たす</span><b>—</b></div><div><span>判定できない</span><b>—</b></div></div></details>
+      <details class="gap-metrics"><summary>乗れる区域の数を見る</summary><div class="metric-row" id="metrics"><div><span>交通空白候補</span><b>—</b></div><div><span>条件を満たす</span><b>—</b></div><div><span>判定できない</span><b>—</b></div></div></details>
     </section>
     <aside class="control-panel" id="gap-controls">
       <nav class="panel-tabs" aria-label="設定と資源"><button data-tab="criteria" class="active" aria-pressed="true">判定条件</button><button data-tab="resources" aria-pressed="false">地域の送迎</button></nav>
       <section id="panel-criteria">
-        <div class="panel-heading"><h2>この自治体の条件</h2><span id="saved-label" class="small-note">未保存</span></div><p id="profile-state" role="status">初期条件は検討用です</p><div class="run-bar"><button id="run" class="button primary wide">この条件で地図を更新</button><button id="cancel" class="button wide" hidden>計算を中止</button><progress id="progress" max="100" value="0" hidden></progress><p id="status" class="help" role="status"></p></div>
+        <div class="panel-heading"><h2>地図に使う条件</h2><span id="saved-label" class="small-note">未保存</span></div><p id="profile-state" role="status">初期条件は検討用です</p><div class="run-bar"><button id="run" class="button primary wide">この条件で地図を更新</button><button id="cancel" class="button wide" hidden>計算を中止</button><progress id="progress" max="100" value="0" hidden></progress><p id="status" class="help" role="status"></p></div>
         <p class="help">初期値は例です。自治体の計画・実情に合わせて設定してください。</p>
         <label>条件の名前<input id="profile-name" value="検討用の初期条件" maxlength="80"></label>
         <div class="fields"><label>判定する日<input id="date" type="date" value="2026-09-09"></label><label>条件の組み合わせ<select id="combine"><option value="any">どれか1つが不足</option><option value="all">すべてが不足</option></select></label></div>

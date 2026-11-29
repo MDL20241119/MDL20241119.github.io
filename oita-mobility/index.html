@@ -69,7 +69,7 @@ function render(initial=false){
  $('#tourism').hidden=mode!=='trip'&&state.hash!=='tourism';
  if(mode==='map'){
   const tourMode=state.u.searchParams.get('points')==='tourism';
-  if(frameCity!==city){frameCity=city;const q=new URLSearchParams({embed:'atlas',layout:'3',v:'atlas-nav3',city});if(tourMode)q.set('points','tourism');const d=state.u.searchParams.get('journeyDate');if(d)q.set('journeyDate',d);frame.src='transport-gaps.html?'+q;}
+  if(frameCity!==city){frameCity=city;const q=new URLSearchParams({embed:'atlas',layout:'3',v:'flow1',city});if(tourMode)q.set('points','tourism');const d=state.u.searchParams.get('journeyDate');if(d)q.set('journeyDate',d);frame.src='transport-gaps.html?'+q;}
   else if(frame.contentDocument?.querySelector('#main')){const doc=frame.contentDocument;doc.dispatchEvent(new CustomEvent('atlas:tourism',{detail:{enabled:tourMode}}));watchFrame();}
  }else{
   if(state.hash==='opportunity-section')$('.trip-extras').open=true;
@@ -195,9 +195,9 @@ render(true);
 <details class="start-advanced" id="atlas-toc">
   <summary>改善を考える</summary>
   <div class="start-tool-grid">
-    <a href="overview.html" data-city-link data-story-entry><b>現状分析</b><span>市の計画・交通分担率と、地域ごとの課題を読む。</span></a>
-    <a href="atlas.html?view=detail&amp;city=44201#city-form" data-city-link><b>地域別の詳しい分析</b><span>停留所まで歩けるかと、用事を済ませて帰れるかを別々に確認。</span></a>
-    <a href="transport-gaps.html?city=44201#time-gaps" data-city-link><b>交通空白の判定を詳しく見る</b><span>距離や便数を変え、送迎など地域にある移動手段を確認。</span></a>
+    <a href="overview.html" data-city-link data-story-entry><b>現状分析</b><span>佐賀関や富士見が丘などの事例から、移動の課題を知る。</span></a>
+    <a href="atlas.html?view=detail&amp;city=44201#city-form" data-city-link><b>地域別の詳しい分析</b><span>乗り場まで行けるか。用事を済ませて帰れるか。</span></a>
+    <a href="transport-gaps.html?city=44201#time-gaps" data-city-link><b>乗り場や便が足りない場所を見る</b><span>距離や便数を変え、送迎など地域にある移動手段を確認。</span></a>
     <a href="policy.html?city=44201" data-city-link><b>改善案を比べる</b><span>バスの増便・時刻変更を試算。ほかの手段は仮定と費用を入力して比較。</span></a>
     <a href="ridership.html"><b>実際の乗降データを確認する</b><span>集計CSVを読み込み、停留所・便ごとの利用や出発地と到着地の組を分析。</span></a>
   </div>

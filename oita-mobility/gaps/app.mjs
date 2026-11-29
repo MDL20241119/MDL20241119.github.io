@@ -25,7 +25,7 @@ if(embedded){
     $('#map-toolbar-caption')?.remove();
     $('#fit-city').textContent='全体';
     $('#gap-play').textContent='▶ 再生';
-    $('#time-gap-note').textContent='時間帯を選ぶと、近くに乗れるバスがあるか変わります。';
+    $('#time-gap-note').textContent='時間を選ぶと、近くで乗れるバス・列車があるかを確認できます。';
     $('#map-tip').textContent='地図を押すと、この場所の状況がわかります。';
   }
 }
@@ -33,7 +33,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('ja-JP',{maximumFractionDigits:d}):'未確認';
 const clock=v=>Number.isFinite(v)?`${String(Math.floor(v/3600)).padStart(2,'0')}:${String(Math.floor(v/60)%60).padStart(2,'0')}`:'—';
 const colors={railConfirmed:'#20734e',fail:'#c53635',far:'#92531b',noTrips:'#ad2457',railPending:'#64449a',pass:'#237b92',unknown:'#788491'};
-const bandTitles={pass:'この時間に乗れるバスあり',railConfirmed:'この時間に列車あり（個別確認）',railPending:'駅は近い・列車は未判定',noTrips:'近くに乗り場あり・この時間の収録便なし',far:'バス停も駅も遠い',unknown:'この場所は未判定'};
+const bandTitles={pass:'この時間に乗れるバスがある',railConfirmed:'この時間に乗れる列車がある',railPending:'駅は近いが、列車は未確認',noTrips:'乗り場は近いが、確認した便がない',far:'バス停も駅も遠い',unknown:'データ不足で確認できない'};
 const originalLegend=$('#gap-legend').innerHTML;
 const railRange=()=>$('#quick-rail')?.value==='1000'?1000:RAIL_REFERENCE_M;
 const activeBand=()=>timeBandKey(applied?.profile);
@@ -54,6 +54,49 @@ let quickPopup=null, quickPoint=null;
 let playing=false,playTimer=null,animateToken=0,selectMarker=null;
 let activeRun=null, queuedFrame=null;
 const requestedBand=()=>timeBandKey(queuedFrame??activeRun??applied?.profile);
+const EXAMPLE_DAY='2026-11-28';
+let exampleBars=[], exampleRows=[], lastExampleHour=16;
+function exampleMatches(p){
+ if(!p||cityCode!=='44201'||p.date!==EXAMPLE_DAY||p.resolution!==500||!p.populatedOnly||Number($('#quick-walk').value)!==500||railRange()!==800)return false;
+ const files=standardFiles();return files.length===p.files.length&&files.every(f=>p.files.includes(f));
+}
+function paintHourExample(p=queuedFrame??activeRun??applied?.profile,band=requestedBand()){
+ if(!exampleBars.length)return;
+ const section=$('#hour-example');
+ section.hidden=Boolean(tourismWanted);
+ const matches=exampleMatches(p)&&Boolean(band)&&(!dirty||busy);
+ const hour=gapHour(band);
+ if(matches&&hour!==null)lastExampleHour=hour;
+ if(!matches)lastExampleHour=16;
+ for(const [i,button] of exampleBars.entries()){
+   button.disabled=!matches;
+   button.setAttribute('aria-pressed',String(matches&&lastExampleHour===i+6));
+ }
+ $('#hour-example-open').hidden=matches;
+ $('#hour-example-status').textContent=matches?'棒を押すと、地図も同じ時間に切り替わります。数字はこの日の集計例です。':'いまの地図とは条件が違います。この日の大分市の条件に切り替えると、棒から時刻を選べます。';
+ const [bus,rail]=exampleRows[lastExampleHour-6];
+ $('#hour-example-read').textContent=lastExampleHour+'時台：バス'+bus+'区域 ＋ JRのみ'+rail+'区域 ＝ '+(bus+rail)+'区域';
+}
+function initHourExample(){
+ if(!layout3)return;
+ const host=$('#hour-example-bars');
+ exampleRows=JSON.parse($('#hour-example-data').textContent);
+ const max=Math.max(...exampleRows.map(([bus,rail])=>bus+rail));
+ exampleBars=exampleRows.map(([bus,rail],i)=>{
+  const h=i+6,b=document.createElement('button'), stack=document.createElement('span'),label=document.createElement('span');
+  b.type='button';b.setAttribute('aria-label',h+'時台、'+(bus+rail)+'区域');
+  stack.className='hour-example-stack';stack.setAttribute('aria-hidden','true');stack.style.setProperty('--size',100*(bus+rail)/max+'%');
+  for(const [k,n] of [['bus',bus],['rail',rail]]){const part=document.createElement('i');part.className=k;part.style.flexGrow=String(n);stack.append(part);}
+  label.textContent=h+'時';b.append(stack,label);
+  b.addEventListener('click',guard(async()=>{if(b.disabled)return;stopPlayback();await chooseFrame(hourKey(h));}));host.append(b);return b;
+ });
+ $('#hour-example-open').addEventListener('click',guard(async()=>{
+   $('#quick-walk').value='500';$('#quick-rail').value='800';
+   const baseline=dayBandProfile({...defaultProfile('44201',standardFiles()),date:EXAMPLE_DAY},hourKey(16),500);
+   await switchCity('44201',true,baseline);
+ }));
+ paintHourExample();
+}
 function refreshTimeControls(message){
  const profile=queuedFrame??activeRun??applied?.profile;
  const band=requestedBand(), b=gapWindow(band);
@@ -62,6 +105,7 @@ function refreshTimeControls(message){
  const status=$('#quick-status'), condition=b?b.label+' '+b.start+'–'+b.end:'';
  status.textContent=message??(busy&&profile?`${profile.date} ${condition} を判定中…`:'');
  status.hidden=!status.textContent;
+ paintHourExample(profile,band);
 }
 const kinds={school:'学校・大学・教習所',medical:'病院送迎',welfare:'福祉・介護',commercial:'商業・企業',tourism:'観光・ホテル',community:'地域交通'};
 const marks={school:'学',medical:'医',welfare:'福',commercial:'商',tourism:'宿',community:'地'};
@@ -275,6 +319,7 @@ let tourismLayer,tourismRows,tourismWanted=urlParams.get('points')==='tourism';
 async function showTourism(enabled){
  if(!layout3)return;
  tourismWanted=enabled;
+ paintHourExample();
  if(!map)return;
  if(!enabled){tourismLayer?.remove();$('#atlas-tourism-note')?.remove();return;}
  const note=$('#atlas-tourism-note')??Object.assign(document.createElement('p'),{id:'atlas-tourism-note',className:'atlas-tourism-note'});
@@ -382,7 +427,7 @@ async function init(){
   for(const id of ['show-rail','show-resources'])on('#'+id,'change',refresh);
   on('#quick-rail','change',()=>{animateToken++;renderRail();for(const [id,layer] of layers)layer.setStyle(cellStyle(mapState(results.get(id),id)));refresh();});
   on('#quick-date','change',e=>{stopPlayback();if(!e.target.value)return;const key=requestedBand();$('#date').value=e.target.value;return key?chooseFrame(key):invalidate();});
-  $('#sources').innerHTML=sourceHTML();const firstRun=switchCity(cityCode,true,shared);if(layout3&&tourismWanted)showTourism(true);await firstRun;
+  initHourExample();$('#sources').innerHTML=sourceHTML();const firstRun=switchCity(cityCode,true,shared);if(layout3&&tourismWanted)showTourism(true);await firstRun;
   const sharedDate=urlParams.get('journeyDate');
   if(layout3&&/^\d{4}-\d{2}-\d{2}$/.test(sharedDate||'')&&$('#quick-date').value!==sharedDate){$('#quick-date').value=sharedDate;$('#quick-date').dispatchEvent(new Event('change'));}
   if(location.hash==='#resources')setTab('resources');document.documentElement.dataset.atlasReady='true';document.dispatchEvent(new Event('atlas:ready'));

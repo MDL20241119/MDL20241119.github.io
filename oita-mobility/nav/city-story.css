@@ -29,3 +29,5 @@ html:has(body.city-story .atlas-shell){scroll-padding-top:140px}
 .story-pilot-takeaway{border-left:3px solid var(--story-lime);padding:.4rem 1rem;margin:1.5rem 0}
 .story-reveal .story-pilot-head strong{animation:pilot-in .55s both}@keyframes pilot-in{from{transform:translateY(.18em);opacity:.45}to{transform:translateY(0);opacity:1}}
 @media(max-width:680px){html:has(body.city-story .atlas-shell){scroll-padding-top:182px}.story-pilot-grid{grid-template-columns:1fr}}
+
+.city-story .story-questions b{font-size:clamp(26px,5vw,66px)}.city-story .story-questions span{font-size:clamp(12px,2vw,21px);color:var(--story-ink);font-weight:900}.city-story .story-questions a{justify-content:flex-start}
