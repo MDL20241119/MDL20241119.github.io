@@ -27,6 +27,34 @@
 #commute-flows .commute-table :is(th,td):first-child{text-align:left}
 @media(max-width:580px){#commute-flows .commute-stats{grid-template-columns:minmax(0,1fr)}#commute-flows .commute-stats article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}#commute-flows .commute-stats article>p{margin:0}#commute-flows .commute-stats strong{margin:0;font-size:1.65rem}}
 @media(prefers-reduced-motion:no-preference){#commute-flows .commute-chart li i:after{animation:commute-grow .45s ease-out both;transform-origin:left}@keyframes commute-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+
+.trial-tabs{margin:.85rem 0 1.75rem}
+.trial-block{padding:1.2rem 0 1.6rem;border-block-start:1px solid #42534e;scroll-margin-top:8rem}
+.trial-block>h3{font-size:clamp(1.4rem,4vw,2.7rem);line-height:1.25;margin:.35rem 0 .8rem}
+.trial-block h4{font-size:clamp(1.05rem,2.2vw,1.45rem);line-height:1.35;margin:.2rem 0 .5rem}
+.trial-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem;margin:1rem 0}
+.trial-visuals figure{margin:0;max-width:38rem;min-width:0;width:100%}
+.trial-visuals img,.trial-visuals iframe{width:100%;height:auto;aspect-ratio:16/9;display:block;border:1px solid #42534e;border-radius:8px;background:#131e19}
+.trial-visuals img{object-fit:contain}
+.trial-visuals figcaption{color:#a9bbb0;font-size:.79rem;margin-top:.3rem}
+.trial-list{display:grid;gap:.75rem;margin:.75rem 0}
+.trial-item{padding:clamp(.75rem,2vw,1.4rem);border:1px solid #41594d;border-radius:9px;min-width:0;background:#111a17}
+.trial-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:start}
+.trial-item .trial-date{color:#bdf87a;font-weight:750;font-size:.82rem;margin:0;font-variant-numeric:tabular-nums}
+.trial-item p{margin:.42rem 0}
+.trial-riders{color:#bdf87a;text-align:right;line-height:1.05;white-space:nowrap}
+.trial-riders strong{font-variant-numeric:tabular-nums;font-size:clamp(1.18rem,4vw,2.5rem)}
+.trial-riders small{display:block;color:#a9bbb0;font-size:.68rem;margin-top:.24rem}
+.trial-item .trial-sources{padding:.28rem 0;margin:.3rem 0;border:0;background:transparent;font-size:.82rem}
+.trial-sources div{display:flex;flex-wrap:wrap;gap:.15rem .75rem;padding:.28rem 0;overflow-wrap:anywhere}
+.trial-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.4rem;margin:.75rem 0}
+.trial-stats div{padding:.45rem .6rem;background:#182624;border-radius:5px}
+.trial-stats strong,.trial-stats span{display:block}
+.trial-stats strong{font-size:clamp(1.13rem,2.2vw,1.85rem);color:#bdf87a;line-height:1.2}
+.trial-stats span{color:#a9bbb0;font-size:.79rem}
+.trial-insight{padding:.85rem 1rem;border-left:3px solid #bdf87a;background:#121d19;margin:1rem 0 0}
+.trial-insight p{margin:.4rem 0}
+
 </style></head>
 <body class="city-story"><a class="skip" href="#main">本文へスキップ</a><div id="story-progress" aria-hidden="true"></div><header class="atlas-shell" data-atlas-group="data" data-atlas-active="data" data-atlas-label="現状分析" data-atlas-label-url="/oita-mobility/overview.html"><div class="atlas-shell__row">
 <a class="atlas-shell__brand" href="/oita-mobility/">交通空白マップ</a>
@@ -78,16 +106,42 @@
 </section>
 <section class="oa-chapter oa-city-card oa-history" id="next-check">
 <p class="oa-kicker">05 / 大分市で試したこと｜約10年</p><h2>何を試して、何が分かった？</h2>
-<p>自動運転だけでなく、循環バス、グリスロ、予約して乗る乗合交通、シェアサイクル、駅・港の接続まで。<strong>試したこと・結果・その後</strong>を分けて読みます。</p>
+<p>自動運転や空の移動に加え、循環バス、グリスロ、予約して乗る乗合交通、シェアサイクル、駅・港の接続まで。<strong>試したこと・結果・その後</strong>を分けて読みます。</p>
 <div class="story-keyline" aria-label="実証のその後の例"><span>事業化に至らず <b>地域内循環バス</b></span><span>本格運行へ <b>グリスロ3地域</b></span><span>結果待ち <b>区域運行型の乗合</b></span></div><div class="oa-grid"><article><p>自動運転の実験運行</p><strong>7<small>回</small></strong><p>2017～2021年度。大分市の集計。</p></article><article><p>自動運転の延べ乗車</p><strong>6,296<small>人</small></strong><p>7回の合計。同じ方の複数回利用を含みます。</p></article></div>
 <p class="oa-note"><a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/05_giji2.pdf#page=24">大分市・令和8年度の進捗資料（印刷22頁） ↗</a>。試乗者数は、定期運行の需要や採算を示すものではありません。</p>
-<details><summary>自動運転の7回を見る｜2017～2021年度</summary><ol><li><p class="oa-history-date">2017年8月</p><h3>うみたまご ↔ 田ノ浦ビーチ</h3><p>西部海岸の約1km。低速のロボットシャトルを導入し、5日間に延べ698人が乗車。</p><a href="https://www.city.oita.oita.jp/o032/shisejoho/kekakuzaise/documents/h29jyuutennjijyounoseika.pdf">市・平成29年度成果 ↗</a></li>
-<li><p class="oa-history-date">2018年10月</p><h3>大分駅 ↔ 大友氏館跡</h3><p>鉄道残存敷を含む約1.2kmを低速電動バスで運行。延べ2,314人が利用。</p><a href="https://www.city.oita.oita.jp/shisejoho/kohokocho/koho/dogachannel/5ch/otanoshimidoga/jidounten.html">市・事業記録 ↗</a></li>
-<li><p class="oa-history-date">2019年9月</p><h3>大分駅 ↔ 大友氏遺跡歴史公園周辺</h3><p>群馬大学の低速電動バス eCOM-10。9月14～20日。初日と翌日以降で会場側の走行区間に違いがあります。</p><a href="https://www.pref.oita.jp/uploaded/life/2222856_3993927_misc.pdf">県・実施記録 ↗</a><a href="https://www.gunma-u.ac.jp/wp-content/uploads/2020/02/GUDAY07_72dpi.pdf">群馬大学・車両と区間 ↗</a></li>
-<li><p class="oa-history-date">2019年10月</p><h3>大分きゃんバスの旧ルート</h3><p>市・大分バス・群馬大学が、中心市街地の既存循環路線で小型路線バス（ポンチョ）を用いて実証。9月の低速電動バスと別の回です。</p><a href="https://www.gunma-u.ac.jp/wp-content/uploads/2020/02/GUDAY07_72dpi.pdf">群馬大学・実施記録 ↗</a></li>
-<li><p class="oa-history-date">2020年11月</p><h3>大分川左岸の緊急用河川敷道路</h3><p>約2.5km、信号のない限定空間で遠隔監視・操作。国交省の資料では保安要員あり。市の令和2年度実績は454人。</p><a href="https://www.mlit.go.jp/jidosha/content/001447219.pdf">国交省・実施条件 ↗</a><a href="https://www.city.oita.oita.jp/o011/shisejoho/kekakuzaise/documents/03_jimujigyouhyouka.pdf">市・454人の根拠 ↗</a></li>
-<li><p class="oa-history-date">2021年度</p><h3>佐賀関</h3><p>グリーンスローモビリティの実験運行の中で、一部区間で自動運転も実施。手動グリスロの全便が自動運転だったわけではありません。</p><a href="https://www.city.oita.oita.jp/o011/shisejoho/kekakuzaise/documents/gidai2_r6_2.pdf#page=6">市・事業評価 ↗</a><a href="https://www.mlit.go.jp/sogoseisaku/environment/content/001631197.pdf">国交省・大分市の実走一覧 ↗</a></li>
-<li><p class="oa-history-date">2022年2～3月（2021年度）</p><h3>大分いこいの道周辺</h3><p>一般公道1.4km、うち0.8kmで運転席無人の遠隔監視・操作。1月の試験走行を含め延べ900人が利用。これは無人の営業運行やレベル4導入を意味しません。</p><a href="https://www.mlit.go.jp/jidosha/content/001492438.pdf">国交省・実証記録 ↗</a></li></ol><p>市の公表集計と個別の実施記録を照合しています。試験走行やグリスロ実験と重なる区間を別件として加算していません。実施を確認できても、個別の乗車数や介入回数が確認できない回は数字を補っていません。</p></details>
+<div class="trial-tabs oa-actions"><a href="#road-trials">自動運転の7回 ↓</a><a href="#air-trials">空の実証 ↓</a></div>
+<section class="trial-block" id="road-trials" aria-labelledby="road-trials-title">
+<p class="oa-kicker">地上の実証｜2017–2021年度</p><h3 id="road-trials-title">試乗から公道の遠隔運行まで。</h3>
+<p>海岸での試乗に始まり、既存のバス路線、佐賀関の生活ルート、信号のある公道へと、試す条件を広げました。</p>
+<div class="trial-visuals">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Thinktogether_eCOM-10.jpg" loading="lazy" decoding="async" alt="2018年の自動運転実証に使われた低速電動バス。大分駅上野の森口で撮影"><figcaption>2018年・大分駅上野の森口の実証車両。写真：<a href="https://commons.wikimedia.org/wiki/File:Thinktogether_eCOM-10.jpg">Muyo</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</figcaption></figure>
+<figure><iframe src="https://www.youtube-nocookie.com/embed/LXfTmarNgLY" loading="lazy" title="大分市公式：2018年、自動運転車両実証運行" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=LXfTmarNgLY">大分市の記録映像｜大分駅から大友氏館跡へ ↗</a></figcaption></figure>
+</div>
+<details open class="trial-ledger"><summary>自動運転7回：場所・延べ乗車・検証結果</summary>
+<div class="trial-list"><article class="trial-item"><div class="trial-heading"><div><p class="trial-date">1 / 2017.08.17–21</p><h4>うみたまご ↔ 田ノ浦ビーチ</h4></div><div class="trial-riders"><strong>698</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　一般交通と分けた西部海岸の約1kmを、低速のロボットシャトルが約10分で移動。5日間、1日12往復。</p><p><b>結果と読み方</b>　回答した乗客の約8割が別府湾の景観を魅力と回答し、9割弱が運転手不在に不安を感じなかった。観光地の短距離移動への受け入れを示すが、日常利用や車と混在する道路での評価ではない。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.city.oita.oita.jp/o032/shisejoho/kekakuzaise/documents/h29jyuutennjijyounoseika.pdf">市・事業成果 ↗</a><a href="https://dena.com/jp/news/3460a/">実車の写真｜DeNA ↗</a></div></details></article>
+<article class="trial-item"><div class="trial-heading"><div><p class="trial-date">2 / 2018.10.20–28</p><h4>大分駅 ↔ 大友氏館跡</h4></div><div class="trial-riders"><strong>2,314</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　鉄道残存敷を含む約1.2kmを低速電動バスで9日間運行。</p><p><b>結果と読み方</b>　市は大きなトラブルなく終了したと報告。7回で最多の延べ乗車だが、特定の日程・経路での試乗で、継続的な有料需要を示さない。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.city.oita.oita.jp/shisejoho/kohokocho/koho/dogachannel/5ch/otanoshimidoga/jidounten.html">市・実証記録と映像 ↗</a></div></details></article>
+<article class="trial-item"><div class="trial-heading"><div><p class="trial-date">3 / 2019.09.14–20</p><h4>大分駅 ↔ 大友氏遺跡歴史公園周辺</h4></div><div class="trial-riders"><strong>1,064</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　群馬大学の低速電動バスeCOM-10。約1.2km・約10分、1日16便、乗客定員14人。初日と翌日以降で会場側の区間が異なる。</p><p><b>結果と読み方</b>　駅と催事・観光エリアを低速電動車で結ぶ運行を実施。催事時と平常時を分けた需要や、制御介入の実績は、この資料からは判断できない。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.estfukyu.jp/pdf/2019kyushu/04_oita.pdf#page=29">市・実績と写真（資料29ページ） ↗</a><a href="https://www.gunma-u.ac.jp/wp-content/uploads/2020/02/GUDAY07_72dpi.pdf">群馬大学・車両と区間 ↗</a></div></details></article>
+<article class="trial-item"><div class="trial-heading"><div><p class="trial-date">4 / 2019.10.06–14</p><h4>大分きゃんバスの旧ルート</h4></div><div class="trial-riders"><strong>577</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　大分バスが既存の約10kmの循環ルートに小型路線バスを投入。1日3便、計27便を有料運行で検証。</p><p><b>結果と読み方</b>　実験便は1便平均21.37人、通常便の前年度通年平均は9.81人。期間やラグビー大会など沿線の条件が異なるため、自動運転の効果とはいえない。安全性に特に不安がない回答は乗車前後とも約70％。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.estfukyu.jp/pdf/2019kyushu/04_oita.pdf#page=30">市・実績と写真（資料30ページ） ↗</a><a href="https://www.meti.go.jp/shingikai/mono_info_service/smart_mobility_challenge/pdf/20200422_01_s01.pdf">経産省の成果報告 ↗</a></div></details></article>
+<article class="trial-item"><div class="trial-heading"><div><p class="trial-date">5 / 2020.11</p><h4>大分川左岸の緊急用河川敷道路</h4></div><div class="trial-riders"><strong>454</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　信号のない約2.5kmの直線区間を最大15km/hで走行し、遠隔監視・操作や通信途絶時の停止を検証。車内に保安要員が同乗。</p><p><b>結果と読み方</b>　検証範囲ではヒヤリハットの報告なし。公道に範囲を広げる前に、限られた環境で遠隔操作を試した回。信号・歩行者・一般車が混在する道路の安全性とは区別する。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.mlit.go.jp/jidosha/content/001447219.pdf">国交省・走行条件と写真 ↗</a><a href="https://www.city.oita.oita.jp/o011/shisejoho/kekakuzaise/documents/03_jimujigyouhyouka.pdf">市・令和2年度の乗車実績 ↗</a></div></details></article>
+<article class="trial-item"><div class="trial-heading"><div><p class="trial-date">6 / 2021.12.17–24</p><h4>佐賀関｜病院・フェリー・市街地</h4></div><div class="trial-riders"><strong>271</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　佐賀関支所、病院、国道九四フェリー、市街地、直売所を巡る約5.8km。うち約3.2kmを自動走行。8日間、1日6便。</p><p><b>結果と読み方</b>　生活と観光の目的地を結ぶ運行を試した。一部だけが自動運転で、グリスロ全便の実績や、通院・フェリーへの接続が定着した証明ではない。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.city.wakayama.wakayama.jp/_res/projects/default_project/_page_/001/058/721/5.pdf#page=19">大分市提供の実績表（和歌山市資料・印刷92頁） ↗</a><a href="https://www.city.oita.oita.jp/o011/shisejoho/kekakuzaise/documents/gidai2_r6_2.pdf#page=6">大分市・事業評価 ↗</a></div></details></article>
+<article class="trial-item"><div class="trial-heading"><div><p class="trial-date">7 / 2022.01–03（2021年度）</p><h4>大分いこいの道周辺</h4></div><div class="trial-riders"><strong>918</strong><small>延べ乗車・人</small></div></div><p><b>試したこと</b>　公道約1.4kmのうち0.8kmで運転席に人を置かず、遠隔で監視・操作。最高15km/h、車内に保安要員が同乗。国交省資料上はレベル2。</p><p><b>結果と読み方</b>　信号や左折のある環境まで検証を広げた。検証範囲ではヒヤリハットの報告なし。延べ918人は1月29・30日の試験走行と2月25日〜3月6日の実験運行を合わせた値。国交省資料の約900人と範囲は同じ。レベル4や無人の営業運行ではない。</p><details class="trial-sources"><summary>資料を見る</summary><div><a href="https://www.mlit.go.jp/jidosha/content/001492438.pdf">国交省・車両と走行条件の写真 ↗</a><a href="https://www.city.wakayama.wakayama.jp/_res/projects/default_project/_page_/001/058/721/5.pdf#page=19">大分市提供の実績表（和歌山市資料・印刷92頁） ↗</a></div></details></article></div></details>
+<p class="oa-note">7回の内訳は<a href="https://www.city.wakayama.wakayama.jp/_res/projects/default_project/_page_/001/058/721/5.pdf#page=19">大分市提供資料（和歌山市計画・印刷92頁）</a>と個別資料を照合。延べ乗車の合計は6,296人。同じ人の複数回利用を含みます。最後の回は暦年では2022年、年度では2021年度の実施です。</p>
+<aside class="trial-insight"><h4>次に確かめたいこと</h4><p>日常の足にするなら、試乗数より「通院や買い物をして帰れる人が増えるか」を測ります。手動送迎や既存便の時刻調整とも比較し、運行できなかった便、介入の回数・理由、車内外に必要な人員と費用を同じ条件で記録すると、続けられるかが見えてきます。</p></aside>
+</section>
+<section class="trial-block" id="air-trials" aria-labelledby="air-trials-title">
+<p class="oa-kicker">空の実証｜2022–2023年</p><h3 id="air-trials-title">野津原で無人飛行。田ノ浦で2人を乗せて飛行。</h3>
+<p>いずれも一般社団法人MASCの試験飛行。機体はEHang製の電動垂直離着陸機「EH216」です。</p>
+<div class="trial-list">
+<article class="trial-item"><p class="trial-date">01 / 2022.07.13｜のつはる天空広場</p><h4>高低差のある2地点を無人で往復</h4><p>同じ広場内の約520m離れた2地点の間で無人飛行を実施。翌日は機体展示で、飛行の実績には数えません。</p><div class="oa-actions"><a href="https://www.city.oita.oita.jp/o256/evtol/testflight.html">大分市｜当日の写真と実施記録 ↗</a><a href="https://www.youtube.com/watch?v=O0LVaYbN_vw">MASC｜記録映像 ↗</a></div></article>
+<article class="trial-item"><p class="trial-date">02 / 2023.02.17｜田ノ浦ビーチ</p><h4>2人を乗せて離陸し、同じ地点に着陸</h4>
+<div class="trial-stats" aria-label="田ノ浦ビーチの飛行実証結果"><div><strong>2<small>人</small></strong><span>搭乗者</span></div><div><strong>約400<small>m</small></strong><span>飛行距離</span></div><div><strong>約3分30秒</strong><span>飛行時間</span></div><div><strong>約400<small>人</small></strong><span>見学者</span></div></div>
+<p>MASC主催、大分市協力。機上に操縦士はおらず、立入を制限した区域内を最高約30mまで上昇して飛行しました。約400人は見学者で、搭乗した人数は2人です。</p>
+<div class="trial-visuals"><figure><iframe src="https://www.youtube-nocookie.com/embed/6WzIQtHUUMw" loading="lazy" title="MASC公式：田ノ浦ビーチにおけるEH216試験飛行" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=6WzIQtHUUMw">MASCの記録映像｜田ノ浦ビーチ ↗</a></figcaption></figure></div>
+<div class="oa-actions"><a href="https://www.city.oita.oita.jp/o256/evtol/testflight202302.html">大分市｜当日の写真と結果 ↗</a></div>
+<details class="trial-sources"><summary>資料を見る</summary><div><a href="https://masc-jp.com/flight_performance/">MASC｜飛行実績 ↗</a><a href="https://ir.ehang.com/news-releases/news-release-details/eh216-aav-completes-its-japans-first-passenger-carrying-demo/">EHang｜機体と搭乗飛行（英語） ↗</a></div></details></article>
+</div>
+<aside class="trial-insight"><h4>飛行できたことと、移動サービスとして使えることは別。</h4><p>田ノ浦で確認できたのは、制限した区域内での短時間の搭乗飛行です。次は候補区間で、離着陸場までの移動も含めた所要時間・費用、天候による欠航と代替手段、周辺への騒音を確認する段階です。2026年に大分・別府・由布を含むエリアで48カ所の離着陸候補地を整理した調査は、飛行実績とは別です。<a href="https://www.kanematsu.co.jp/press/info/20260309_release">兼松｜調査結果 ↗</a></p></aside>
+</section>
 <details><summary>自動運転以外も含めた年表を見る｜14項目</summary><ol><li><p class="oa-history-date">2015年～<span class="oa-history-status">本格運行・見直し</span></p><h3>大分きゃんバス｜中心市街地</h3><p>2015年6月に実証。2016・2017年のルート・時刻見直しを経て本格化。2022年に大友氏館跡を追加、2025年4月に大分駅上野の森口～市美術館へ縮小（1日8往復、1回200円）。</p><a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/05_giji2.pdf#page=13">市・進捗資料 ↗</a></li>
 <li><p class="oa-history-date">2017～2021年度<span class="oa-history-status">実施・その後は調査</span></p><h3>自動運転｜西部海岸・中心部・河川敷・佐賀関</h3><p>7回、延べ6,296人。場所を変えながら安全性・受容性と遠隔運行を検証。2022・2023年度の市主体の追加実験を見送り、令和7年度も事業者との協議や他都市の調査を継続。</p><a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/05_giji2.pdf#page=24">市・進捗資料 ↗</a></li>
 <li><p class="oa-history-date">2017年度策定の計画期間<span class="oa-history-status">事業化に至らず</span></p><h3>地域内循環バス｜6地区</h3><p>稙田・大南・鶴崎・明野・大在・坂ノ市で、買物・通院や駅への接続を検証。一定の利用はあったものの、採算性を確保できるほどの利用者が得られず、事業化には至りませんでした。</p><a href="https://www.city.oita.oita.jp/o256/shisejoho/kekakuzaise/documents/2608_oitacityptplan_full.pdf#page=63">市・地域公共交通計画、印刷59頁 ↗</a></li>
@@ -97,7 +151,7 @@
 <li><p class="oa-history-date">2021年度頃～2026年度<span class="oa-history-status">継続・一部切替</span></p><h3>路線バス代替交通｜野津原・滝尾・八幡</h3><p>廃止路線を補う運行。八幡は2024年10月開始。令和7年度は3地域で計10路線を運行。利用低迷が続いた滝尾は年度末で代替交通を終了し、令和8年度からふれあい交通へ。</p><a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/05_giji2.pdf#page=9">市・進捗資料 ↗</a></li>
 <li><p class="oa-history-date">2023年秋<span class="oa-history-status">実験・研究結果</span></p><h3>学生主導の交通社会実験｜佐賀関</h3><p>研究室と地元NPOなどが週末の移動手段を複数提供。研究者は利用者アンケートで住民・観光客双方の需要と高い満足度を確認。通常期の需要とは分けて読みます。</p><a href="https://doi.org/10.14954/jsteproceeding.44.0_660">実施者の研究報告 ↗</a></li>
 <li><p class="oa-history-date">2023年11～12月<span class="oa-history-status">大分市と共同実施</span></p><h3>住宅団地の移動支援｜富士見が丘</h3><p>大分市とトヨタ自動車九州の実証。小型EVで24日間、延べ1,553人が利用。タブレット呼出しと電話予約の2方式を運行。</p><a href="#fujimigaoka">2つの実証の詳細 ↓</a></li><li><p class="oa-history-date">2024年度<span class="oa-history-status">接続を改善</span></p><h3>鉄道とバス｜坂ノ市駅・大分大学前駅など</h3><p>2024年9月に事業者間で包括連携協定。10月以降は一部の列車に合わせてバスの時刻を見直し、坂ノ市駅では駅前ロータリーへの乗り入れや案内を改善。市の令和7年度資料では、坂ノ市駅の特定1日のバス乗降は前年度40人から74人。単日の観測で、施策の因果は未確定です。</p><a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/250131_agenda1.pdf">市・令和6年度事業評価 ↗</a> <a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/05_giji2.pdf#page=30">市・乗降の実績 ↗</a></li>
-<li><p class="oa-history-date">2025年度<span class="oa-history-status">実施・効果を検証</span></p><h3>AIオンデマンド｜敷戸・明野</h3><p>高齢化が進む団地で、買い物・通院・鉄道や路線バスへの乗り継ぎに向けて、予約配車を検証。市は利用ニーズと既存交通への影響を調査したと報告。恒常運行への移行は確認していません。</p><a href="https://www.city.oita.oita.jp/o256/pressrelease/2025/mobilityservice.html">市・実証案内 ↗</a></li>
+<li><p class="oa-history-date">2025年度<span class="oa-history-status">実施・効果を検証</span></p><h3>AIオンデマンド｜敷戸・明野</h3><p>高齢化が進む団地で、買い物・通院・鉄道や路線バスへの乗り継ぎに向けて、予約配車を検証。市は利用ニーズと既存交通への影響を調査したと報告。恒常運行への移行は確認していません。</p><a href="https://www.city.oita.oita.jp/o256/machizukuri/kotsu/kotukyougikai/documents/09_houkoku3.pdf">市・実証概要（PDF） ↗</a></li>
 <li><p class="oa-history-date">2025年11～12月<span class="oa-history-status">国交省・人材育成事業の現場実践</span></p><h3>横のエレベーター｜富士見が丘</h3><p>トヨタカローラ大分が事業主体。団地内の送迎を10日間運行し、重複を除く利用者72人、延べ乗車342回。2023年の市との共同実証とは別です。</p><a href="#fujimigaoka">2つの実証の詳細 ↓</a></li>
 <li><p class="oa-history-date">2025年7～11月<span class="oa-history-status">実証</span></p><h3>ホーバーへの二次交通｜大分駅・荷揚町・西大分</h3><p>県の無料シャトルバス実証。駅とターミナルを結び、便の時刻に合わせて接続。市内区間が対象ですが、県の事業として区別します。</p><a href="https://www.pref.oita.jp/uploaded/attachment/2257214.pdf">県・実証運行案内 ↗</a></li>
 <li><p class="oa-history-date">2025年10月→2026年4月<span class="oa-history-status">試行から本格運用</span></p><h3>時差通勤｜市役所</h3><p>朝のピーク時の交通量が前年同月より減ったと市が報告し、2026年4月に本格運用へ。前後比較だけで施策単独の効果とは断定しません。</p><a href="https://www.city.oita.oita.jp/o032/r803teireikai.html">市・議会説明 ↗</a></li>
