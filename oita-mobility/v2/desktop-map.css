@@ -1,0 +1,144 @@
+/* Atlas desktop workspace. Keep the narrow-screen layout and map interactions untouched. */
+@media screen and (min-width: 960px) {
+  :is(.atlas30, .page-gaps) > .atlas-shell {
+    --atlas-frame-width: 1400px;
+    --atlas-gutter: clamp(24px, 3vw, 44px);
+    background: #f9fcfc;
+    border-bottom: 1px solid #c5d8d9;
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__row {
+    width: min(100%, var(--atlas-frame-width));
+    padding-inline: var(--atlas-gutter);
+    min-height: 60px;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    gap: 20px;
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    justify-self: start;
+    font-size: 19px;
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__brand::before {
+    content: "";
+    flex: 0 0 16px;
+    height: 16px;
+    border-radius: 50% 50% 50% 2px;
+    background: #d9f5ef;
+    border: 2px solid #278474;
+    transform: rotate(-45deg);
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__tabs { gap: 4px; }
+  :is(.atlas30, .page-gaps) .atlas-shell__tabs a {
+    padding-inline: 20px;
+    border-radius: 6px;
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__tabs a[aria-current] {
+    background: #d9f5ef;
+    color: #113e38;
+    box-shadow: inset 0 -2px #278474;
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__directory { justify-self: end; }
+  :is(.atlas30, .page-gaps) .atlas-shell__directory summary {
+    border: 1px solid #c9d9de;
+    padding-inline: 13px;
+    min-height: 40px;
+  }
+  :is(.atlas30, .page-gaps) .atlas-shell__crumb {
+    width: min(100%, var(--atlas-frame-width));
+    min-height: 28px;
+    padding-inline: var(--atlas-gutter);
+    font-size: 12px;
+  }
+  html:has(body:is(.atlas30,.page-gaps) > .atlas-shell):not(.atlas-frame) {
+    --atlas-shell-h: 89px;
+    scroll-padding-top: 103px;
+  }
+  body.atlas30 main.atlas-start {
+    width: min(100%,1400px);
+    box-sizing: border-box;
+    max-width: none;
+    padding-inline: clamp(24px, 3vw, 44px);
+  }
+  body.atlas30 .atlas-start .start-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 20px;
+    padding: 10px 0 8px !important;
+    border-bottom: 1px solid #c5d8d9;
+    margin-bottom: 8px;
+  }
+  .atlas30 .atlas-editorial-title { padding: 0; gap: 5px; }
+  body.atlas30 .atlas-editorial-title h1 {
+    font-size: clamp(38px, 4vw, 63px);
+    text-wrap: initial;
+  }
+  .atlas30 .atlas-editorial-context { margin-top: 1px !important; }
+  body.atlas30 .start-tabs {
+    grid-template-columns: repeat(3, minmax(105px, auto));
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid #c5d8d9;
+    background: #edf5f3;
+    border-radius: 8px;
+  }
+  body.atlas30 .start-tabs a {
+    min-height: 42px;
+    padding-inline: 11px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+  }
+  body.atlas30 .start-tabs a:not([aria-current]):hover { background: #d9f5ef; }
+  body.atlas30 #trip-view .area-entry { margin-bottom: 7px; }
+  body.atlas30 #trip-view .map-route-controls {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(180px, 25%);
+    align-items: center;
+    gap: 14px;
+    padding: 7px 10px;
+  }
+  body.atlas30 #trip-view .map-route-endpoints { gap: 6px; }
+  body.atlas30 #trip-view .map-route-endpoints .map-endpoint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 5px 10px;
+  }
+  body.atlas30 #trip-view .map-route-endpoints .map-endpoint small { flex-shrink: 0; }
+  body.atlas30 #trip-view #map-route-status { margin: 0; color: #254b5d; }
+  body.atlas30 #trip-view .map-route-actions {
+    gap: 8px;
+    padding: 5px 8px;
+    border-top: 0;
+  }
+  body.atlas30 #trip-view .map-route-actions>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 270px;
+  }
+  body.atlas30 #trip-view .map-route-actions p { margin: 0; }
+  body.atlas30 #trip-view .main-map {
+    height: clamp(326px, calc(100svh - 395px), 670px) !important;
+  }
+}
+/* The embedded time map's viewport is narrower than the parent desktop page. */
+@media screen and (min-width: 900px) {
+  body.atlas.page-gaps.atlas-layout3 .context-bar { padding: 6px 10px; }
+  body.atlas.page-gaps.atlas-layout3 .map-toolbar { padding: 4px 10px; }
+  body.atlas-layout3 .map-column #map { height: clamp(376px, 34vw, 510px); }
+  body.atlas-layout3 #time-gaps {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: center;
+    padding: 6px 8px;
+  }
+  body.atlas-layout3 #time-gaps .time-gap-tabs { margin: 0; }
+  body.atlas-layout3 #time-gaps #quick-status { grid-column: 1 / -1; }
+}
