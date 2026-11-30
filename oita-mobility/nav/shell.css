@@ -195,3 +195,44 @@ body:has(>.atlas-shell) :is(.metric-value,.city-number,.atlas-editorial-kicker,t
   body.city-story .atlas-shell .atlas-shell__tabs a[data-atlas-tab]:focus-visible{outline-color:#6cd6ff}
 }
 @media (prefers-reduced-motion:reduce){.atlas-shell__tabs a[data-atlas-tab]{transition:none}}
+
+/* The shared structure exposes all four routes; chapter tabs remain separate. */
+.atlas-shell__tabs [data-atlas-tab=overview]{
+  --nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round'%3E%3Cpath d='M4 4v16h16M8 16v-4m5 4V8m5 8V6'/%3E%3C/svg%3E");
+}
+.atlas-shell__tabs [data-atlas-tab=trials]{
+  --nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-9-5 4 5-4 5M4 9v6m16-6v6'/%3E%3C/svg%3E");
+}
+.atlas-shell__tabs [data-atlas-tab=improve]{--nav-icon:var(--nav-improve-icon)}
+@media screen and (min-width:960px){
+  .atlas-shell__tabs:has([data-atlas-tab=trials]){
+    grid-template-columns:repeat(4,clamp(121px,12.4vw,177px));gap:5px;
+  }
+  .atlas-shell .atlas-shell__tabs:has([data-atlas-tab=trials]) a[data-atlas-tab]{
+    grid-template-columns:20px minmax(0,1fr) 7px;
+    gap:5px;padding-inline:6px;
+    font-size:clamp(12px,1.08vw,16px);
+  }
+  .atlas-shell .atlas-shell__tabs:has([data-atlas-tab=trials]) a[data-atlas-tab]::before{width:20px;height:23px;mask-size:19px}
+}
+@media screen and (max-width:959px){
+  html:has(.atlas-shell__tabs [data-atlas-tab=trials]):not(.atlas-frame){--atlas-shell-h:112px;scroll-padding-top:123px}
+  .atlas-shell__row:has([data-atlas-tab=trials]){
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    column-gap:8px;row-gap:0;align-items:center;min-height:0;
+  }
+  .atlas-shell__row:has([data-atlas-tab=trials]) .atlas-shell__brand{grid-column:1;grid-row:1}
+  .atlas-shell__row:has([data-atlas-tab=trials]) .atlas-shell__directory{grid-column:2;grid-row:1;justify-self:end}
+  .atlas-shell__row:has([data-atlas-tab=trials]) .atlas-shell__directory summary{min-height:37px}
+  .atlas-shell__tabs:has([data-atlas-tab=trials]){
+    grid-column:1/-1;grid-row:2;display:grid;
+    grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.4fr);
+    gap:2px;padding-block:0 3px;
+  }
+  .atlas-shell__tabs:has([data-atlas-tab=trials]) a[data-atlas-tab]{
+    min-width:0;min-height:44px;line-height:1.12;font-size:clamp(10px,3.2vw,14px);
+    padding-inline:2px;font-weight:850;
+  }
+  .atlas-shell__tabs:has([data-atlas-tab=trials]) a[data-atlas-tab]::before{display:none}
+  .atlas-shell:has(.atlas-shell__tabs [data-atlas-tab=trials]) .atlas-shell__crumb{min-height:27px}
+}

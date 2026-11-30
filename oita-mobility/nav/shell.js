@@ -11,12 +11,14 @@
   const groups={
     map:['地図',A,[
       ['行って帰れる？',A+'?view=trip'],['時間帯別に乗れる場所',A+'?view=map'],['観光地を探す',A+'?points=tourism']]],
-    data:['改善を考える',A+'overview.html',[
-      ['現状分析',A+'overview.html'],
+    data:['現状分析・改善',A+'overview.html',[
+      ['現状分析',A+'overview.html'],['これまでの実証',A+'overview.html#next-check'],
       ['地域の移動の課題',A+'atlas.html?view=detail#city-form'],['改善を試す',A+'policy.html'],['乗り降り実績',A+'ridership.html'],['観光客の動き',T+'#overview']]],
     docs:['資料・出典',A+'tools.html#references',[
       ['データ・出典',A+'data-catalog.html'],['使い方マニュアル',A+'guide/'],['旧版アーカイブ',A+'analysis.html']]]
   };
+  const primary={map:A,overview:A+'overview.html',trials:A+'overview.html#next-check',improve:A+'policy.html'};
+  const trialsAnchor=/^(?:next-check|road-trials(?:-title)?|air-trials(?:-title)?)$/;
   const link=(href,label)=>Object.assign(document.createElement('a'),{href,textContent:label});
   const dir=shell.querySelector('details'),panel=dir.querySelector('.atlas-shell__panel');
   const menu=[];
@@ -67,15 +69,20 @@
     if(p===A+'atlas.html')detail=hash==='demand'?'実現しなかった移動':hash==='resources'?'地域の送迎・資源':'';
     if(p===A+'lab.html')detail=shell.dataset.atlasSection||'';
     if(p===A+'analysis.html')detail={map:'地図',ridership:'乗降',od:'出発地・到着地',forecast:'需要予測',cost:'費用',bc:'費用と効果',sources:'出典'}[hash]||'';
-    return {group,label,key,detail};
+    const active=group==='map'?'map':p===A+'overview.html'&&trialsAnchor.test(hash)?'trials':
+      [A+'policy.html',A+'lab.html'].includes(p)?'improve':group==='data'?'overview':'';
+    if(active==='trials'){label='これまでの実証';key=primary.trials;}
+    return {group,label,key,detail,active};
   }
   function update(){
     const url=new URL(location.href),city=cityFor(url),s=state(url);
     shell.dataset.atlasActive=s.group;
     for(const tab of shell.querySelectorAll('[data-atlas-tab]')){
-      tab.toggleAttribute('aria-current',tab.dataset.atlasTab===s.group);
+      const destination=tab.dataset.atlasTab;
+      tab.toggleAttribute('aria-current',destination==='data'?s.group==='data':destination===s.active);
       if(tab.hasAttribute('aria-current'))tab.setAttribute('aria-current','true');
-      if(!tab.hasAttribute('data-story-entry'))tab.href=scoped(groups[tab.dataset.atlasTab][1],city);
+      const target=primary[destination]||groups[destination]?.[1];
+      if(target&&!tab.hasAttribute('data-story-entry')&&!tab.hasAttribute('data-story-return'))tab.href=scoped(target,city);
     }
     for(const m of menu){m.el.href=scoped(m.href,city);
       if(m.href===s.key&&m.key===s.group)m.el.setAttribute('aria-current','location');else m.el.removeAttribute('aria-current');
