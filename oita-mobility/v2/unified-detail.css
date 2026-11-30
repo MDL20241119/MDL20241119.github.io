@@ -1,0 +1,27 @@
+/* Keep a single page scroll while reusing the regional analysis engine. */
+.atlas30 .detail-pane{margin:0 0 24px}
+.atlas30 .detail-pane h2{margin:.15em 0;line-height:1.1;font-size:clamp(1.5rem,4vw,2.5rem);letter-spacing:-.045em}
+.atlas30 .detail-pane p{margin:.35em 0;max-width:68ch}
+.atlas30 .detail-intro{padding:10px 0 11px}
+.atlas30 .detail-intro a,.atlas30 #detail-loading a{
+  display:inline-flex;align-items:center;min-height:44px;color:#154854;text-underline-offset:3px;font-weight:800;
+}
+.atlas30 #detail-frame{display:block;width:100%;border:0}
+.atlas30 #detail-loading{padding:10px 12px;border:1px solid #b8cdd1;background:#fff}
+html.atlas-detail-embed{scroll-padding-top:0!important}
+html.atlas-detail-embed body{background:#ffeef5}
+html.atlas-detail-embed :is(.atlas-shell,.oa-analytical-tabs,body>footer,#detail-back,.detail-engine-intro){display:none!important}
+html.atlas-detail-embed main#main{width:100%;max-width:none;padding:0;margin:0}
+html.atlas-detail-embed .atlas-detail-content>.section-block:last-child{margin-bottom:0}
+html.atlas-detail-embed .atlas-detail-content .city-work{margin-top:0}
+html.atlas-detail-embed .atlas-detail-content .city-work>*{min-width:0}
+@media(max-width:600px){
+  html.atlas-detail-embed .city-work .search-panel{padding:12px}
+  html.atlas-detail-embed .city-work .main-map{height:clamp(280px,78vw,420px)}
+}
+.atlas30 :is(a.detail-route-link,.detail-route-link a){
+  display:inline-flex;align-items:center;
+  min-height:44px;padding-inline:6px;font-size:.84rem;font-weight:800;color:#154854;
+  text-underline-offset:3px;
+}
+.atlas30 .start-map .detail-route-link{margin:0}

@@ -29,7 +29,7 @@ export function roleLinks(role,city=DEFAULT_CITY,cross=false,pick=null){
   if(role==='tourist'&&pick?.id)tourism.set('place',pick.id);
   else if(area===DEFAULT_CITY)tourism.set('place','oita-takasaki');
   return ({
-    city:[['時間帯別の交通空白を見る','atlas.html'+near+'#atlas-time-gaps'],['目的地まで行ける地区を比べる','atlas.html?view=detail&city='+area+'#city-form']],
+    city:[['時間帯別の交通空白を見る','atlas.html'+near+'#atlas-time-gaps'],['目的地まで行ける地区を比べる','/oita-mobility/?view=detail&city='+area+'#city-form']],
     operator:[['乗降・ODの実績を確かめる','ridership.html#ridership-input'],['増便・ダイヤ調整を比べる','lab.html#design']],
     resident:[[pick?'行き帰りの条件を入れる':'出発地を選んで往復を調べる',path],['施設の受付・利用条件も確認','accessibility.html']],
     tourist:[['観光地の行き方・帰り方を調べる','../oita-tourism/?'+tourism+'#access'],['出発地からバスの往復を調べる','journey.html?city='+area+'&cross=1#area-entry']]

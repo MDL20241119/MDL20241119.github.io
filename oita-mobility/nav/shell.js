@@ -13,7 +13,7 @@
       ['行って帰れる？',A+'?view=trip'],['時間帯別に乗れる場所',A+'?view=map'],['観光地を探す',A+'?points=tourism']]],
     data:['現状分析・改善',A+'overview.html',[
       ['現状分析',A+'overview.html'],['これまでの実証',A+'overview.html#next-check'],
-      ['地域の移動の課題',A+'atlas.html?view=detail#city-form'],['改善を試す',A+'policy.html'],['乗り降り実績',A+'ridership.html'],['観光客の動き',T+'#overview']]],
+      ['地域の移動の課題',A+'?view=detail#city-form'],['改善を試す',A+'policy.html'],['乗り降り実績',A+'ridership.html'],['観光客の動き',T+'#overview']]],
     docs:['資料・出典',A+'tools.html#references',[
       ['データ・出典',A+'data-catalog.html'],['使い方マニュアル',A+'guide/'],['旧版アーカイブ',A+'analysis.html']]]
   };
@@ -54,6 +54,10 @@
         detail={ 'jr-check':'JRを含む判定','jr-web-check':'公開ダイヤでの確認例','regional-transport':'グリスロ・ふれあい交通','opportunity-section':'片道で行ける施設' }[hash]||'';
       } else if(tour){label='観光地を探す';key=A+'?points=tourism';}
       else {label='時間帯別に乗れる場所';key=A+'?view=map';}
+    }
+    if(isHome&&(url.searchParams.get('view')==='detail'||['city-form','demand','resource-list','resources','city-map','city-result'].includes(hash))){
+      group='data';label='地域の移動の課題';key=A+'?view=detail#city-form';
+      detail=hash==='demand'?'実現しなかった移動':['resources','resource-list'].includes(hash)?'地域の送迎・資源':'';
     }
     if(p===T){
       const view=document.body.dataset.view||hash.split(/[?&]/)[0]||'overview';

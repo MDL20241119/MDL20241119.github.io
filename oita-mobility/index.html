@@ -1,9 +1,17 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffeef5"><link rel="canonical" href="https://mobilitydlab.com/oita-mobility/"><title>行って帰れる？｜大分市の交通空白マップ</title><meta name="description" content="大分県で、必要な場所へ行って帰れるか。公開時刻表による往復候補、地域の移動課題、改善案の費用と効果を調べるモビリティデザインラボの公開デモ。"><link rel="icon" href="assets/favicon.svg?v=10"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="v2/style.css?v=ridership2"><script defer src="assets/leaflet.js"></script><link rel="stylesheet" href="v2/start.css?v=3"><link rel="stylesheet" href="v2/atlas-30.css?v=2"><link rel="stylesheet" href="v2/local-service.css?v=1"><style>.atlas-start [hidden],.atlas-start #start-map-frame[hidden]{display:none!important}.atlas-start a.start-guide{white-space:nowrap}.start-tabs{max-width:35rem}.start-grid-hint{padding:0 12px;margin:.15rem 0 .65rem;color:#62585f;font-size:.84rem}@media(max-width:600px){#trip-view .people-work>.map-column{order:-1}#trip-view .people-work .main-map{height:clamp(270px,47svh,410px)}.atlas-start .start-tabs a{line-height:1.25}}</style><script type="module">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffeef5"><link rel="canonical" href="https://mobilitydlab.com/oita-mobility/"><title>行って帰れる？｜大分市の交通空白マップ</title><meta name="description" content="大分県で、必要な場所へ行って帰れるか。公開時刻表による往復候補、地域の移動課題、改善案の費用と効果を調べるモビリティデザインラボの公開デモ。"><link rel="icon" href="assets/favicon.svg?v=10"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="v2/style.css?v=ridership2"><script defer src="assets/leaflet.js"></script><link rel="stylesheet" href="v2/start.css?v=3"><link rel="stylesheet" href="v2/atlas-30.css?v=2"><link rel="stylesheet" href="v2/local-service.css?v=1"><style>.atlas-start [hidden],.atlas-start #start-map-frame[hidden]{display:none!important}.atlas-start a.start-guide{white-space:nowrap}.start-tabs{max-width:35rem}.start-grid-hint{padding:0 12px;margin:.15rem 0 .65rem;color:#62585f;font-size:.84rem}@media(max-width:600px){#trip-view .people-work>.map-column{order:-1}#trip-view .people-work .main-map{height:clamp(270px,47svh,410px)}.atlas-start .start-tabs a{line-height:1.25}}</style><link rel="stylesheet" href="v2/unified-detail.css?v=1"><script type="module">
+import {isDetail,mountDetail,validDate} from "./v2/detail-route.mjs?v=1";
 const $=s=>document.querySelector(s);
 const frame=$('#start-map-frame'), tripView=$('#trip-view'), mapView=$('.start-map');
 const technical=new Set(['map','ridership','od','forecast','cost','bc','sources']);
 const tripAnchors=new Set(['area-entry','people-work','journey-form','journey-when','result','opportunity-section','people-map','trip-view','jr-check','jr-web-check','regional-transport']);
-let city='44201',	mode='trip', frameCity='', observer, people, observedDoc;
+const detailView=$('#detail-view');
+const detail=mountDetail({frame:$('#detail-frame'),status:$('#detail-loading'),heading:$('#detail-title'),go:link=>navigate(link),onContext:({city:code,date})=>{
+ const u=new URL(location.href);
+ if(/^44\d{3}$/.test(code||'')){u.searchParams.set('city',code);city=code;}
+ if(validDate(date))u.searchParams.set('journeyDate',date);
+ history.replaceState(null,'',u);updateLinks();return u;
+}});
+let city='44201',	mode='trip', frameCity='', frameDate='', observer, people, observedDoc;
 function page(){
  const u=new URL(location.href);
  return {u,hash:u.hash.slice(1),city:/^44\d{3}$/.test(u.searchParams.get('city')||'')?u.searchParams.get('city'):'44201'};
@@ -17,10 +25,22 @@ function href(view, hash=''){
 function updateLinks(){
  const home=$('#area-city option:checked');
  const region=frame.contentDocument?.querySelector('#municipality option:checked');
- const name=(mode==='trip'?home:region)?.textContent?.trim();
+ const name=(mode==='trip'?home:mode==='detail'?detail.document?.querySelector('#city option:checked'):region)?.textContent?.trim();
  $('#start-city').textContent=name&&!name.includes('…')?name:city==='44201'?'大分市':'選んだ地域';
  $('#tab-map').href=href('map');$('#tab-trip').href=href('trip');
  const travelDate=frame.contentDocument?.querySelector('#quick-date')?.value;
+ const back=$('[data-detail-back]');
+ const requestedBack=page().u.searchParams.get('backView');
+ const backURL=new URL(href(requestedBack==='map'||requestedBack==='tour'?'map':'trip'),location.href);
+ backURL.searchParams.delete('backView');
+ if(requestedBack==='tour')backURL.searchParams.set('points','tourism');
+ back.href=backURL.href;
+ const entryURL=new URL('/oita-mobility/?view=detail#city-form',location.href);
+ entryURL.searchParams.set('city',city);
+ entryURL.searchParams.set('backView',mode==='map'?(page().u.searchParams.has('points')?'tour':'map'):'trip');
+ const entryDate=(mode==='map'?travelDate:$('#date')?.value)||page().u.searchParams.get('journeyDate');
+ if(validDate(entryDate))entryURL.searchParams.set('journeyDate',entryDate);
+ for(const link of document.querySelectorAll('[data-detail-entry]'))link.href=entryURL.href;
  if(mode==='map'&&travelDate){const trip=new URL($('#tab-trip').href);trip.searchParams.set('journeyDate',travelDate);$('#tab-trip').href=trip.href;}
  const tour=new URL(href('map'),location.href);tour.searchParams.set('points','tourism');$('#tab-tour').href=tour.pathname+tour.search;
  const showTour=mode==='map'&&page().u.searchParams.get('points')==='tourism';
@@ -61,22 +81,26 @@ function render(initial=false){
  const state=page(); city=state.city;
  if(technical.has(state.hash)){location.replace('analysis.html'+state.u.search+state.u.hash);return;}
  const view=state.u.searchParams.get('view');
- mode=view==='trip'||tripAnchors.has(state.hash)?'trip':
+ mode=isDetail(state.u)?'detail':view==='trip'||tripAnchors.has(state.hash)?'trip':
   view==='map'||state.u.searchParams.get('points')==='tourism'||['atlas-time-gaps','tourism'].includes(state.hash)?'map':'trip';
- mapView.hidden=mode==='trip';tripView.hidden=mode!=='trip';
+ mapView.hidden=mode!=='map';tripView.hidden=mode!=='trip';detailView.hidden=mode!=='detail';
+ $('.start-head').hidden=mode==='detail';
+ if(mode==='detail'){detail.setURL(state.u);updateLinks();return;}
+ detail.hide();
  for(const v of ['map','trip']){const el=$('#tab-'+v);if(v===mode)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}
  if(state.hash==='atlas-toc')$('#atlas-toc').open=true;
  $('#tourism').hidden=mode!=='trip'&&state.hash!=='tourism';
  if(mode==='map'){
   const tourMode=state.u.searchParams.get('points')==='tourism';
-  if(frameCity!==city){frameCity=city;const q=new URLSearchParams({embed:'atlas',layout:'3',v:'flow1',city});if(tourMode)q.set('points','tourism');const d=state.u.searchParams.get('journeyDate');if(d)q.set('journeyDate',d);frame.src='transport-gaps.html?'+q;}
+  const d=state.u.searchParams.get('journeyDate')||'';
+  if(frameCity!==city||(d&&frameDate!==d)){frameCity=city;frameDate=d;const q=new URLSearchParams({embed:'atlas',layout:'3',v:'flow1',city});if(tourMode)q.set('points','tourism');if(d)q.set('journeyDate',d);frame.src='transport-gaps.html?'+q;}
   else if(frame.contentDocument?.querySelector('#main')){const doc=frame.contentDocument;doc.dispatchEvent(new CustomEvent('atlas:tourism',{detail:{enabled:tourMode}}));watchFrame();}
  }else{
   if(state.hash==='opportunity-section')$('.trip-extras').open=true;
   if(state.hash==='jr-check'||state.hash==='jr-web-check')$('#jr-check').open=true;
   if(state.hash==='jr-web-check')$('#jr-web-check').open=true;
   if(state.hash==='regional-transport')$('#regional-transport').open=true;
-  if(!people)people=import('./v2/people.mjs?v=atlas-nav1').catch(()=>{people=null;const box=$('#error');box.hidden=false;box.textContent='往復検索を読み込めません。再読み込みしてください。';});
+  if(!people)people=import('./v2/people.mjs?v=atlas-unified1').catch(()=>{people=null;const box=$('#error');box.hidden=false;box.textContent='往復検索を読み込めません。再読み込みしてください。';});
   else{
    const select=$('#area-city');if(!select.disabled&&select.value!==city&&[...select.options].some(x=>x.value===city)){select.value=city;select.dispatchEvent(new Event('change',{bubbles:true}));}
    const d=state.u.searchParams.get('journeyDate'),input=$('#date');
@@ -91,6 +115,14 @@ function render(initial=false){
   else requestAnimationFrame(move);
  }
 }
+function navigate(url){
+ history.pushState(null,'',url);render();window.scrollTo(0,0);
+}
+for(const link of document.querySelectorAll('[data-detail-entry]'))link.addEventListener('click',e=>{
+ if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();navigate(e.currentTarget.href);
+ $('#detail-title').focus({preventScroll:true});
+});
 for(const v of ['map','trip'])$('#tab-'+v).addEventListener('click',e=>{
  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();if(v===mode&&!page().u.searchParams.has('points'))return;
@@ -112,7 +144,7 @@ $('#tab-tour').addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>render());
 window.addEventListener('popstate',()=>render());
 render(true);
-</script><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=four-routes1"><script defer src="/oita-mobility/nav/shell.js?v=four-routes1"></script><link rel="stylesheet" href="v2/desktop-map.css?v=1" media="screen and (min-width:960px)"></head><body class="atlas30"><a class="skip" href="#main">本文へ移動</a><header class="atlas-shell" data-atlas-group="map" data-atlas-label="行って帰れる？" data-atlas-label-url=""><div class="atlas-shell__row">
+</script><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=four-routes1"><script defer src="/oita-mobility/nav/shell.js?v=unified1"></script><link rel="stylesheet" href="v2/desktop-map.css?v=1" media="screen and (min-width:960px)"></head><body class="atlas30"><a class="skip" href="#main">本文へ移動</a><header class="atlas-shell" data-atlas-group="map" data-atlas-label="行って帰れる？" data-atlas-label-url=""><div class="atlas-shell__row">
 <a class="atlas-shell__brand" href="/oita-mobility/" aria-label="大分市の交通空白マップの入口">交通空白マップ</a>
 <nav class="atlas-shell__tabs" aria-label="アトラスの大項目"><a href="/oita-mobility/" data-atlas-tab="map" aria-current="true">地図</a><a href="/oita-mobility/overview.html" data-atlas-tab="overview" data-story-entry>現状分析</a><a href="/oita-mobility/overview.html#next-check" data-atlas-tab="trials" data-story-entry>これまでの実証</a><a href="/oita-mobility/policy.html" data-atlas-tab="improve">改善を考える</a></nav>
 <details class="atlas-shell__directory"><summary>全体<span class="atlas-shell__arrow" aria-hidden="true">⌄</span></summary>
@@ -134,11 +166,20 @@ render(true);
 <section class="start-map" id="atlas-time-gaps" hidden aria-labelledby="start-map-title">
   <h2 class="visually-hidden" id="start-map-title">時間帯で変わる交通空白</h2>
   <iframe id="start-map-frame" title="時間帯で切り替える交通空白マップ" width="100%" height="810" src="about:blank"></iframe>
+  <p class="detail-route-link"><a href="/oita-mobility/?view=detail#city-form" data-detail-entry>目的地ごとに地域を詳しく分析する →</a></p>
   <noscript><style>#start-map-frame{display:none}</style><a href="transport-gaps.html#time-gaps">時間帯別の交通空白マップを開く</a></noscript>
+</section>
+<section class="detail-pane" id="detail-view" aria-labelledby="detail-title" hidden>
+  <div class="detail-intro"><a href="/oita-mobility/?view=trip&amp;city=44201" data-detail-back>← 地図に戻る</a>
+  <p class="eyebrow">交通空白マップ / 地域別の詳しい分析</p>
+  <h2 id="detail-title" tabindex="-1">この地域から、行って帰れる？</h2>
+  <p>停留所まで歩けるか、通院・買物をして帰れるか。目的地と時間を決めて、地域を比べます。</p></div>
+  <p id="detail-loading"><span role="status">地域の分析を読み込んでいます…</span>　<a href="atlas.html?view=detail&amp;standalone=1">分析画面を直接開く ↗</a></p>
+  <iframe id="detail-frame" title="地域別の詳しい交通分析" height="360" hidden></iframe>
 </section>
 <section id="trip-view" aria-labelledby="trip-title">
 <h2 class="visually-hidden" id="trip-title">行って帰れるか調べる</h2>
-<section class="area-entry" id="area-entry" aria-labelledby="area-title"><h3 class="visually-hidden" id="area-title">出発エリア</h3><div class="area-choices"><button id="area-current" class="primary" type="button" disabled>現在地</button><label for="area-city">出発エリア<select id="area-city" disabled><option>市町村を準備しています…</option></select></label></div><p id="area-status" role="status">大分県の地域情報を読み込んでいます…</p></section><section class="people-work" id="people-work" hidden><div class="map-column"><div class="map-heading" hidden><span id="selected-area-label">大分市</span><label class="check"><input id="show-resources" type="checkbox">送迎資源</label></div><div class="map-route-controls" aria-label="地図でルート検索">
+<section class="area-entry" id="area-entry" aria-labelledby="area-title"><h3 class="visually-hidden" id="area-title">出発エリア</h3><div class="area-choices"><button id="area-current" class="primary" type="button" disabled>現在地</button><label for="area-city">出発エリア<select id="area-city" disabled><option>市町村を準備しています…</option></select></label><a href="/oita-mobility/?view=detail#city-form" class="detail-route-link" data-detail-entry>地域を詳しく分析 →</a></div><p id="area-status" role="status">大分県の地域情報を読み込んでいます…</p></section><section class="people-work" id="people-work" hidden><div class="map-column"><div class="map-heading" hidden><span id="selected-area-label">大分市</span><label class="check"><input id="show-resources" type="checkbox">送迎資源</label></div><div class="map-route-controls" aria-label="地図でルート検索">
 <div class="map-route-endpoints"><button class="map-endpoint origin" id="map-pick-origin" type="button" aria-pressed="false"><small>出発地</small><b id="map-origin-label">出発地を選ぶ</b></button><button id="map-swap" class="quiet" type="button" aria-label="出発地と目的地を入れ替える" disabled>⇄</button><button class="map-endpoint destination" id="map-pick-destination" type="button" aria-pressed="false"><small>行き先</small><b id="map-destination-label">目的地を選ぶ</b></button></div>
 <p id="map-route-status" role="status">地図で出発地を選ぶ</p></div>
 <div class="trip-map-wrap"><button class="quiet" id="fit" type="button">県全体</button><div id="people-map" class="main-map" aria-label="大分県の目的地・ルート検索マップ"></div></div><div class="map-route-actions"><div><p id="map-conditions-summary"></p><button type="button" class="quiet" id="map-edit-conditions">日時を変える</button></div><button class="primary" type="button" id="map-search" disabled>往復を調べる</button><button class="quiet" type="button" id="map-cancel" hidden>中止</button><button class="quiet" type="button" id="map-pick-cancel" hidden>地点選択をやめる</button></div><p class="map-planning-note">通常検索：バス · <button type="button" class="quiet" id="regional-jump">グリスロ・ふれあい交通</button> <button type="button" class="quiet" id="jr-jump">JRの判定・対応状況</button></p><p id="map-note" class="map-note" role="status">施設の丸や地図の地点から出発地・目的地を選べます。ピンクは出発地、青は目的地。</p><div class="map-route-display"><div id="map-route-directions" class="map-route-directions" hidden><div role="group" aria-label="表示する経路"><button type="button" data-route-direction="both" aria-pressed="true">往復</button><button type="button" data-route-direction="outbound" aria-pressed="false">行き</button><button type="button" data-route-direction="inbound" aria-pressed="false">帰り</button></div><button type="button" class="quiet" id="map-route-fit">経路全体</button><button type="button" class="quiet" id="map-clear">経路を消す</button></div><p class="route-legend"><span class="legend-out">行き</span><span class="legend-back">帰り</span><span>バス：公開走行経路 ／ 徒歩：概略線</span></p><div id="map-route-result" hidden aria-live="polite"></div><p id="automatic-rail-result" class="note" role="status" hidden></p></div>
@@ -196,7 +237,7 @@ render(true);
   <summary>改善を考える</summary>
   <div class="start-tool-grid">
     <a href="overview.html" data-city-link data-story-entry><b>現状分析</b><span>佐賀関や富士見が丘などの事例から、移動の課題を知る。</span></a>
-    <a href="atlas.html?view=detail&amp;city=44201#city-form" data-city-link><b>地域別の詳しい分析</b><span>乗り場まで行けるか。用事を済ませて帰れるか。</span></a>
+    <a href="/oita-mobility/?view=detail&amp;city=44201#city-form" id="main-detail-link" data-city-link data-detail-entry><b>地域別の詳しい分析</b><span>乗り場まで行けるか。用事を済ませて帰れるか。</span></a>
     <a href="transport-gaps.html?city=44201#time-gaps" data-city-link><b>乗り場や便が足りない場所を見る</b><span>距離や便数を変え、送迎など地域にある移動手段を確認。</span></a>
     <a href="policy.html?city=44201" data-city-link><b>改善案を比べる</b><span>バスの増便・時刻変更を試算。ほかの手段は仮定と費用を入力して比較。</span></a>
     <a href="ridership.html"><b>実際の乗降データを確認する</b><span>集計CSVを読み込み、停留所・便ごとの利用や出発地と到着地の組を分析。</span></a>

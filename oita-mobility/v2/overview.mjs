@@ -6,11 +6,11 @@ if(document.documentElement.classList.contains('atlas-detail-mode')){
   const chooser = document.querySelector('#city');
   back.href = mapURL(city);
   chooser?.addEventListener('change', () => { back.href = mapURL(chooser.value); });
-  import('./atlas.mjs?v=atlas301128');
+  import('./atlas.mjs?v=atlas-unified1');
 }else{
   const frame=document.querySelector('#overview-frame');
   const setLinks=code=>{
-    document.querySelector('#overview-detail').href='atlas.html?view=detail&city='+encodeURIComponent(code);
+    document.querySelector('#overview-detail').href='./?view=detail&city='+encodeURIComponent(code)+'#city-form';
     document.querySelector('#overview-criteria').href='transport-gaps.html?city='+encodeURIComponent(code);
   };
   let observer;
