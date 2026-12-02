@@ -10,6 +10,7 @@
 
 .compare-chart{margin:.95rem 0 .45rem}.compare-chart[hidden],#trend[hidden],#trend-metric[hidden],#stations[hidden]{display:none}.compare-kicker{font-size:.8rem;color:var(--muted);font-weight:750;margin:.1em 0 .65em}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.compare-row,.compare-axis{display:grid;grid-template-columns:4.85em minmax(0,1fr) 5.1em;align-items:center;column-gap:.65em}.compare-row{margin:.43em 0;font-size:.9rem;min-height:22px}.compare-name{font-weight:780;white-space:nowrap}.compare-value{text-align:right;font-weight:850;font-variant-numeric:tabular-nums}.compare-track{height:15px;background:#1c2a3c;position:relative;border-radius:3px;background-image:linear-gradient(to right,#425168 1px,transparent 1px);background-size:25% 100%;border-right:1px solid #425168}.compare-fill{position:absolute;left:0;top:0;bottom:0;background:#9aacc8;border-radius:2px;transition:width .3s ease}.compare-row.is-higashihama .compare-name,.compare-row.is-higashihama .compare-value{color:var(--mint)}.compare-row.is-higashihama .compare-fill{background:var(--mint)}.compare-axis{color:var(--muted);font-size:.9rem;margin-top:.5em}.compare-ticks{font-size:.74rem;display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.compare-extra{font-size:.78rem;color:var(--muted);margin:.75em 0 .25em}.compare-extra strong{color:var(--text);font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){.compare-fill{transition:none}}@media(max-width:420px){.compare-row{font-size:.83rem;column-gap:.46em}.compare-axis{font-size:.83rem;column-gap:.46em}.compare-ticks{font-size:.69rem}.compare-ticks span:nth-child(2),.compare-ticks span:nth-child(4){visibility:hidden}}
 .dir-card{margin:0 0 19px;padding:clamp(14px,3vw,26px);background:linear-gradient(110deg,rgba(39,78,85,.24),transparent 70%),var(--panel,#18222d)}.dir-card h2{font-size:clamp(1.45rem,3vw,2.4rem);margin:.35em 0 .2em}.dir-row{padding:12px 0;border-bottom:1px solid #5e748060}.dir-row:last-of-type{border:0}.dir-label{font-weight:800;margin:0 0 7px}.dir-track{display:flex;gap:.25em .65em;align-items:center;flex-wrap:wrap;font-size:clamp(.82rem,1.8vw,1.08rem);font-weight:750}.dir-track span:not(.a){background:#ffffff0d;border:1px solid #abbcc845;padding:4px 8px;border-radius:6px}.dir-track .a{font-size:1.2em;color:#c7d5df}.dir-track .neck{color:#ffd3ca!important;border-color:#fa9388!important}.dir-track .join{color:#9cecdb!important;border-color:#63bbaa!important}.dir-row p:not(.dir-label){margin:7px 0 0}.dir-card a{margin-right:.75em}.dir-card .dir-a{color:#ffb4a9}.dir-card .dir-b{color:#aad9ff}
+.compare-group{margin:.75em 0}.compare-group h4{margin:0 0 .28em;font-size:.82rem;color:#ffb4a9}.compare-group+.compare-group h4{color:#aad9ff}.compare-row,.compare-axis{grid-template-columns:6.2em minmax(0,1fr) 4.2em;column-gap:.45em}.compare-name small{display:block;font-size:.64rem;font-weight:650;color:var(--muted)}.dir-track small{font-size:.72em}.dir-card .dir-track span{white-space:normal}
 </style>
 </head>
 <body>
@@ -21,12 +22,12 @@
 <main>
 <section class="card dir-card" id="directions" aria-labelledby="dir-head">
 <p class="eyebrow">進行方向を分けて見る</p><h2 id="dir-head">渋滞の先頭は、都心向きの東浜出口付近。</h2>
-<p class="small">箱崎入口は都心向き。東浜は「東入口」と「西入口」で向きが逆です。矢印は進行方向を示します。</p>
+<p class="small">東浜東入口と東浜西入口は別の入口です。「東」「西」は入口の名前。下の矢印は、車が本線を進む向きと順番です。</p>
 <div class="dir-row"><p class="dir-label dir-a">都心向き｜香椎線 下り</p>
-<div class="dir-track" aria-label="香椎と福岡IC方面から貝塚JCTを通り都心方面へ"><span>香椎／福岡IC方面</span><span class="a" aria-hidden="true">→</span><span>貝塚JCT</span><span class="a" aria-hidden="true">→</span><span class="neck">東浜出口付近で渋滞</span><span class="a" aria-hidden="true">→</span><span>千鳥橋JCT</span></div>
-<p class="small"><b>箱崎入口</b>はこの流れに合流。<b>東浜西入口</b>も同じ都心向きですが、同じ合流点ではありません。2017年に東浜出口の本線分岐を箱崎入口の合流より手前（香椎側）へ移し、車の交錯を減らしました。公社が示す現在の混雑時間は平日7〜9時台、16〜18時台です。</p></div>
+<div class="dir-track" aria-label="都心向きの本線を進む順"><span>香椎・福岡IC方面から</span><span class="a" aria-hidden="true">→</span><span>貝塚JCT</span><span class="a" aria-hidden="true">→</span><span class="neck">東浜出口へ分岐<br><small>本線の渋滞はこの付近</small></span><span class="a" aria-hidden="true">→</span><span class="join">箱崎入口が合流</span><span class="a" aria-hidden="true">→</span><span class="join">東浜西入口が合流</span><span class="a" aria-hidden="true">→</span><span>千鳥橋JCT</span></div>
+<p class="small"><b>箱崎入口</b>はこの流れに合流。<b>東浜西入口</b>はさらに都心側から合流します。2017年に東浜出口の本線分岐を箱崎入口の合流より手前（香椎側）へ移し、車の交錯を減らしました。公社が示す現在の混雑時間は平日7〜9時台、16〜18時台です。</p></div>
 <div class="dir-row"><p class="dir-label dir-b">香椎・福岡IC向き｜香椎線 上り</p>
-<div class="dir-track" aria-label="千鳥橋JCTから東浜を通り貝塚JCTで香椎と福岡IC方面へ"><span>千鳥橋JCT</span><span class="a" aria-hidden="true">→</span><span class="join">東浜東入口から合流</span><span class="a" aria-hidden="true">→</span><span>貝塚JCT</span><span class="a" aria-hidden="true">→</span><span>香椎／福岡IC方面</span></div>
+<div class="dir-track" aria-label="千鳥橋JCTから東浜を通り貝塚JCTで香椎と福岡IC方面へ"><span>千鳥橋JCT</span><span class="a" aria-hidden="true">→</span><span class="join">東浜東入口が合流</span><span class="a" aria-hidden="true">→</span><span>貝塚JCT</span><span class="a" aria-hidden="true">→</span><span>香椎／福岡IC方面</span></div>
 <p class="small"><b>東浜東入口は箱崎入口と逆向き。</b> 都心向きの東浜出口付近の渋滞を、東浜東入口の利用台数で説明することはできません。12/1の千鳥橋JCTの車線運用変更も、この香椎向き側の別対策です。</p></div>
 <div class="dir-row"><p class="dir-label">別のネック｜福岡ICから都心へ入る貝塚JCTの渡り線</p><p class="small">粕屋線上り・貝塚JCT南→西。公社の地図では平日16〜18時台。東浜出口付近の渋滞とは、先頭の場所を分けて計測します。</p></div>
 <p class="note"><b>先に見るのは箱崎入口の合流と、東浜出口分岐付近の車線別速度・待ち列。</b> 公社資料は渋滞が始まる場所と合流する流れを示しています。現在、入口流入・分岐付近の車線変更・出口からの列の逆流のどれが最大の要因かは、公開台数だけでは判定できません。</p>
@@ -110,6 +111,8 @@
 </main><footer>交通分析 / 2026年12月　リアルタイム道路情報ではありません。</footer>
 <script>
 "use strict";
+const rampName={1:'箱崎入口',2:'東浜東入口',3:'東浜西入口',4:'貝塚入口',5:'福岡IC料金所'};
+const rampSub={4:'粕屋線の別入口',5:'粕屋線から都心向き'};
 const stationNames=['全線','箱崎','東浜東','東浜西','貝塚','福岡IC'];
 const monthly=[
 [2017,5704156,119718,25560,54354,32719,324247],
@@ -155,7 +158,7 @@ function render(){
  } else if(comparing){
    const row=monthly[state.year],ticks=$('year-controls').querySelectorAll('.ticks span');ticks[0].textContent='2017';ticks[1].textContent='毎年９月';ticks[2].textContent='2026';$('year-out').textContent=row[0]+'年';$('ramp-flow').style.strokeWidth='';$('ramp-flow').style.animationDuration='';
    drawComparison(row);
-   $('summary').textContent='５料金所を同じゼロ起点・同じ目盛りで比較。東浜東・東浜西は入口の料金所で、出口利用ではありません。出口の実測は「東浜・時間帯」にあります。';
+   $('summary').textContent='方向別に入口を並べています。全て同じゼロ起点・同じ目盛りの入口台数です。出口の実測は「東浜・時間帯」にあります。';
  } else {
    const values=ap?annual:monthly.map(r=>r[state.station+1]), yy=state.year, year=(ap?2016:2017)+yy, val=values[yy], delta=(val-values[0])/values[0]*100;
    const ticks=$('year-controls').querySelectorAll('.ticks span');ticks[0].textContent=ap?'2016':'2017';ticks[1].textContent=ap?'年度平均':'毎年９月';ticks[2].textContent=ap?'2025':'2026';
@@ -165,8 +168,9 @@ function render(){
  }
 }
 function drawComparison(row){
- const ordered=[1,2,3,4,5].sort((a,b)=>row[b+1]-row[a+1]);
- $('comparison').innerHTML='<h3>'+row[0]+'年９月｜入口で何台使ったか</h3><p class="compare-kicker">実台数（台／月）・０から40万台の固定目盛り</p>'+ordered.map(i=>'<div class="compare-row'+(i===2||i===3?' is-higashihama':'')+'"><span class="compare-name">'+stationNames[i]+'</span><span class="compare-track" aria-hidden="true"><span class="compare-fill" style="width:'+row[i+1]/400000*100+'%"></span></span><span class="compare-value">'+n(row[i+1])+'<span class="sr-only">台</span></span></div>').join('')+'<div class="compare-axis" aria-hidden="true"><span></span><span class="compare-ticks"><span>０</span><span>10万</span><span>20万</span><span>30万</span><span>40万</span></span></div><p class="compare-extra">東浜東＋東浜西 <strong>'+n(row[3]+row[4])+'台</strong>（２入口の合計）</p>';
+ const groups=[['都心向き｜千鳥橋JCTへ',[5,1,3]],['反対向き｜香椎・福岡ICへ',[2,4]]];
+ const bar=i=>'<div class="compare-row'+(i===2||i===3?' is-higashihama':'')+'"><span class="compare-name">'+rampName[i]+(rampSub[i]?'<small>'+rampSub[i]+'</small>':'')+'</span><span class="compare-track" aria-hidden="true"><span class="compare-fill" style="width:'+row[i+1]/400000*100+'%"></span></span><span class="compare-value">'+n(row[i+1])+'<span class="sr-only">台</span></span></div>';
+ $('comparison').innerHTML='<h3>'+row[0]+'年９月｜向き別の入口利用</h3><p class="compare-kicker">実台数（台／月）・共通の固定目盛り</p>'+groups.map(([name,ids])=>'<div class="compare-group"><h4>'+name+'</h4>'+ids.map(bar).join('')+'</div>').join('')+'<div class="compare-axis" aria-hidden="true"><span></span><span class="compare-ticks"><span>０</span><span>10万</span><span>20万</span><span>30万</span><span>40万</span></span><span></span></div><p class="small">福岡IC料金所の値は入口全体。全車が貝塚JCTから都心へ向かうという意味ではありません。</p>';
 }
 function draw(series,second,current,labels,isHour,top){
  const chart=$('trend'),hadFocus=chart.contains(document.activeElement), w=466,h=164,L=66,R=452,T=13,B=127;
