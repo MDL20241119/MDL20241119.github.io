@@ -9,6 +9,7 @@
 @media(max-width:520px){main,header,footer{width:calc(100% - 20px)}.map-head .eyebrow{font-size:.67rem}.toggles button{font-size:.75rem;padding:.34em .51em;min-height:40px}.map-foot .small{font-size:.67rem}.map-key{gap:3px 6px}.map-foot button{font-size:.69rem;padding:.25em .49em}.stat-grid{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:9px}.method-grid{grid-template-columns:1fr}.chart svg text{font-size:15px}}
 
 .compare-chart{margin:.95rem 0 .45rem}.compare-chart[hidden],#trend[hidden],#trend-metric[hidden],#stations[hidden]{display:none}.compare-kicker{font-size:.8rem;color:var(--muted);font-weight:750;margin:.1em 0 .65em}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.compare-row,.compare-axis{display:grid;grid-template-columns:4.85em minmax(0,1fr) 5.1em;align-items:center;column-gap:.65em}.compare-row{margin:.43em 0;font-size:.9rem;min-height:22px}.compare-name{font-weight:780;white-space:nowrap}.compare-value{text-align:right;font-weight:850;font-variant-numeric:tabular-nums}.compare-track{height:15px;background:#1c2a3c;position:relative;border-radius:3px;background-image:linear-gradient(to right,#425168 1px,transparent 1px);background-size:25% 100%;border-right:1px solid #425168}.compare-fill{position:absolute;left:0;top:0;bottom:0;background:#9aacc8;border-radius:2px;transition:width .3s ease}.compare-row.is-higashihama .compare-name,.compare-row.is-higashihama .compare-value{color:var(--mint)}.compare-row.is-higashihama .compare-fill{background:var(--mint)}.compare-axis{color:var(--muted);font-size:.9rem;margin-top:.5em}.compare-ticks{font-size:.74rem;display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.compare-extra{font-size:.78rem;color:var(--muted);margin:.75em 0 .25em}.compare-extra strong{color:var(--text);font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){.compare-fill{transition:none}}@media(max-width:420px){.compare-row{font-size:.83rem;column-gap:.46em}.compare-axis{font-size:.83rem;column-gap:.46em}.compare-ticks{font-size:.69rem}.compare-ticks span:nth-child(2),.compare-ticks span:nth-child(4){visibility:hidden}}
+.dir-card{margin:0 0 19px;padding:clamp(14px,3vw,26px);background:linear-gradient(110deg,rgba(39,78,85,.24),transparent 70%),var(--panel,#18222d)}.dir-card h2{font-size:clamp(1.45rem,3vw,2.4rem);margin:.35em 0 .2em}.dir-row{padding:12px 0;border-bottom:1px solid #5e748060}.dir-row:last-of-type{border:0}.dir-label{font-weight:800;margin:0 0 7px}.dir-track{display:flex;gap:.25em .65em;align-items:center;flex-wrap:wrap;font-size:clamp(.82rem,1.8vw,1.08rem);font-weight:750}.dir-track span:not(.a){background:#ffffff0d;border:1px solid #abbcc845;padding:4px 8px;border-radius:6px}.dir-track .a{font-size:1.2em;color:#c7d5df}.dir-track .neck{color:#ffd3ca!important;border-color:#fa9388!important}.dir-track .join{color:#9cecdb!important;border-color:#63bbaa!important}.dir-row p:not(.dir-label){margin:7px 0 0}.dir-card a{margin-right:.75em}.dir-card .dir-a{color:#ffb4a9}.dir-card .dir-b{color:#aad9ff}
 </style>
 </head>
 <body>
@@ -18,6 +19,18 @@
 <p class="lead">福岡都市高速｜東浜・箱崎・貝塚　実測と「もし出口を閉じたら」を切り替える</p>
 </header>
 <main>
+<section class="card dir-card" id="directions" aria-labelledby="dir-head">
+<p class="eyebrow">進行方向を分けて見る</p><h2 id="dir-head">渋滞の先頭は、都心向きの東浜出口付近。</h2>
+<p class="small">箱崎入口は都心向き。東浜は「東入口」と「西入口」で向きが逆です。矢印は進行方向を示します。</p>
+<div class="dir-row"><p class="dir-label dir-a">都心向き｜香椎線 下り</p>
+<div class="dir-track" aria-label="香椎と福岡IC方面から貝塚JCTを通り都心方面へ"><span>香椎／福岡IC方面</span><span class="a" aria-hidden="true">→</span><span>貝塚JCT</span><span class="a" aria-hidden="true">→</span><span class="neck">東浜出口付近で渋滞</span><span class="a" aria-hidden="true">→</span><span>千鳥橋JCT</span></div>
+<p class="small"><b>箱崎入口</b>はこの流れに合流。<b>東浜西入口</b>も同じ都心向きですが、同じ合流点ではありません。2017年に東浜出口の本線分岐を箱崎入口の合流より手前（香椎側）へ移し、車の交錯を減らしました。公社が示す現在の混雑時間は平日7〜9時台、16〜18時台です。</p></div>
+<div class="dir-row"><p class="dir-label dir-b">香椎・福岡IC向き｜香椎線 上り</p>
+<div class="dir-track" aria-label="千鳥橋JCTから東浜を通り貝塚JCTで香椎と福岡IC方面へ"><span>千鳥橋JCT</span><span class="a" aria-hidden="true">→</span><span class="join">東浜東入口から合流</span><span class="a" aria-hidden="true">→</span><span>貝塚JCT</span><span class="a" aria-hidden="true">→</span><span>香椎／福岡IC方面</span></div>
+<p class="small"><b>東浜東入口は箱崎入口と逆向き。</b> 都心向きの東浜出口付近の渋滞を、東浜東入口の利用台数で説明することはできません。12/1の千鳥橋JCTの車線運用変更も、この香椎向き側の別対策です。</p></div>
+<div class="dir-row"><p class="dir-label">別のネック｜福岡ICから都心へ入る貝塚JCTの渡り線</p><p class="small">粕屋線上り・貝塚JCT南→西。公社の地図では平日16〜18時台。東浜出口付近の渋滞とは、先頭の場所を分けて計測します。</p></div>
+<p class="note"><b>先に見るのは箱崎入口の合流と、東浜出口分岐付近の車線別速度・待ち列。</b> 公社資料は渋滞が始まる場所と合流する流れを示しています。現在、入口流入・分岐付近の車線変更・出口からの列の逆流のどれが最大の要因かは、公開台数だけでは判定できません。</p>
+<p class="small"><a href="https://www.fk-tosikou.or.jp/guide/deiriguchi/fukuoka.shtml">公社：入口の方向</a><a href="https://www.fk-tosikou.or.jp/kigyo/torikumi/jiko-taisaku/fukuoka.shtml">公社：渋滞の先頭と対策</a><a href="https://www.fk-tosikou.or.jp/kigyo/torikumi/jyutai-map/fukuoka.shtml">公社：混雑時間</a><a href="https://www.fk-tosikou.or.jp/douro/oshirase/000901.shtml">12/1の車線変更</a></p></section>
 <div class="main-grid">
 <section class="card" aria-labelledby="map-head">
 <div class="map-head"><p class="eyebrow" id="map-head">01 / 交通の流れ</p><div class="toggles" role="group" aria-label="分析モード"><button type="button" id="mode-data" aria-pressed="true">実測</button><button type="button" id="mode-sim" aria-pressed="false">出口閉鎖の試算</button></div></div>
@@ -64,11 +77,11 @@
 <span class="badge sim">仮定で試算／予測ではありません</span>
 <h2 style="font-size:clamp(1.3rem,2.3vw,2rem);margin-top:.5em">出口を閉めたら、車はどこへ？</h2>
 <div class="controls" role="group" aria-label="試算時間帯"><button type="button" id="sim-am" aria-pressed="true">朝 7〜10時</button><button type="button" id="sim-pm" aria-pressed="false">夕 16〜19時</button></div>
-<p><strong id="sim-base" class="big" style="font-size:3rem;color:var(--yellow)">1,000</strong> <span class="unit">台が東浜ランプで降りた実績</span></p>
+<p><strong id="sim-base" class="big" style="font-size:3rem;color:var(--yellow)">1,000</strong> <span class="unit">台が東浜ランプで降りた実績（交差点の集計）</span></p>
 <div class="slider-grid"><input id="share" type="range" min="0" max="100" step="5" value="40" aria-label="築港・呉服町方面に移ると仮定する割合"><output for="share" id="share-out" style="color:var(--yellow)">40%</output></div>
 <p class="small">築港・呉服町方面に移る割合を仮定。残りは一般道系とその他へ試算上１:１で配分。</p>
 <div class="sim-grid" id="scenario-result" aria-live="polite"><div><strong id="d-city">400</strong><span>築港・呉服町方面</span></div><div><strong id="d-local">300</strong><span>一般道・国道201号系</span></div><div><strong id="d-other">300</strong><span>その他の経路・時間等</span></div></div>
-<p class="small">単位：３時間あたりの台数。「その他」は単一ルートではありません。車がどこを通るかの観測、人の移動数、渋滞長・所要時間の予測ではありません。</p>
+<p class="small">単位：３時間あたりの台数。観測はランプ交差点の集計で、都心向きの出口単独の閉鎖効果ではありません。「その他」は単一ルートではありません。車がどこを通るかの観測、人の移動数、渋滞長・所要時間の予測ではありません。</p>
 </div>
 </section>
 </div>
@@ -78,7 +91,7 @@
 <div class="card stat"><strong>−16.9%</strong><p><b>箱崎</b><br>同期間の料金所利用。沿線で一律に増えたわけではない。</p></div>
 <div class="card stat"><strong>53 → 36</strong><p><b>２km以上の渋滞件数</b><br>2017年の箱崎〜東浜の分岐等改良の前後比較。出口は閉じていない。</p></div>
 </div>
-<p class="note">出口へ向かう車は朝３時間に1,000台、夕３時間には673台。それでも公社の主要渋滞マップでは朝・夕ともに混みます。出口に向かう台数と、本線が渋滞する原因は同じとは限りません。</p>
+<p class="note">東浜ランプ交差点での出口利用は朝３時間に1,000台、夕３時間には673台。方向別の出口単独の値ではありません。それでも公社の主要渋滞マップでは朝・夕ともに混みます。出口に向かう台数と、本線が渋滞する原因は同じとは限りません。</p>
 </section>
 <section class="section" aria-labelledby="options"><p class="eyebrow">04 / 対策を比較</p><h2 id="options">高速と下道を、一緒に見る。</h2>
 <div class="method-grid">
