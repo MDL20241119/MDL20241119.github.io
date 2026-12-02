@@ -124,6 +124,110 @@
 @media(max-width:390px){.chapter-actions{gap:5px}.chapter-materials,.chapter-apply{padding-inline:8px}.chapter-brand{gap:8px}}
 @media print{.site-head.chapter-header,.downloads,.skip,#apply form{display:none!important}}
 .static-apply-action .button{display:inline-flex;align-items:center;gap:.75em;width:auto;text-decoration:none}.static-apply-action p{font-size:.85rem;margin:.65rem 0 0}@media(max-width:520px){.static-apply-action .button{width:100%;justify-content:space-between}}
+
+/* Consortium desktop presentation layout. Mobile and print retain the original flow. */
+@media screen and (min-width:1024px){
+  :root{--pad:clamp(32px,4.05vw,67px)}
+  main,.site-foot{width:100%;max-width:1500px;margin-inline:auto;border-inline:var(--line)}
+  .chapter-brand{max-width:1500px;padding:5px var(--pad) 3px}
+  .chapter-nav{max-width:1500px;margin-inline:auto;--car-width:62px;--car-height:35px;--road-y:22px;--tab-y:36px;gap:8px;padding-inline:var(--pad);padding-bottom:5px}
+  .chapter-road{height:12px}
+  .chapter-nav a{min-height:39px;border:1px solid #d5c3c5;border-bottom:3px solid #d5c3c5;border-radius:6px 6px 0 0;font-size:clamp(.87rem,1.25vw,1.04rem)}
+  .chapter-nav a[aria-current]{border-bottom-color:var(--accent)}
+  .section-pad{padding-block:clamp(38px,4vw,60px) clamp(44px,4.5vw,67px)}
+  .section-label{padding-bottom:11px;font-size:12px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);grid-template-areas:"label label" "intro photo" "links photo";gap:0 clamp(24px,3.5vw,54px);padding:0 var(--pad) 27px;border-bottom:var(--line)}
+  .hero>.section-label{grid-area:label;padding:10px 0;margin-bottom:20px}
+  .hero-title{grid-area:intro;min-width:0;padding:0 0 15px}
+  .hero-title .eyebrow{margin:0 0 9px}
+  .hero-title h1>span{font-size:clamp(33px,3.55vw,55px);line-height:1.25}
+  .hero-title h1>strong{font-size:clamp(56px,6.6vw,102px);line-height:1.09;letter-spacing:-.075em}
+  .hero-definition{max-width:41em;font-size:clamp(16px,1.35vw,20px);line-height:1.65;margin-top:12px}
+  .hero-definition strong{font-size:14px;margin-top:7px}
+  .hero-arrow{display:none}
+  .hero-bottom{display:contents;border:0}
+  .hero-photo{grid-area:photo;min-width:0;min-height:0;border:var(--line);border-radius:3px;margin:0;align-self:stretch}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-position:47% 46%}
+  .hero-photo figcaption{font-size:12px;background:#fcf4f4}
+  .hero-invite{grid-area:links;padding:12px 0 0;min-width:0;gap:8px;border-top:1px solid #bca9aa}
+  .hero-invite .story{font-size:clamp(18px,1.65vw,24px);line-height:1.45;letter-spacing:-.035em}
+  .hero-invite .story br{display:none}
+  .hero-invite>p:not(.story):not(.membership-teaser){font-size:14px;line-height:1.55}
+  .hero-invite>p:not(.story) br{display:none}
+  .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;margin-top:4px}
+  .hero-actions .button{min-height:44px;padding:9px 12px;font-size:14px}
+  .hero-actions .button span{font-size:19px}
+  .hero-actions .text-link,.hero-actions a[download]{width:auto;min-height:39px;display:flex;font-size:13px;line-height:1.35;gap:5px;padding:7px 0}
+  .hero-invite .membership-teaser{margin-top:2px;font-size:13px;line-height:1.4}
+  .why-grid{padding-block:31px 27px;gap:6%}
+  .why h2{font-size:clamp(47px,5.65vw,83px);line-height:1.12}
+  .why-copy{gap:13px}
+  .why-images figure,.who-photos figure,.closing-photos figure,.value-photo{height:clamp(185px,21vw,300px)}
+  .approach-intro{padding-bottom:34px}
+  .approach-intro h2{font-size:clamp(55px,8.2vw,125px);margin-block:20px 13px}
+  .project-machine h2,.value h2,.closing h2{font-size:clamp(44px,6vw,91px);line-height:1.16;margin-block:30px}
+  .section-heading h2{font-size:clamp(38px,4.7vw,70px)}
+  .project-card{grid-template-columns:clamp(48px,5vw,75px) minmax(0,1fr) minmax(0,1fr);gap:clamp(15px,2vw,29px)}
+  .project-card figure{min-height:245px}
+  .project-copy{padding-inline:0}
+  .guide-wrap section{max-width:none}
+  .guide-wrap h2{font-size:clamp(32px,4vw,59px)}
+  .guide-intro{max-width:70ch}
+  .guide-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--line);background:#fff}
+  .guide-steps li{grid-template-columns:2.5rem minmax(0,1fr);gap:10px;padding:17px 15px;border:0}
+  .guide-steps li+li{border-left:var(--line)}
+  .guide-steps li h3{font-size:clamp(17px,1.5vw,23px);line-height:1.35}
+  .guide-steps li p{font-size:15px;line-height:1.65}
+  #projects-workflow .guide-concept,#projects-workflow .concept-key,#projects-workflow .concept-note,#projects-workflow .guide-details{max-width:1000px;margin-inline:auto}
+  .pillar-heading{min-height:0;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:0 5%;padding-block:19px 17px}
+  .pillar-word,.pillar-word.two-letters{font-size:clamp(65px,9vw,135px);line-height:1.02;margin:4px 0 0}
+  .pillar-message{padding-top:5px}
+  .pillar-message h4{font-size:clamp(23px,2.5vw,35px);line-height:1.25;margin-bottom:7px}
+  .pillar-message>p{font-size:16px;line-height:1.6;max-width:43em}
+  .pillar-message .text-link{padding-block:5px;margin-top:2px}
+  .people-photo-grid,.mobility-collage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:clamp(168px,20vw,274px);gap:10px}
+  .people-photo-grid .people-wide,.mobility-land{grid-row:auto;grid-column:auto}
+  .mobility-title{display:flex;align-items:baseline;gap:14px;padding-bottom:10px}
+  .mobility-title p{font-size:17px;letter-spacing:.03em}
+  .mobility-title h4{font-size:34px;line-height:1.15;margin:0}
+  .place-poster>p{font-size:clamp(45px,6.3vw,88px)}
+  .place-poster figure{height:clamp(190px,23vw,310px)}
+  .machine{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:12px;padding:15px 0}
+  .machine-input{grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid #7e7275;font-size:clamp(21px,3vw,43px)}
+  .machine>.machine-arrow:nth-child(2){display:none}
+  .machine>.machine-arrow:nth-child(4){font-size:0;margin:0}
+  .machine>.machine-arrow:nth-child(4)::after{content:"→";font-size:34px}
+  .machine-step{display:block;padding-block:10px}
+  .machine-step>b{font-size:clamp(38px,5vw,76px)}
+  .machine-step>p{font-size:15px;min-width:0;margin-top:9px;text-align:left}
+  .projects .section-heading{margin:19px 0 18px;display:flex;align-items:end;gap:20px;justify-content:space-between}
+  .projects .section-heading>p{margin:0;font-size:15px}
+  .project-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px}
+  .project-card{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;border:var(--line);padding:0;background:#fff8f6}
+  .project-card .project-no{position:absolute;z-index:1;top:7px;left:7px;background:var(--pink);font-size:25px;padding:3px 7px;line-height:1}
+  .project-card figure{height:clamp(128px,14.7vw,210px);min-height:0}
+  .project-card figure img{position:absolute;inset:0}
+  .project-copy{padding:12px}
+  .project-copy h3{font-size:clamp(19px,2vw,30px);margin:7px 0}
+  .project-copy>p{font-size:15px;line-height:1.58}
+  .project-copy .text-link{font-size:12px;margin-top:5px;padding-block:5px}
+  .project-list+.note{margin-top:11px}
+  .value{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);column-gap:20px}
+  .value>.section-label,.value>h2,.value-end{grid-column:1/-1}
+  .value h2 br{display:none}
+  .value .value-words li{font-size:clamp(28px,3.6vw,54px);padding:6px 9px 10px;min-width:0}
+  .value .value-words li>span{font-size:10px}
+  .value-end{grid-row:4;margin:14px 0 0;gap:4%}
+  .value .value-photo{grid-column:2;grid-row:3;height:100%;min-height:160px}
+  .value .value-photo img{position:absolute;inset:0}
+  .corolla-word{font-size:clamp(52px,8.4vw,120px);line-height:.95;margin:29px 0 20px}
+  .corolla-word>span{display:inline-block;margin-right:.12em}
+  .corolla-word>span:last-child{margin-right:0}
+  #projects-workflow .guide-concept,#projects-workflow .concept-key,#projects-workflow .concept-note,#projects-workflow .guide-details{max-width:min(720px,67%)}
+  #projects-workflow .guide-concept img{object-fit:contain}
+  main :is(section,article.pillar)[id]{scroll-margin-top:calc(var(--omc-head) + 8px)}
+
+}
 </style><script defer src="./consortium-public/chapter-progress.js"></script></head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-head chapter-header" id="chapter-header">
