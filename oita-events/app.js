@@ -13,7 +13,7 @@
   const matches = event => matchesTopic(event) && (!state.after || event.end >= revealDate);
   function dateRelation(event) {
     if (event.start < revealDate) return event.end >= revealDate ? "12/6目標日をまたぐ会期" : "12/6目標日より前";
-    return event.start >= schedule.launch.date ? "1/26発足目標日以降" : "12/6目標日以降";
+    return event.start >= schedule.launch.date ? "1/28設立予定日以降" : "12/6目標日以降";
   }
   function roleBadges(event) {
     return `<div class="role-badges" aria-label="大分県の関わり">${event.prefecture.roles.map(id => {const item = role(id);return `<span class="role-badge role-${item.group}" title="${escape(item.explanation)}">${escape(item.label)}</span>`;}).join("")}</div>`;
@@ -44,7 +44,7 @@
       link.classList.toggle("is-unavailable", !hasResults);link.setAttribute("aria-disabled", String(!hasResults));
       link.title = hasResults ? `${month.year}年${Number(month.number)}月へ` : "この月には該当するイベントがありません";
       if (!hasResults) return "";
-      const divider = month.key === revealDate.slice(0,7) ? `<aside class="reveal-divider"><strong>12.06</strong><p>空フェスでのお披露目目標<span>未確定・調整中。12/5の催しは目標日より前</span></p><span class="reveal-right">REVEAL TARGET / TBC</span></aside>` : month.key === schedule.launch.date.slice(0,7) ? `<aside class="reveal-divider"><strong>01.26</strong><p>コンソーシアム正式発足目標<span>2027年1月26日。仮・調整中（未確定）</span></p><span class="reveal-right">LAUNCH TARGET / TBC</span></aside>` : "";
+      const divider = month.key === revealDate.slice(0,7) ? `<aside class="reveal-divider"><strong>12.06</strong><p>空フェスでのお披露目目標<span>未確定・調整中。12/5の催しは目標日より前</span></p><span class="reveal-right">REVEAL TARGET / TBC</span></aside>` : month.key === schedule.launch.date.slice(0,7) ? `<aside class="reveal-divider"><strong>01.28</strong><p>コンソーシアム設立予定<span>2027年1月28日（木）。設立準備中</span></p><span class="reveal-right">CONSORTIUM / LAUNCH</span></aside>` : "";
       const carryHtml = carry.length ? `<div class="carryover"><strong>この月も開催中</strong>${carry.map(event => `<a href="#event-${event.id}" data-event-jump="${event.id}">${escape(event.title)}<span>〜${Number(event.end.slice(5,7))}/${Number(event.end.slice(8,10))}</span></a>`).join("")}</div>` : "";
       return `${divider}<section class="month-section" id="month-${month.key}" aria-labelledby="heading-${month.key}"><header class="month-heading" style="--month-color:${month.color}"><h3 id="heading-${month.key}"><span class="year">${month.year}</span><span class="month-number">${month.number}</span><span class="month-name">${month.name}</span></h3><span class="event-count">${current.length}件${carry.length ? ` ＋ 継続${carry.length}件` : ""}</span><p class="month-note">${escape(month.note).replace(/\n/g,"<br>")}</p></header><div class="month-content"><div class="events-grid">${current.map(card).join("")}</div>${carryHtml}${month.key === "2027-02" ? '<p class="month-tail">02.26 / 今回のコンソーシアム事業期間の最終日</p>' : ""}</div></section>`;
     }).join("");

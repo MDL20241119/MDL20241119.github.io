@@ -3,7 +3,7 @@
 window.OITA_PROJECT_SCHEDULE = {
   updatedAt: "2026-10-07",
   reveal: {date: "2026-12-06", label: "空フェスでのお披露目目標", status: "未確定・調整中"},
-  launch: {date: "2027-01-26", label: "コンソーシアム正式発足目標", status: "仮・調整中"}
+  launch: {date: "2027-01-28", label: "コンソーシアム設立予定", status: "設立準備中"}
 };
 window.OITA_EVENTS = [
   {
@@ -803,7 +803,7 @@ window.OITA_EVENTS = [
     "time": "10:00–15:00",
     "title": "空フェスおおいた2026｜2日目",
     "place": "大分県央飛行場",
-    "description": "県の公開プログラムにe-Palette試乗体験を掲載。",
+    "description": "第2駐車場から会場までe-Palette試乗体験を予定。",
     "attention": "入場無料・事前登録制（当日登録可）。最新の実施内容は県の公式案内をご確認ください。",
     "sources": [
       "https://pref.oita.jp/site/sme/sorafesoita2026-day2.html",
@@ -822,7 +822,7 @@ window.OITA_EVENTS = [
       ],
       "summary": "大分県の次世代空モビリティ機運醸成事業として実施。県の公式案内に日程・会場を掲載。"
     },
-    "asOf": "2026-11-19"
+    "asOf": "2026-12-05"
   },
   {
     "id": "renoir-lecture",
@@ -1008,9 +1008,9 @@ window.OITA_EVENTS = [
     "photo": "marathon",
     "mobility": true,
     "priority": 1,
-    "priorityStage": "正式発足目標後の連携候補",
-    "note": "選手受付は2/6、本大会は2/7。1/26の正式発足目標後の連携候補。",
-    "priorityText": "1/26の正式発足目標後の候補として優先確認。受付会場・交通規制・車両配置条件を相談。出展・運行は未決定。",
+    "priorityStage": "設立予定日後の連携候補",
+    "note": "選手受付は2/6、本大会は2/7。1/28の設立予定日後の連携候補。",
+    "priorityText": "1/28の設立予定日後の候補として優先確認。受付会場・交通規制・車両配置条件を相談。出展・運行は未決定。",
     "month": "2027-02",
     "status": "日程公表",
     "contact": "別府大分毎日マラソン事務局",
@@ -1073,7 +1073,7 @@ window.OITA_MONTHS = [
     "year": "2027",
     "name": "JANUARY",
     "color": "#F23BC8",
-    "note": "1/26正式発足目標。\n仮・調整中。"
+    "note": "1/28（木）設立予定。\n設立準備中。"
   },
   {
     "key": "2027-02",
