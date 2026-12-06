@@ -138,7 +138,7 @@
   function policyContents(){
     const groups=[
       ['programs','国の制度',[
-        ['制度の一覧','#programs'],['COMmmmONS',programHref('commmmons')]
+        ['制度の一覧','#programs'],['COMmmmONS',programHref('commmmons')],['令和8年度 地域交通DXの採択34件',regionURL+'#awards?series=dx']
       ]],
       ['region','地域の実績',[
         ['自治体・事例の一覧',regionURL],['テーマで探す','#home?section=policy-themes'],['函館のAIデマンド交通',regionURL+'#case/P-6422aebbf7747201']
