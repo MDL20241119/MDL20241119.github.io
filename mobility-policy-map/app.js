@@ -30,7 +30,6 @@
    const agencyButton=(name='')=>'<button type="button" data-agency="'+escape(name)+'"'+(name?' data-organizer="'+agencyKey(name)+'"':'')+' aria-pressed="'+(!name)+'" aria-controls="docs">'+(name?agencyMark(name):'すべて')+'</button>';
    $('stats').innerHTML=[[agencies.length,'府省庁'],[groups.length,'会議体'],[meetings.reduce((a,m)=>a+m.docs.length,0),'原本PDF']].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
    $('status').textContent='資料確認 '+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.checkedAt))+' JST';
-   $('watch').textContent='資料は官公庁の原本にリンク。提案・検討中・決定済みは同じ扱いにしません。';
    if(photos[0])document.querySelector('.hero-media').style.setProperty('--hero','url("photos/'+photos[0][0]+'")');
    $('gallery').innerHTML=photos.map(([file,caption,author,original,license])=>'<figure><img loading="lazy" src="photos/'+escape(file)+'" alt="'+escape(caption)+'"><figcaption><b>'+escape(caption)+'</b><br>写真：'+escape(author)+'／<a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(original)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>・<a href="https://creativecommons.org/licenses/'+escape(license)+'/" target="_blank" rel="noopener noreferrer">CC '+escape(license.toUpperCase().replace("/"," "))+'</a>（縮小）</figcaption></figure>').join('');
    $('map-layout').innerHTML='<div class="network-rail" aria-hidden="true"><i></i><i></i><i></i></div>'+path.map(step=>{
