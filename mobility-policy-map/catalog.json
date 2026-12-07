@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T12:55:14.755Z",
+  "checkedAt": "2026-12-07T22:08:31.353Z",
   "groups": [
     {
       "id": "cao",
@@ -40,6 +40,14 @@
       "lane": "地域実装",
       "role": "地域交通・物流の普及と車両安全",
       "url": "https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html"
+    },
+    {
+      "id": "vehicle-safety",
+      "agency": "国土交通省",
+      "name": "車両安全対策検討会",
+      "lane": "規制改革",
+      "role": "車両安全基準、事故報告・調査、リコールの検討",
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_tk7_000005.html"
     },
     {
       "id": "cities",
@@ -236,6 +244,28 @@
         "4つの提出主体"
       ],
       "state": "資料掲載"
+    },
+    {
+      "id": "vehicle-safety",
+      "date": "2026-12-03",
+      "title": "第3回 車両安全対策検討会｜レベル4の安全対策",
+      "note": "国交省が、事業者からの事故等報告、専門的な原因調査、リコール対象、改造車の検査に関する制度整備の方向性を整理。施行済みの義務ではない。",
+      "url": "https://www.mlit.go.jp/report/press/jidosha10_hh_000362.html",
+      "docs": [
+        {
+          "author": "国土交通省 物流・自動車局",
+          "title": "安全な自動運転車の普及に向けた対策の方向性",
+          "note": "国への報告主体、運輸安全委員会による調査、後付けの自動運行装置の製作者に関わるリコールと、改造時の構造等変更検査を示す。",
+          "url": "https://www.mlit.go.jp/report/press/content/002049102.pdf",
+          "flag": "方針"
+        }
+      ],
+      "labels": [
+        "レベル4",
+        "安全・事故報告",
+        "リコール"
+      ],
+      "state": "方針公表・制度整備へ"
     },
     {
       "id": "rules",
