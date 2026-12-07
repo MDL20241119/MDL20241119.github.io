@@ -36,10 +36,10 @@ function update(reset=false){
  if(reset||range!==signature){selectedCode=null;expanded=false;signature=range}
  const city=origin.value.length===5; const source=(city?dataset.cities:dataset.origins)?.[origin.value];if(!source?.destinations){focus.textContent='この地域のデータはありません';rank.replaceChildren();map.replaceChildren();return;}
  const fromName=origin.selectedOptions[0].textContent;const original=source.source||dataset.source;if(original?.url?.startsWith('https://www.e-stat.go.jp/')){by('od-source').href=original.url;by('od-source').textContent=(origin.value==='44201'?'総務省・参考表2（大分市、10歳刻み）':'総務省・人口移動報告 表8-2')+' ↗';}const list=source.destinations.map(o=>{const a=Number.isFinite(o.ages?.[k]?.[sex])?[o.ages[k][sex]]:bins.map(b=>o.ages?.[b]?.[sex]);return {...o,count:a.every(Number.isFinite)?a.reduce((p,n)=>p+n,0):null};}).filter(o=>Number.isFinite(o.count)).sort((a,b)=>b.count-a.count||a.code.localeCompare(b.code));
- if(!list.length){focus.textContent=origin.value==='44201'?'大分市は10歳刻みのデータです。20〜24歳・25〜29歳は「20代」で見られます。':'この条件のデータはありません';rank.replaceChildren();map.replaceChildren();more.hidden=true;return;}
+ if(!list.length){focus.textContent=origin.value==='44201'?'大分市は10歳刻みで、60歳以上はまとめて公表されています。':'この条件のデータはありません';rank.replaceChildren();map.replaceChildren();more.hidden=true;return;}
  const sum=list.reduce((acc,z)=>acc+z.count,0),top=list[0].count||1;
  if(!list.some(z=>z.code===selectedCode)) selectedCode=list[0].code;
- focus.replaceChildren(node('span','',fromName+' ｜ '+label+'・'+sexName[sex]+(city?'の市外転出':'の県外転出')), node('b','',number.format(sum)),node('span','','人'));
+ focus.replaceChildren(node('span','',fromName+' ｜ '+(origin.value==='44201'&&k==='d60'?'60歳以上':label)+'・'+sexName[sex]+(city?'の市外転出':'の県外転出')), node('b','',number.format(sum)),node('span','','人'));
  rank.replaceChildren();
  for(const [i,x] of (expanded?list:list.slice(0,6)).entries()){
   const li=node('li'),b=node('button');b.type='button';b.dataset.dest=x.code;b.setAttribute('aria-pressed',String(x.code===selectedCode));b.append(node('small','',String(i+1)),node('span','',x.name));const bar=node('span','od-bar');bar.setAttribute('aria-hidden','true');const fill=node('i');fill.style.width=(x.count/top*100)+'%';bar.append(fill);b.append(bar,node('strong','',number.format(x.count)+'人'));li.append(b);rank.append(li);
