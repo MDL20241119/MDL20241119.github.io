@@ -1,0 +1,26 @@
+/* Progressive decoration only; no layout or visibility dependency. */
+.flow-reading{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#50ffe0 0%,#9fffe7 55%,#ff7eac 100%);z-index:100;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.mast a.flow-current,.dock a.flow-current{color:var(--aqua,#50ffe0);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:5px}
+:where(#documents,#map,#briefing,#motion,#photos){scroll-margin-block-start:12px}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .flow-reading{transition:transform 100ms linear}
+  .flow-start .hero-copy>.kicker{animation:flow-in 420ms cubic-bezier(.2,.7,.2,1) both}
+  .flow-start .hero h1{animation:flow-in 520ms 45ms cubic-bezier(.2,.7,.2,1) both}
+  .flow-start .hero-copy>p{animation:flow-in 520ms 100ms cubic-bezier(.2,.7,.2,1) both}
+  .flow-start .hero-media{animation:flow-tint 560ms 65ms ease-out both}
+  .flow-arrive{animation:flow-arrive 530ms cubic-bezier(.2,.72,.25,1) both}
+  .flow-arrive .meter i{transform-origin:left;animation:flow-fill 760ms 75ms cubic-bezier(.2,.72,.25,1) both}
+  .flow-arrive .roadmap>span{animation:flow-step 430ms ease-out both}
+  .flow-arrive .roadmap>span:nth-child(2){animation-delay:80ms}
+  .flow-arrive .roadmap>span:nth-child(3){animation-delay:160ms}
+  .flow-edge-in{animation:flow-edge 440ms ease-out both}
+  :where(.original,.filter button,.dock a,.mast nav a){transition:color 170ms ease,background-color 170ms ease,border-color 170ms ease}
+}
+@media (prefers-reduced-motion:reduce){.flow-reading{display:none}}
+@keyframes flow-in{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flow-tint{from{opacity:.7;filter:saturate(.65)}to{opacity:1;filter:saturate(1)}}
+@keyframes flow-arrive{from{opacity:.84;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flow-fill{from{transform:scaleX(.12)}to{transform:scaleX(1)}}
+@keyframes flow-step{from{transform:translateY(4px);opacity:.76}to{transform:translateY(0);opacity:1}}
+@keyframes flow-edge{from{opacity:.68}to{opacity:1}}
