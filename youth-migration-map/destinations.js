@@ -45,7 +45,7 @@ function update(reset=false){
   const li=node('li'),b=node('button');b.type='button';b.dataset.dest=x.code;b.setAttribute('aria-pressed',String(x.code===selectedCode));b.append(node('small','',String(i+1)),node('span','',x.name));const bar=node('span','od-bar');bar.setAttribute('aria-hidden','true');const fill=node('i');fill.style.width=(x.count/top*100)+'%';bar.append(fill);b.append(bar,node('strong','',number.format(x.count)+'人'));li.append(b);rank.append(li);
   b.addEventListener('click',()=>{selectedCode=x.code;rank.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',String(y.dataset.dest===selectedCode)));describe(list,fromName);});
  }
- more.hidden=list.length<=6;more.textContent=expanded?'上位6件だけ表示':list.length+'都道府県すべて表示 ↓';more.setAttribute('aria-expanded',String(expanded));describe(list,fromName);
+ more.hidden=list.length<=6;more.textContent=expanded?'上位6件だけ表示':list.length+'件すべて表示 ↓';more.setAttribute('aria-expanded',String(expanded));describe(list,fromName);
 }
 origin.addEventListener('change',()=>update(true));more.addEventListener('click',()=>{expanded=!expanded;update();});
 let hasNetRendered=!!choice.querySelector('b');
