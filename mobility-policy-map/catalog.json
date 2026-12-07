@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T13:25:00+09:00",
+  "checkedAt": "2026-12-07T14:55:00+09:00",
   "groups": [
     {
       "id": "cao",
@@ -169,9 +169,38 @@
       "id": "cao",
       "date": "2026-12-03",
       "title": "第1回 自動運転・モビリティ サブWG",
-      "note": "newmo、Tesla Japan、静岡県、いすゞ自動車が資料を提出。",
+      "note": "企業3社と静岡県の提出資料4本。提出資料は決定事項ではありません。",
       "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_agenda.html",
-      "docs": [],
+      "docs": [
+        {
+          "author": "newmo",
+          "title": "自動運転の推進に関する提出資料",
+          "note": "newmoの提出資料。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_01.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "Tesla Japan",
+          "title": "自動運転の推進に関する提出資料",
+          "note": "Tesla Japanの提出資料。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_02.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "静岡県",
+          "title": "静岡県の地域交通と公共ライドシェア",
+          "note": "県内の導入状況と、市町を越えた運行管理の取り組み。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_03.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "いすゞ自動車",
+          "title": "自動運転の推進に関する提出資料",
+          "note": "いすゞ自動車の提出資料。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_04.pdf",
+          "flag": "資料"
+        }
+      ],
       "labels": [
         "4つの提出主体"
       ],
@@ -182,13 +211,41 @@
       "date": "2026-11-27",
       "title": "第7回 AI時代の自動運転・社会的ルール サブWG",
       "note": "社会的ルールの整理状況と重点施策の進み具合を確認。",
-      "url": "https://www.digital.go.jp/councils/mobility-subworking-group",
+      "url": "https://www.digital.go.jp/councils/mobility-subworking-group/381811c5-6db7-4cca-82d9-58b059286d5e",
       "docs": [
         {
           "author": "デジタル庁",
           "title": "自動運転の社会的ルールと重点施策の進捗",
           "note": "事故等の原因調査、関係者の役割と重点施策の整理を読む。",
           "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/381811c5-6db7-4cca-82d9-58b059286d5e/d4afd30b/20261127_meeting_mobility-subworking-group_outline_03.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "2026年6月のWP.29改正",
+          "note": "自動運転に関係する国際基準の改正。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/381811c5-6db7-4cca-82d9-58b059286d5e/032cc157/20261127_meeting_mobility-subworking-group_outline_04.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "警察庁",
+          "title": "自動運転と道路交通法の解釈",
+          "note": "法律の解釈に関する警察の取り組み。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/381811c5-6db7-4cca-82d9-58b059286d5e/be62331a/20261127_meeting_mobility-subworking-group_outline_05.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "日本損害保険協会",
+          "title": "自動運転と任意自動車保険",
+          "note": "事故時の迅速な被害者救済に向けた取り組み。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/381811c5-6db7-4cca-82d9-58b059286d5e/b70bb359/20261127_meeting_mobility-subworking-group_outline_06.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "デジタル庁",
+          "title": "走行データの共有",
+          "note": "走行データ等を共有する仕組みの検討。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/381811c5-6db7-4cca-82d9-58b059286d5e/0c970151/20261127_meeting_mobility-subworking-group_outline_07.pdf",
           "flag": "資料"
         }
       ],
