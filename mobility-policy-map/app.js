@@ -11,10 +11,12 @@
    const {groups,meetings,photos}=data, G=new Map(groups.map(g=>[g.id,g]));
    let group='',agency='',stage='';
    const path=[
-    {key:'plan',number:'01',title:'方針をつくる',topics:'政府横断の計画・目標',lanes:['司令塔・計画'],color:'var(--aqua)',edge:'計画から制度へ'},
-    {key:'rules',number:'02',title:'ルールを整える',topics:'交通規則・事故対応・安全',lanes:['規制改革'],color:'var(--hot)',edge:'制度から現場へ'},
-    {key:'delivery',number:'03',title:'現場で実装する',topics:'地域交通・インフラ・産業',lanes:['地域実装','道路・通信','産業・データ'],color:'var(--gold)'}
+    {key:'plan',number:'A',title:'方針・目標',topics:'国全体の計画と普及目標',lanes:['司令塔・計画'],icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>'},
+    {key:'rules',number:'B',title:'ルール・安全',topics:'法制度・交通ルール・事故対応',lanes:['規制改革'],icon:'<path d="M12 2l8 4v6c0 4-3 7-8 10-5-3-8-6-8-10V6z"/><path d="m8 12 3 3 5-6"/>'},
+    {key:'delivery',number:'C',title:'社会実装',topics:'地域交通・道路・通信・産業',lanes:['地域実装','道路・通信','産業・データ'],icon:'<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 12h18M7 19v2m10-2v2"/><circle cx="7.5" cy="15" r=".75"/><circle cx="16.5" cy="15" r=".75"/>'}
    ];
+   const pins=new Map(['digital','cas','cao','rules','safety','mlit','cities','infra','its','industry','lifeline'].map((id,i)=>[id,String(i+1).padStart(2,'0')]));
+   const pin=g=>'<span class="conference-pin" aria-hidden="true">'+(pins.get(g.id)||'•')+'</span>';
    const pathFor=g=>path.find(step=>step.lanes.includes(g?.lane));
    const members=step=>groups.filter(g=>pathFor(g)===step);
    const agencies=[...new Set(groups.flatMap(g=>g.agency.split('・')))];
@@ -23,10 +25,9 @@
    $('watch').textContent='資料は官公庁の原本にリンク。提案・検討中・決定済みは同じ扱いにしません。';
    if(photos[0])document.querySelector('.hero-media').style.setProperty('--hero','url("photos/'+photos[0][0]+'")');
    $('gallery').innerHTML=photos.map(([file,caption,author,original,license])=>'<figure><img loading="lazy" src="photos/'+escape(file)+'" alt="'+escape(caption)+'"><figcaption><b>'+escape(caption)+'</b><br>写真：'+escape(author)+'／<a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(original)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>・<a href="https://creativecommons.org/licenses/'+escape(license)+'/" target="_blank" rel="noopener noreferrer">CC '+escape(license.toUpperCase().replace("/"," "))+'</a>（縮小）</figcaption></figure>').join('');
-   $('map-layout').innerHTML=path.map(step=>{
-    const roster=members(step);
-    const n=meetings.filter(m=>roster.some(g=>g.id===m.id)).length;
-    return '<div class="flow-step" style="--step-color:'+step.color+'"><button type="button" class="flow-select" data-stage="'+step.key+'" aria-pressed="false" aria-controls="docs"><span class="flow-number">'+step.number+'</span><span class="flow-copy"><b>'+step.title+'</b><small>'+step.topics+'</small></span><span class="flow-arrow" aria-hidden="true">↗</span></button><details class="flow-members"><summary>'+roster.length+'会議体 <span>·</span> '+n+'件の会議・資料</summary><div class="flow-roster">'+roster.map(g=>'<button type="button" data-group="'+escape(g.id)+'" aria-pressed="false" aria-controls="docs"><b>'+escape(g.name)+'</b><small>'+escape(g.agency)+'</small></button>').join('')+'</div></details></div>'+(step.edge?'<div class="flow-edge"><span aria-hidden="true">↓</span>'+step.edge+'</div>':'');
+   $('map-layout').innerHTML='<div class="network-rail" aria-hidden="true"><i></i><i></i><i></i></div>'+path.map(step=>{
+    const roster=members(step).sort((a,b)=>(pins.get(a.id)||'99').localeCompare(pins.get(b.id)||'99'));
+    return '<section class="network-phase" data-phase="'+step.key+'"><button type="button" class="network-phase-head" data-stage="'+step.key+'" aria-pressed="false" aria-controls="docs"><span class="phase-icon"><svg aria-hidden="true" viewBox="0 0 24 24">'+step.icon+'</svg></span><span class="phase-copy"><span class="phase-index">'+step.number+' / '+roster.length+' 会議体</span><b>'+step.title+'</b><small>'+step.topics+'</small></span><span class="phase-go" aria-hidden="true">↗</span></button><div class="network-roster">'+roster.map(g=>'<button type="button" class="network-node" data-group="'+escape(g.id)+'" data-conference="'+escape(g.id)+'" aria-pressed="false" aria-controls="docs">'+pin(g)+'<span class="node-copy"><b>'+escape(g.name)+'</b><small>'+escape(g.agency)+'</small></span><span class="node-go" aria-hidden="true">↗</span></button>').join('')+'</div></section>';
    }).join('');
    $('filter').innerHTML=['すべて',...agencies].map((n,i)=>'<button type="button" data-agency="'+(i?escape(n):'')+'" aria-pressed="'+(!i)+'">'+escape(n)+'</button>').join('');
    const documentCard=d=>'<article class="doc"><div class="doc-text"><span class="badge">'+escape(d.author)+'｜'+escape(d.flag)+'</span><h4>'+escape(d.title)+'</h4><p>'+escape(d.note)+'</p></div>'+link(d.url,'PDF原本','pdf')+'</article>';
@@ -37,7 +38,7 @@
     const state='<span class="tag '+(upcoming?'pending':'')+'">'+escape(m.state)+'</span>';
     const direct=subset.length===1?link(subset[0].url,'PDF原本','original direct'):'';
     const original=link(m.url,m.url.endsWith('.pdf')?'原本PDF':'公式ページ','original');
-    return '<article class="meeting"><div class="meeting-head">'+date+'<div class="meeting-main"><span class="stamp">'+escape(g.agency)+'</span><h3>'+escape(m.title)+'</h3><div class="meeting-meta">'+state+' '+(subset.length?'<span class="quantity">'+subset.length+'本のPDF</span>':'')+'</div></div><div class="meeting-actions">'+(direct||original)+'</div></div><details class="meeting-more"'+(open?' open':'')+'><summary>'+(subset.length>1?'資料 '+subset.length+'本・要点':subset.length===1?'要点と会議ページ':'議題・内容')+'</summary><p>'+escape(m.note)+'</p>'+(direct?original:'')+(subset.length?'<div class="cards">'+subset.map(documentCard).join('')+'</div>':'')+'</details></article>';
+    return '<article class="meeting" data-conference="'+escape(g.id)+'"><div class="meeting-head">'+date+'<div class="meeting-main"><div class="conference-origin">'+pin(g)+'<span><b>'+escape(g.name)+'</b><small>'+escape(g.agency)+'</small></span></div><h3>'+escape(m.title)+'</h3><div class="meeting-meta">'+state+' '+(subset.length?'<span class="quantity">'+subset.length+'本のPDF</span>':'')+'</div></div><div class="meeting-actions">'+(direct||original)+'</div></div><details class="meeting-more"'+(open?' open':'')+'><summary>'+(subset.length>1?'資料 '+subset.length+'本・要点':subset.length===1?'要点と会議ページ':'議題・内容')+'</summary><p>'+escape(m.note)+'</p>'+(direct?original:'')+(subset.length?'<div class="cards">'+subset.map(documentCard).join('')+'</div>':'')+'</details></article>';
    };
    const normalize=s=>String(s).normalize('NFKC').toLocaleLowerCase();
    const render=()=>{
@@ -58,7 +59,8 @@
    $('map-layout').addEventListener('click',e=>{
     const b=e.target.closest('[data-group],[data-stage]');if(!b)return;
     group=b.dataset.group||'';stage=b.dataset.stage||'';agency='';$('q').value='';render();
-    if(window.matchMedia('(max-width: 840px)').matches)$('documents').scrollIntoView({block:'start'});
+    $('documents').scrollIntoView({block:'start'});
+    if(e.detail===0)$('docs-title').focus({preventScroll:true});
    });
    $('focus-search').addEventListener('click',()=>setTimeout(()=>$('q').focus(),80));
    render();

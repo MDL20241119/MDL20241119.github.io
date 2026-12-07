@@ -109,34 +109,115 @@ footer{margin:40px 0 26px;border-top:1px solid var(--rule);padding-top:12px;colo
 @media(max-width:355px){.hero-media{width:36px;height:27px}.mast nav a{padding-inline:2px}.photos,.video-wall{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Compact editorial policy relationship diagram. */
-.policy-flow{gap:0;grid-template-columns:minmax(0,1fr)}
-.flow-step{min-width:0;background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--step-color)}
-.flow-select{display:grid;grid-template-columns:25px minmax(0,1fr) 14px;gap:7px;align-items:center;width:100%;padding:8px 7px;min-height:51px;border:0;text-align:left;background:transparent}
-.flow-number{display:grid;place-items:center;color:var(--step-color);font:900 1.15rem/1 var(--number);letter-spacing:-.04em}
-.flow-copy{min-width:0}
-.flow-copy b,.flow-copy small{display:block;line-height:1.28}
-.flow-copy b{font-size:.92rem;letter-spacing:-.024em}
-.flow-copy small{margin-top:3px;color:var(--dim);font-size:.72rem}
-.flow-arrow{color:var(--step-color);font-weight:900}
-.flow-select:hover,.flow-select[aria-pressed="true"]{background:var(--step-color);color:var(--black)}
-.flow-select:hover :is(.flow-number,.flow-copy small,.flow-arrow),.flow-select[aria-pressed="true"] :is(.flow-number,.flow-copy small,.flow-arrow){color:var(--black)}
-.flow-edge{display:flex;align-items:center;gap:9px;padding:1px 12px;color:var(--dim);font-size:.68rem;line-height:1.5}
-.flow-edge span{color:var(--white);font-size:1rem;font-weight:800}
-.flow-members{border-top:1px solid var(--rule);min-width:0}
-.flow-members summary{font-size:.72rem;cursor:pointer;color:var(--dim);padding:6px 8px;min-height:33px;overflow-wrap:anywhere}
-.flow-members summary:hover{color:var(--white)}
-.flow-members summary span{color:var(--step-color)}
-.flow-roster{display:grid;gap:0;padding:0 8px 4px}
-.flow-roster button{font-size:.79rem;line-height:1.26;text-align:left;background:transparent;border:0;border-top:1px solid var(--rule);min-height:42px;padding:6px 2px}
-.flow-roster button small{display:block;margin-top:3px;font-size:.67rem;color:var(--dim)}
-.flow-roster button:hover,.flow-roster button[aria-pressed="true"]{color:var(--step-color)}
-.flow-caption{margin-top:8px;color:var(--dim);font-size:.69rem;line-height:1.45}
-@media (min-width:660px) and (max-width:840px){
- .policy-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.25fr) minmax(0,1fr) minmax(0,.25fr) minmax(0,1fr);align-items:start}
- .flow-edge{display:grid;place-items:center;text-align:center;padding:2px 1px;font-size:.67rem;line-height:1.3}
- .flow-edge span{transform:rotate(-90deg)}
+
+/* Policy network: colour and number identify a committee everywhere. */
+[data-conference]{--committee:#9fb7c8}
+[data-conference="digital"]{--committee:#61e2ed}
+[data-conference="cas"]{--committee:#b1a8ff}
+[data-conference="cao"]{--committee:#ff83bb}
+[data-conference="rules"]{--committee:#ffad80}
+[data-conference="safety"]{--committee:#ffd573}
+[data-conference="mlit"]{--committee:#64e8ab}
+[data-conference="cities"]{--committee:#a6dc78}
+[data-conference="infra"]{--committee:#7abaff}
+[data-conference="its"]{--committee:#94a0ff}
+[data-conference="industry"]{--committee:#f1a0f5}
+[data-conference="lifeline"]{--committee:#ebc498}
+.hero{margin-top:clamp(10px,1.8vw,24px)}
+.hero-copy{padding:clamp(12px,1.9vw,24px)}
+.hero h1{font-size:clamp(2rem,4.5vw,4.1rem)}
+.hero .stats{margin-top:.65rem}
+.directory-shell{grid-template-columns:minmax(0,1fr);margin-block-start:clamp(28px,5vw,62px)}
+.relation-map{margin-top:0!important}
+#map .map-heading{display:flex;align-items:end;justify-content:space-between;gap:8px 22px;margin-bottom:12px;border-color:#7195ae}
+#map .map-heading h2{font-size:clamp(1.65rem,4vw,3rem);margin:3px 0;line-height:1.1}
+.map-heading p{color:#cad3dc;font-size:clamp(.76rem,1.35vw,.93rem)}
+.map-all{display:inline-flex;align-items:center;gap:.45em;justify-content:center;padding:5px 9px;min-height:40px;white-space:nowrap;font-size:.79rem;color:var(--aqua);text-decoration:none;border-bottom:1px solid #3d7371}
+.map-all:hover{background:#16323a}
+.map-explainer{position:relative;isolation:isolate;overflow:hidden;padding:clamp(12px,2vw,23px);background:linear-gradient(140deg,#122433 0%,#131a27 50%,#17242a 100%);border:1px solid #435465;border-radius:14px}
+.map-circuit{position:absolute;z-index:-1;inset:0;width:100%;height:100%;opacity:.31;pointer-events:none}
+.map-circuit path{stroke:#78a6bb;stroke-width:1.1;stroke-dasharray:4 9;vector-effect:non-scaling-stroke}
+.map-circuit circle{fill:#84b8d2}
+#map .policy-flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr) minmax(0,1.74fr);align-items:stretch;gap:clamp(8px,1.4vw,17px);isolation:isolate}
+.network-rail{display:flex;position:absolute;z-index:-1;inset:34px -6px auto;align-items:center;justify-content:space-between;height:2px;background:linear-gradient(90deg,#61e2ed,#ff83bb 47%,#64e8ab);pointer-events:none}
+.network-rail i{width:7px;height:7px;border-radius:50%;background:#c4ecf6;box-shadow:0 0 10px #5ae5df88}
+.network-phase{--phase:#6ee5e9;min-width:0;overflow-wrap:anywhere;background:#101722;border:1px solid #4c6372;border-radius:10px;box-shadow:0 6px 22px #060b1354}
+.network-phase[data-phase="rules"]{--phase:#ff97c2}
+.network-phase[data-phase="delivery"]{--phase:#78eabd}
+.network-phase-head{display:grid;grid-template-columns:clamp(32px,4vw,52px) minmax(0,1fr) 12px;align-items:center;gap:clamp(6px,1vw,11px);width:100%;min-height:82px;padding:9px 10px;appearance:none;background:#1a2636;border:0;border-top:3px solid var(--phase);border-bottom:1px solid #435163;border-radius:9px 9px 0 0;text-align:left}
+.network-phase-head:hover,.network-phase-head[aria-pressed="true"]{background:#26384a}
+.phase-icon{display:grid;place-items:center;width:100%;aspect-ratio:1;background:#101823;border:1px solid #466173;border-radius:50%;color:var(--phase)}
+.phase-icon svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.phase-copy{display:grid;gap:2px;line-height:1.22;min-width:0}
+.phase-index{font:900 .7rem/1.15 var(--number);letter-spacing:.07em;color:var(--phase)}
+.phase-copy b{font-size:clamp(1.02rem,2.05vw,1.65rem);letter-spacing:-.045em}
+.phase-copy small{color:#cad3dc;font-size:clamp(.68rem,1vw,.82rem)}
+.phase-go{color:var(--phase);font-weight:850;align-self:start}
+.network-roster{display:grid;align-content:start;grid-template-columns:minmax(0,1fr);gap:5px;padding:6px}
+[data-phase="delivery"] .network-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+.network-node{display:grid;grid-template-columns:25px minmax(0,1fr) 10px;align-items:center;gap:6px;min-width:0;min-height:56px;padding:5px 6px;border:1px solid #3b4c60;border-left:2px solid var(--committee);border-radius:6px;background:#172130;text-align:left}
+.network-node:hover,.network-node[aria-pressed="true"]{border-color:var(--committee);background:#26384a}
+.conference-pin{background:var(--committee);color:#111b24;display:inline-grid;place-content:center;align-self:center;width:24px;height:24px;flex:0 0 24px;white-space:nowrap;font:900 .72rem/1 var(--number);font-variant-numeric:tabular-nums;border-radius:4px;letter-spacing:.02em}
+.node-copy{display:grid;gap:2px;min-width:0}
+.node-copy b{font-size:clamp(.74rem,1vw,.91rem);line-height:1.25;overflow-wrap:anywhere}
+.node-copy small{font-size:.64rem;line-height:1.15;color:#bfcbd7}
+.node-go{font-size:.78rem;line-height:1;color:var(--committee)}
+#map .flow-caption{color:#cbd4dc;margin:11px 0 0}
+.map-feature{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px 12px;margin-top:8px;border:1px solid #51364a;border-left:3px solid var(--committee);border-radius:7px;padding:7px 11px;background:#241a28}
+.map-feature b,.map-feature small{display:block}
+.map-feature b{font-size:clamp(.92rem,1.6vw,1.12rem);line-height:1.3}
+.map-feature small{color:#d6c1d1;font-size:.68rem;line-height:1.3;margin-top:3px}
+.map-feature .original{min-height:38px}
+.meeting{border-left:3px solid var(--committee);padding-left:10px;margin-bottom:5px;background:#151921}
+.meeting-date{color:var(--committee)}
+.conference-origin{display:flex;gap:7px;align-items:center;margin:0 0 6px;color:var(--committee)}
+.conference-origin span:not(.conference-pin){min-width:0;display:flex;align-items:baseline;gap:1px 8px;flex-wrap:wrap}
+.conference-origin b{font-size:.79rem;line-height:1.25}
+.conference-origin small{color:#bcc9d6;font-size:.67rem}
+.conference-origin .conference-pin{height:19px;width:22px;flex-basis:22px}
+.meeting-more summary{color:var(--committee)}
+.doc{border-left-color:var(--committee)}
+.doc .badge{color:#bbd6df}
+@media(max-width:950px){
+ #map .policy-flow{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr) minmax(0,1.56fr)}
+ .network-node{grid-template-columns:22px minmax(0,1fr);gap:5px}
+ .network-node .conference-pin{width:21px;height:22px}
+ .node-go{display:none}
 }
-@media (max-width:460px){.flow-members summary{min-height:39px}.flow-select{min-height:52px}.flow-caption{font-size:.71rem}}
-@media(max-width:670px){.mast nav a:nth-child(2){display:grid}.mast nav a:nth-child(4){display:none}}
-@media(max-width:460px){.mast nav a:nth-child(3){display:none}}
+@media(max-width:700px){
+ #map .policy-flow{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:11px}
+ .network-rail{inset:2px auto 2px 2px;width:2px;height:auto;flex-direction:column;background:linear-gradient(#61e2ed,#ff83bb,#64e8ab)}
+ .network-rail i{height:5px;width:5px}
+ .map-explainer{padding:9px 7px 9px 7px;border-radius:9px}
+ .network-phase-head{min-height:49px;grid-template-columns:30px minmax(0,1fr) 11px;padding:4px 7px;gap:6px}
+ .phase-copy{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:6px;justify-content:start}
+ .phase-index{grid-column:1/-1;font-size:.61rem}
+ .phase-copy b{font-size:1rem;white-space:nowrap}
+ .phase-copy small{font-size:.66rem;line-height:1.2}
+ .phase-go{align-self:center}
+ .network-roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px}
+ .network-node{min-height:47px;padding:4px 4px 4px 5px;grid-template-columns:19px minmax(0,1fr)}
+ .network-node .conference-pin{width:18px;height:20px;font-size:.65rem}
+ .node-copy{gap:1px}
+ .node-copy b{font-size:.72rem}
+ .node-copy small{font-size:.59rem}
+ #map .map-heading{gap:3px 7px;margin-bottom:8px}
+ .map-all{min-height:34px;font-size:.67rem;padding-inline:2px}
+ #map .flow-caption{margin:7px 0 0 11px}
+}
+@media(max-width:440px){
+ .hero h1{font-size:clamp(1.78rem,7.5vw,2.15rem)}
+ .hero-media{inset:7px 8px auto auto}
+ .map-heading p{font-size:.72rem}
+ .map-feature{gap:7px;padding-inline:7px}
+ .map-feature .conference-pin{width:21px;height:22px}
+ .map-feature .original{padding-inline:5px}
+ .meeting{padding-left:6px}
+ .conference-origin b{font-size:.73rem}
+ .conference-origin small{font-size:.64rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .network-node,.network-phase-head{transition:background-color .16s,border-color .16s}
+ .map-circuit path{animation:map-signal 21s linear infinite}
+ @keyframes map-signal{to{stroke-dashoffset:-104}}
+}
