@@ -1,9 +1,9 @@
 'use strict';
 (() => {
  const videos=[
-  {id:'wLfhLrLmDlA',title:'永平寺｜専用道で続ける移動サービス',tag:'福井 / 地域の足',description:'遠隔監視だけで運行するレベル4サービス。車両が走る環境と、地域交通として運ぶ姿を見る。',source:'https://www.road-to-the-l4.go.jp/activity/theme01/'},
+  {id:'wLfhLrLmDlA',title:'永平寺｜専用道で走ったレベル4',tag:'福井 / 地域の足',description:'車内無人で走行したレベル4の記録。永平寺町によると、車両・システムの保証と保守の期間満了に伴い、2026年4月1日から当面運休。',source:'https://www.town.eiheiji.lg.jp/200/206/208/p010484.html'},
   {id:'KDhfrGZ89eM',title:'日立｜BRT専用道を走る自動運転バス',tag:'茨城 / 専用道',description:'公共交通の専用道で自動運転バスを検証。車両と走行ルートを映像で確認できる。',source:'https://www.road-to-the-l4.go.jp/activity/'},
-  {id:'joKABKxpCEI',title:'柏の葉｜まちの中で自動運転を試す',tag:'千葉 / 市街地',description:'市街地での走行とプロジェクト関係者の声。地域実装で検証していることをつかむ。',source:'https://www.road-to-the-l4.go.jp/activity/theme04/'}
+  {id:'joKABKxpCEI',title:'柏の葉｜まちの中で自動運転を試す',tag:'千葉 / 市街地',description:'市街地での走行と関係者の声。柏市によると、実証ルートは柏の葉キャンパス駅から東大柏キャンパスまでの2.6km。',source:'https://www.city.kashiwa.lg.jp/kotsuseisaku/living_environment/bus_taxi/jidouunkobus.html'}
  ];
  const host=document.getElementById('video-wall');
  if(!host)return;
@@ -25,7 +25,7 @@
    const title=document.createElement('h3');title.textContent=v.title;
    const detail=document.createElement('p');detail.textContent=v.description;
    const links=document.createElement('div');links.className='video-links';
-   for(const [href,label] of [['https://www.youtube.com/watch?v='+v.id,'YouTubeで見る'],[v.source,'公式プロジェクト']]){
+   for(const [href,label] of [['https://www.youtube.com/watch?v='+v.id,'YouTubeで見る'],[v.source,'公式情報']]){
     const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);
    }
    info.append(tag,title,detail,links);article.append(info);host.append(article);
