@@ -12,8 +12,8 @@
    let group='',agency='';
    const lanes=[['司令塔・計画','#61e8fe'],['規制改革','#f8a7dd'],['道路・通信','#ffe38b'],['地域実装','#91f7c0'],['産業・データ','#bbadff']];
    const agencies=[...new Set(groups.flatMap(g=>g.agency.split('・')))];
-   $('stats').innerHTML=[[agencies.length,'府省庁'],[groups.length,'会議体'],[meetings.reduce((a,m)=>a+m.docs.length,0),'原本PDF直リンク']].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
-   $('status').textContent='収録データ確認：'+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.checkedAt))+' JST｜主要会議体から順次拡充';
+   $('stats').innerHTML=[[agencies.length,'府省庁'],[groups.length,'会議体'],[meetings.reduce((a,m)=>a+m.docs.length,0),'原本PDF']].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
+   $('status').textContent='資料確認 '+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.checkedAt))+' JST';
    $('watch').textContent='資料は官公庁の原本にリンク。提案・検討中・決定済みは同じ扱いにしません。';
    if(photos[0])document.querySelector('.hero-media').style.setProperty('--hero','url("photos/'+photos[0][0]+'")');
    $('gallery').innerHTML=photos.map(([file,caption,author,original,license])=>'<figure><img loading="lazy" src="photos/'+escape(file)+'" alt="'+escape(caption)+'"><figcaption><b>'+escape(caption)+'</b><br>写真：'+escape(author)+'／<a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(original)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>・<a href="https://creativecommons.org/licenses/'+escape(license)+'/" target="_blank" rel="noopener noreferrer">CC '+escape(license.toUpperCase().replace("/"," "))+'</a>（縮小）</figcaption></figure>').join('');
@@ -35,7 +35,7 @@
     const sorted=[...meetings].sort((a,b)=>{const pending=x=>/開催予定/.test(x.state);return Number(pending(a))-Number(pending(b))||(b.date??'').localeCompare(a.date??'');});
     const matches=sorted.flatMap(m=>{const g=G.get(m.id);if((agency&&!g.agency.split('・').includes(agency))||(group&&m.id!==group))return [];const h=[g.name,g.agency,m.title,m.note,m.state,...(m.labels??[])].join(' ');const head=[g.name,g.agency,m.title,m.state].join(' ');const docs=m.docs.filter(d=>match(head+' '+[d.author,d.title,d.note].join(' ')));return match(h)||docs.length?[[m,docs]]:[];});
     const links=matches.reduce((a,[,d])=>a+d.length,0);
-    $('resultcount').textContent=(group?G.get(group).name+'｜':'')+matches.length+'件 · PDF直リンク '+links+'本';
+    $('resultcount').textContent=(group?G.get(group).name+'｜':'')+matches.length+'件 · PDF '+links+'本';
     $('docs').innerHTML=matches.map(([m,d],i)=>meetingCard(m,d,!!d.length&&(!!words.length||i===0))).join('')||'<p>該当資料はありません。省庁や検索語を変えてください。</p>';
     $('reset-filters').hidden=!(group||agency||words.length);
     document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
