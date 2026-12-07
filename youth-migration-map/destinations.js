@@ -48,7 +48,9 @@ function update(reset=false){
  more.hidden=list.length<=6;more.textContent=expanded?'上位6件だけ表示':list.length+'都道府県すべて表示 ↓';more.setAttribute('aria-expanded',String(expanded));describe(list,fromName);
 }
 origin.addEventListener('change',()=>update(true));more.addEventListener('click',()=>{expanded=!expanded;update();});
+let hasNetRendered=!!choice.querySelector('b');
 new MutationObserver(()=>{
+ if(!hasNetRendered){hasNetRendered=!!choice.querySelector('b');if(dataset)update();return;}
  if(!dataset)return;
  const pin=by('map')?.querySelector('.pin[aria-pressed="true"]')?.dataset.code;
  if(pin&&((level?.value==='pref'&&dataset.origins[pin])||(level?.value==='city'&&dataset.cities?.[pin]))&&origin.value!==pin)origin.value=pin;
