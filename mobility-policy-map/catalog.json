@@ -1,0 +1,362 @@
+{
+  "checkedAt": "2026-12-07T13:25:00+09:00",
+  "groups": [
+    {
+      "id": "cao",
+      "agency": "内閣府",
+      "name": "自動運転・モビリティ サブWG",
+      "lane": "規制改革",
+      "role": "制度上の壁と見直しの論点",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/meeting.html"
+    },
+    {
+      "id": "digital",
+      "agency": "デジタル庁",
+      "name": "モビリティWG",
+      "lane": "司令塔・計画",
+      "role": "府省横断のロードマップ",
+      "url": "https://www.digital.go.jp/councils/mobility-working-group"
+    },
+    {
+      "id": "rules",
+      "agency": "デジタル庁",
+      "name": "自動運転の社会的ルール サブWG",
+      "lane": "規制改革",
+      "role": "事故時対応・原因調査・責任",
+      "url": "https://www.digital.go.jp/councils/mobility-subworking-group"
+    },
+    {
+      "id": "safety",
+      "agency": "警察庁",
+      "name": "自動運転の調査検討委員会",
+      "lane": "規制改革",
+      "role": "交通ルール・特定自動運行の許可",
+      "url": "https://www.npa.go.jp/bureau/traffic/selfdriving/"
+    },
+    {
+      "id": "mlit",
+      "agency": "国土交通省",
+      "name": "自動運転社会実現本部",
+      "lane": "地域実装",
+      "role": "地域交通・物流の普及と車両安全",
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html"
+    },
+    {
+      "id": "cities",
+      "agency": "国土交通省",
+      "name": "都市交通 × 自動運転 検討会",
+      "lane": "地域実装",
+      "role": "まちづくりと公共交通の活用",
+      "url": "https://www.mlit.go.jp/toshi/toshi_gairo_tk_000079.html"
+    },
+    {
+      "id": "infra",
+      "agency": "国土交通省",
+      "name": "自動運転インフラ検討会",
+      "lane": "道路・通信",
+      "role": "道路構造・路車協調・情報提供",
+      "url": "https://www.mlit.go.jp/road/ir/ir-council/jido-infra/"
+    },
+    {
+      "id": "its",
+      "agency": "国土交通省",
+      "name": "次世代ITS検討会",
+      "lane": "道路・通信",
+      "role": "次の道路交通システムの仕様",
+      "url": "https://www.mlit.go.jp/road/ir/ir-council/jisedai_its/index.html"
+    },
+    {
+      "id": "industry",
+      "agency": "経済産業省・国土交通省",
+      "name": "モビリティDX検討会",
+      "lane": "産業・データ",
+      "role": "SDV・自動運転・データの産業戦略",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html"
+    },
+    {
+      "id": "lifeline",
+      "agency": "経済産業省",
+      "name": "デジタルライフライン実現会議",
+      "lane": "道路・通信",
+      "role": "自動運転支援道とデジタル基盤",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/digital_architecture/lifeline.html"
+    },
+    {
+      "id": "cas",
+      "agency": "内閣官房",
+      "name": "デジタル行財政改革会議",
+      "lane": "司令塔・計画",
+      "role": "政府横断の社会実装・デジタル基盤",
+      "url": "https://www.cas.go.jp/jp/seisaku/digital_gyozaikaikaku/index.html"
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cao",
+      "date": "2026-12-07",
+      "title": "第2回 自動運転・モビリティ サブWG",
+      "note": "国の施策、別府市の地域実装、民間の技術・制度提案を7本で比較。提出資料は決定事項ではありません。",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_agenda.html",
+      "docs": [
+        {
+          "author": "日本自動車工業会",
+          "title": "自動運転を前提とした交通システム",
+          "note": "社会実装・事故時の被害者救済・関係者の役割を、自工会の立場で提案。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_01.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "Wayve",
+          "title": "自動運転AIの開発と日本・英国の取組",
+          "note": "AIの開発・評価と日英での活動を紹介。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_02.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "ティアフォー",
+          "title": "自動運転システムと社会実装",
+          "note": "自動運転システムの開発・提供に取り組む事業者の提出資料。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_03.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "Turing",
+          "title": "レベル4の社会実装に向けた課題",
+          "note": "自家用L4制度、UNR-ADSに沿った審査、E2E搭載車の認定を提案。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_04.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "別府市",
+          "title": "自動運転を地方の切り札に",
+          "note": "公共ライドシェア累計30,218実車、2025年度の実車率74.2%。有人L2++やタクシーとのデータ連携は提案で、無人運行の実績ではない。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_05.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "デジタル庁",
+          "title": "自動運転の政策と社会的ルール",
+          "note": "レベルの定義、モビリティ施策、社会的ルールの検討の全体を把握できる。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_06.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "自動運転の推進に関する各取組",
+          "note": "2030年度の自動運転サービス車両1万台は政府目標。車両・地域・道路の施策を整理。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_07.pdf",
+          "flag": "資料"
+        }
+      ],
+      "labels": [
+        "7本の提出資料",
+        "自治体・事業者・省庁",
+        "規制改革"
+      ],
+      "state": "資料掲載"
+    },
+    {
+      "id": "cao",
+      "date": "2026-12-08",
+      "title": "第3回 自動運転・モビリティ サブWG",
+      "note": "13:00〜14:45。無人航空機（ドローン）の社会実装と、国産機の競争力強化を議論。公式ページで資料は後日掲載予定。",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_agenda.html",
+      "docs": [],
+      "labels": [],
+      "state": "開催予定・資料未掲載"
+    },
+    {
+      "id": "cao",
+      "date": "2026-12-03",
+      "title": "第1回 自動運転・モビリティ サブWG",
+      "note": "newmo、Tesla Japan、静岡県、いすゞ自動車が資料を提出。",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_agenda.html",
+      "docs": [],
+      "labels": [
+        "4つの提出主体"
+      ],
+      "state": "資料掲載"
+    },
+    {
+      "id": "rules",
+      "date": "2026-11-27",
+      "title": "第7回 AI時代の自動運転・社会的ルール サブWG",
+      "note": "社会的ルールの整理状況と重点施策の進み具合を確認。",
+      "url": "https://www.digital.go.jp/councils/mobility-subworking-group",
+      "docs": [
+        {
+          "author": "デジタル庁",
+          "title": "自動運転の社会的ルールと重点施策の進捗",
+          "note": "事故等の原因調査、関係者の役割と重点施策の整理を読む。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/381811c5-6db7-4cca-82d9-58b059286d5e/d4afd30b/20261127_meeting_mobility-subworking-group_outline_03.pdf",
+          "flag": "資料"
+        }
+      ],
+      "labels": [],
+      "state": "資料掲載"
+    },
+    {
+      "id": "digital",
+      "date": "2026-05-20",
+      "title": "第16回 モビリティワーキンググループ",
+      "note": "総務省の通信信頼性モデル集、社会的ルールの進捗、ロードマップ2026案。",
+      "url": "https://www.digital.go.jp/councils/mobility-working-group/f2f10a04-15de-4a03-95d0-61224a443fb0",
+      "docs": [],
+      "labels": [
+        "レベル4通信",
+        "ロードマップ案"
+      ],
+      "state": "資料掲載"
+    },
+    {
+      "id": "digital",
+      "date": "2026-03-24",
+      "title": "第15回 モビリティワーキンググループ",
+      "note": "会合資料と議事録を収録。",
+      "url": "https://www.digital.go.jp/councils/mobility-working-group/57849d08-38bd-4c73-be1d-7b38606a6ee0",
+      "docs": [
+        {
+          "author": "デジタル庁",
+          "title": "第15回 資料2",
+          "note": "個別資料の原本。会議ページに他資料・議事録。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/57849d08-38bd-4c73-be1d-7b38606a6ee0/1e166997/20260324_meeting_mobility-working-group15_outline_02.pdf",
+          "flag": "資料"
+        }
+      ],
+      "labels": [],
+      "state": "資料掲載"
+    },
+    {
+      "id": "mlit",
+      "date": "2026-06-08",
+      "title": "第3回 自動運転社会実現本部",
+      "note": "交通、道路、物流を所管局横断で考える。",
+      "url": "https://www.mlit.go.jp/jidosha/content/002005395.pdf",
+      "docs": [],
+      "labels": [
+        "省内横断"
+      ],
+      "state": "議事次第PDF"
+    },
+    {
+      "id": "cities",
+      "date": "2026-02-25",
+      "title": "第1回 都市交通における自動運転技術の活用方策",
+      "note": "自動運転普及後の都市像、施策の方向性、社会実現本部の検討状況。",
+      "url": "https://www.mlit.go.jp/toshi/toshi_gairo_fr_000144.html",
+      "docs": [],
+      "labels": [
+        "まちづくり",
+        "会議資料"
+      ],
+      "state": "資料掲載"
+    },
+    {
+      "id": "infra",
+      "date": null,
+      "title": "自動運転インフラ検討会｜開催一覧",
+      "note": "道路構造、路車協調、道路情報の収集・提供。配布資料と議事要旨の入口。",
+      "url": "https://www.mlit.go.jp/road/ir/ir-council/jido-infra/",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧"
+    },
+    {
+      "id": "its",
+      "date": null,
+      "title": "次世代ITS検討会｜開催一覧",
+      "note": "道路管理と民間の双方から自動運転時代の交通システムを設計。",
+      "url": "https://www.mlit.go.jp/road/ir/ir-council/jisedai_its/index.html",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧"
+    },
+    {
+      "id": "industry",
+      "date": "2025-06-09",
+      "title": "モビリティDX戦略 2025年更新",
+      "note": "SDV・モビリティサービス・データの3領域。日系SDV販売シェア3割は目標。",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html",
+      "docs": [],
+      "labels": [
+        "3つの戦略領域",
+        "自動運転・SDV"
+      ],
+      "state": "資料掲載"
+    },
+    {
+      "id": "lifeline",
+      "date": null,
+      "title": "第2期 デジタルライフライン全国総合整備実現会議",
+      "note": "自動運転支援道など、先行取組を社会に広げるための基盤を整える。",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/digital_architecture/lifeline.html",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧"
+    },
+    {
+      "id": "safety",
+      "date": null,
+      "title": "警察庁｜自動運転の会議・制度資料",
+      "note": "調査検討委員会、交通ルールの意見交換会と、特定自動運行の許可制度の案内。",
+      "url": "https://www.npa.go.jp/bureau/traffic/selfdriving/",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧"
+    },
+    {
+      "id": "cas",
+      "date": null,
+      "title": "デジタル行財政改革会議｜開催一覧",
+      "note": "デジタルライフライン全国総合整備計画、議事次第・資料・議事要旨。",
+      "url": "https://www.cas.go.jp/jp/seisaku/digital_gyozaikaikaku/index.html",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧"
+    }
+  ],
+  "photos": [
+    [
+      "av0.webp",
+      "CEATEC 2019の自動運転バス実証",
+      "江戸前鰻",
+      "SBdrive-NAVYA1.jpg",
+      "by/3.0"
+    ],
+    [
+      "av1.webp",
+      "NAVYA シャトル",
+      "ブルーノ・",
+      "Navya.car.jpg",
+      "by-sa/4.0"
+    ],
+    [
+      "av2.webp",
+      "自動運転バス eCOM-10",
+      "Tabitan",
+      "Autonomous_bus.jpg",
+      "by-sa/4.0"
+    ],
+    [
+      "beppu.webp",
+      "別府市街と別府湾｜参考景観",
+      "Project Kei",
+      "Beppu_City_and_Beppu_Bay.jpg",
+      "by-sa/4.0"
+    ],
+    [
+      "beppu-station.webp",
+      "JR別府駅｜駅周辺の参考写真（2007年）",
+      "Nagono",
+      "JR_Beppu_Sta._-_panoramio.jpg",
+      "by-sa/3.0"
+    ],
+    [
+      "isuzu.webp",
+      "いすゞの自動運転EVバス｜車両の参考写真",
+      "武田信徳",
+      "Jidounten-Tobasu20250607.jpg",
+      "by/4.0"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://mobilitydlab.com/mobility-policy-map/"><meta name="theme-color" content="#0b1016"><meta name="description" content="国のモビリティ・自動運転会議を、政策マップと資料の要点から探せる。"><title>モビリティ政策マップ｜国の会議・資料</title><link rel="stylesheet" href="style.css?v=20261207-visual"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.svg"><script src="app.js?v=20261207-visual" defer></script><script src="visual.js?v=20261207-visual" defer></script></head><body>
+<header><div class="shell mast"><a href="#">MOBILITY <b>POLICY MAP</b></a><nav aria-label="主要メニュー"><a href="#briefing">図解</a><a href="#map">会議体マップ</a><a href="#documents">資料一覧</a><a href="#motion">動画</a><a href="/">MDLホーム</a></nav></div></header>
+<main class="shell">
+<section class="hero">
+<div class="hero-media"></div><div class="hero-copy"><span class="kicker">MOBILITY DESIGN LAB / SPECIAL REPORT</span><h1>国のモビリティ政策を、<br>一枚で見渡す。</h1><p>どの省庁が、どこで、何を議論したか。要点をつかんで、原本へ1タップ。</p><div class="stats" id="stats"></div><div class="hero-actions"><a href="#briefing">数字と図で読む</a><a href="#documents">資料を探す</a></div></div>
+</section>
+<p class="status" id="status" role="status"></p>
+<section id="briefing" aria-labelledby="briefing-title">
+<div class="section-head"><span class="kicker">00 / THE BIG PICTURE</span><h2 id="briefing-title">まず、数字と図でつかむ。</h2><p>実績・政府目標・制度案を分けて読む。出典の該当ページへすぐ移れます。</p></div>
+<div class="story-grid">
+<article class="story story-beppu">
+<div class="story-photo"><img src="photos/beppu.webp" alt="別府市街と別府湾の遠景" width="1440" height="810"><span>大分県別府市・参考景観</span></div>
+<div class="story-body"><span class="eyetag actual">実績｜別府市提出資料</span><h3>公共ライドシェアは<br>どれだけ使われた？</h3><div class="big-number">30,218<small>件</small></div><p>実車件数の累計。2025/4/28〜2026/11/29の581日間。<strong>自動運転の実績ではありません。</strong></p>
+<div class="progress-label"><b>74.2%</b><span>2025年度の配車依頼に対する実車率</span></div>
+<div class="meter" role="img" aria-label="実車率74.2パーセント"><i></i></div><p class="metric-note">15,476件 実車 / 20,854件 配車依頼</p>
+<a class="original" href="https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_05.pdf#page=3" target="_blank" rel="noopener noreferrer">別府市資料 p.3</a></div></article>
+<article class="story story-policy"><div class="story-body"><span class="eyetag target">政府目標｜国土交通省提出資料</span><h3>全国でどこまで<br>広げるのか。</h3><div class="big-number target-ink">10,000<small>台</small></div><p>2030年度の自動運転サービス車両数の目標。バス・タクシー等の公共交通と幹線輸送トラックが対象。現在の導入台数ではありません。</p><div class="scope-icons" aria-label="対象"><span>バス</span><span>タクシー</span><span>幹線物流</span></div><a class="original" href="https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_07.pdf#page=2" target="_blank" rel="noopener noreferrer">国交省資料 p.2</a>
+<hr><span class="eyetag proposal">制度案｜L2++ 車両認定</span><h3 class="small-title">国交省の検討工程</h3><div class="roadmap" role="list" aria-label="2027年の検討工程"><span role="listitem"><b>3月</b>意見募集</span><span role="listitem"><b>6月</b>公布</span><span role="listitem"><b>10月</b>施行・受付</span></div><p class="metric-note">2026/11/4資料時点の案。運転者が周囲を監視する運転支援で、無人レベル4とは別です。</p><a class="original" href="https://www.mlit.go.jp/jidosha/content/002044689.pdf#page=4" target="_blank" rel="noopener noreferrer">制度検討資料 p.4</a></div></article>
+</div>
+</section>
+<section id="map" aria-labelledby="map-title"><div class="section-head"><span class="kicker">01 / POLICY MAP</span><h2 id="map-title">どこが、何を決める？</h2><p>会議体をタップすると、その会議の資料が出ます。線は政策テーマのつながりで、指揮命令系統ではありません。</p></div><div class="map-layout" id="map-layout"></div></section>
+<section id="documents" aria-labelledby="docs-title"><div class="section-head"><span class="kicker">02 / DOCUMENT DESK</span><h2 id="docs-title">いま読む資料。</h2><p>会議の日付・主催と、資料の提出元を分けて表示。</p></div><div class="searchbox"><label for="q">資料を検索</label><input id="q" type="search" placeholder="別府市、レベル4、通信…" autocomplete="off"><div class="filter" id="filter" aria-label="省庁で絞り込む"></div></div><p id="resultcount" class="status" role="status" aria-live="polite"></p><div id="docs"></div></section>
+<section id="motion" aria-labelledby="video-title"><div class="section-head"><span class="kicker">03 / WATCH THE FIELD</span><h2 id="video-title">動く現場を見る。</h2><p>車両・道路・使う人。会議資料に出てくる「社会実装」を、経済産業省の公式映像から。</p></div><div class="video-wall" id="video-wall"></div><noscript><p><a href="https://www.youtube.com/watch?v=wLfhLrLmDlA">永平寺｜経済産業省の公式動画</a></p></noscript></section>
+<section id="photos" aria-labelledby="photos-title"><div class="section-head"><span class="kicker">04 / FIELD NOTES</span><h2 id="photos-title">実証の風景。</h2><p>車両と地域の参考写真です。会議そのものの写真ではありません。</p></div><div class="photos" id="gallery"></div></section>
+<footer><p><a href="/">モビリティデザインラボ</a> 編集｜政府公式サイトではありません。</p><p id="watch"></p></footer>
+</main>
+<nav class="dock" aria-label="スマートフォン用メニュー"><a href="#map">会議体マップ</a><a href="#documents">資料一覧</a><a href="#q" id="focus-search">検索</a></nav>
+</body></html>
