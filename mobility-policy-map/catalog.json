@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T14:55:00+09:00",
+  "checkedAt": "2026-12-07T12:55:14.755Z",
   "groups": [
     {
       "id": "cao",
@@ -83,14 +83,45 @@
     },
     {
       "id": "cas",
-      "agency": "内閣官房",
-      "name": "デジタル行財政改革会議",
+      "agency": "デジタル庁",
+      "name": "AI・デジタル改革推進会議",
       "lane": "司令塔・計画",
-      "role": "政府横断の社会実装・デジタル基盤",
-      "url": "https://www.cas.go.jp/jp/seisaku/digital_gyozaikaikaku/index.html"
+      "role": "政府横断のAX・DXと社会実装",
+      "url": "https://www.digital.go.jp/councils/ai_digital"
     }
   ],
   "meetings": [
+    {
+      "id": "cas",
+      "date": "2026-12-07",
+      "title": "第2回｜AX社会実装加速化プラン",
+      "note": "12月7日午後の会議で中間整理と加速化プランを決定。公共交通では、高度な運転支援（L2++）の導入環境を整え、車両・配車・保険・保守をまとめて提供する事業体への支援を検討。補助制度や採択が決まったわけではありません。",
+      "url": "https://www.digital.go.jp/councils/ai_digital/030f4a66-ed3d-44f6-88db-4108b394e5cd",
+      "archive": "https://www.cas.go.jp/jp/seisaku/digital_gyozaikaikaku/index.html",
+      "docs": [
+        {
+          "author": "AI・デジタル改革推進会議",
+          "title": "AX社会実装加速化プラン｜公共交通",
+          "note": "L2++の普及と、車両リース・配車・保険・保守を一体で提供する事業体への支援を検討。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/74fe14fd/20261207_meeting_ai-digital_decision-doc_04.pdf#page=54",
+          "flag": "決定資料"
+        },
+        {
+          "author": "AI・デジタル改革推進会議",
+          "title": "AI・デジタル改革中間整理",
+          "note": "AI・デジタル改革の基本方針と、規制・制度、社会実装の進め方。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/1ad561b4/20261207_meeting_ai-digital_decision-doc_01.pdf",
+          "flag": "決定資料"
+        }
+      ],
+      "labels": [
+        "公共交通",
+        "公共ライドシェア",
+        "L2++",
+        "デジタル行財政改革会議"
+      ],
+      "state": "決定資料"
+    },
     {
       "id": "cao",
       "date": "2026-12-07",
@@ -357,16 +388,6 @@
       "title": "警察庁｜自動運転の会議・制度資料",
       "note": "調査検討委員会、交通ルールの意見交換会と、特定自動運行の許可制度の案内。",
       "url": "https://www.npa.go.jp/bureau/traffic/selfdriving/",
-      "docs": [],
-      "labels": [],
-      "state": "公式一覧"
-    },
-    {
-      "id": "cas",
-      "date": null,
-      "title": "デジタル行財政改革会議｜開催一覧",
-      "note": "デジタルライフライン全国総合整備計画、議事次第・資料・議事要旨。",
-      "url": "https://www.cas.go.jp/jp/seisaku/digital_gyozaikaikaku/index.html",
       "docs": [],
       "labels": [],
       "state": "公式一覧"
