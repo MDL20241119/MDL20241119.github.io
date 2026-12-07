@@ -108,3 +108,35 @@ footer{margin:40px 0 26px;border-top:1px solid var(--rule);padding-top:12px;colo
 @media(max-width:460px){.shell{padding-inline:12px}.mast nav a:nth-child(4){display:none}.hero{grid-template-columns:1fr;position:relative}.hero-copy{padding:12px}.hero h1{font-size:clamp(1.95rem,8vw,2.41rem);margin:.16em 0 .22em}.hero-media{position:absolute;inset:12px 12px auto auto;width:53px;height:31px;border:0;outline:1px solid var(--rule)}.hero-media span{display:none}.hero .kicker{font-size:.58rem;white-space:nowrap}.hero-index{min-width:16px;height:16px;margin-right:3px}.stats{margin-top:11px}.checked{font-size:.7rem}.section-head{margin-bottom:10px}.meeting-head{grid-template-columns:36px minmax(0,1fr) 69px;gap:7px}.meeting-more{margin-left:43px}.meeting-actions .original{padding-inline:3px;font-size:.68rem;width:100%}.doc .pdf{padding-inline:4px;font-size:.71rem}.meeting-more summary{min-height:36px;display:list-item}.filter button{min-height:38px}.map-layout{grid-template-columns:minmax(0,1fr)}.story-lead{grid-template-columns:minmax(0,1fr) 88px}.story-photo img{height:50px}.story .big-number{font-size:clamp(2.8rem,14vw,4rem)}.dock{position:sticky;bottom:0;display:flex;justify-content:space-around;gap:4px;background:#17171bee;border-top:1px solid var(--rule);padding:2px 6px calc(2px + env(safe-area-inset-bottom))}.dock a{display:grid;place-content:center;color:var(--white);min-height:44px;font-size:.73rem;text-decoration:none;padding-inline:6px}.dock a:nth-child(2){color:var(--aqua)}}
 @media(max-width:355px){.hero-media{width:36px;height:27px}.mast nav a{padding-inline:2px}.photos,.video-wall{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Compact editorial policy relationship diagram. */
+.policy-flow{gap:0;grid-template-columns:minmax(0,1fr)}
+.flow-step{min-width:0;background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--step-color)}
+.flow-select{display:grid;grid-template-columns:25px minmax(0,1fr) 14px;gap:7px;align-items:center;width:100%;padding:8px 7px;min-height:51px;border:0;text-align:left;background:transparent}
+.flow-number{display:grid;place-items:center;color:var(--step-color);font:900 1.15rem/1 var(--number);letter-spacing:-.04em}
+.flow-copy{min-width:0}
+.flow-copy b,.flow-copy small{display:block;line-height:1.28}
+.flow-copy b{font-size:.92rem;letter-spacing:-.024em}
+.flow-copy small{margin-top:3px;color:var(--dim);font-size:.72rem}
+.flow-arrow{color:var(--step-color);font-weight:900}
+.flow-select:hover,.flow-select[aria-pressed="true"]{background:var(--step-color);color:var(--black)}
+.flow-select:hover :is(.flow-number,.flow-copy small,.flow-arrow),.flow-select[aria-pressed="true"] :is(.flow-number,.flow-copy small,.flow-arrow){color:var(--black)}
+.flow-edge{display:flex;align-items:center;gap:9px;padding:1px 12px;color:var(--dim);font-size:.68rem;line-height:1.5}
+.flow-edge span{color:var(--white);font-size:1rem;font-weight:800}
+.flow-members{border-top:1px solid var(--rule);min-width:0}
+.flow-members summary{font-size:.72rem;cursor:pointer;color:var(--dim);padding:6px 8px;min-height:33px;overflow-wrap:anywhere}
+.flow-members summary:hover{color:var(--white)}
+.flow-members summary span{color:var(--step-color)}
+.flow-roster{display:grid;gap:0;padding:0 8px 4px}
+.flow-roster button{font-size:.79rem;line-height:1.26;text-align:left;background:transparent;border:0;border-top:1px solid var(--rule);min-height:42px;padding:6px 2px}
+.flow-roster button small{display:block;margin-top:3px;font-size:.67rem;color:var(--dim)}
+.flow-roster button:hover,.flow-roster button[aria-pressed="true"]{color:var(--step-color)}
+.flow-caption{margin-top:8px;color:var(--dim);font-size:.69rem;line-height:1.45}
+@media (min-width:660px) and (max-width:840px){
+ .policy-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.25fr) minmax(0,1fr) minmax(0,.25fr) minmax(0,1fr);align-items:start}
+ .flow-edge{display:grid;place-items:center;text-align:center;padding:2px 1px;font-size:.67rem;line-height:1.3}
+ .flow-edge span{transform:rotate(-90deg)}
+}
+@media (max-width:460px){.flow-members summary{min-height:39px}.flow-select{min-height:52px}.flow-caption{font-size:.71rem}}
+@media(max-width:670px){.mast nav a:nth-child(2){display:grid}.mast nav a:nth-child(4){display:none}}
+@media(max-width:460px){.mast nav a:nth-child(3){display:none}}
