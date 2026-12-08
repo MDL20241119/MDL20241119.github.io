@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T09:47:36.732Z",
+  "checkedAt": "2026-12-08T22:39:25.825Z",
   "groups": [
     {
       "id": "cao",
@@ -307,6 +307,20 @@
           "note": "国への報告主体、運輸安全委員会による調査、後付けの自動運行装置の製作者に関わるリコールと、改造時の構造等変更検査を示す。",
           "url": "https://www.mlit.go.jp/report/press/content/002049102.pdf",
           "flag": "方針"
+        },
+        {
+          "author": "国土交通省",
+          "title": "12月8日 大臣会見｜制度改正の方針を説明",
+          "note": "12月3日の取りまとめを説明し、事故等の報告・専門調査・リコールに関する制度改正を進めるとした。新たな閣議決定や施行の発表ではない。",
+          "url": "https://www.mlit.go.jp/report/interview/daijin261208.html",
+          "flag": "会見"
+        },
+        {
+          "author": "国土交通省 物流・自動車局",
+          "title": "関連資料｜自動運転車の保安基準等の改正案（意見募集）",
+          "note": "事故調査等の取りまとめとは別の改正案。自動運行用車両の区分や運転者席を前提とする基準、走行環境条件の扱いを見直す案。11月19日公示、12月19日10:00締切（日本時間）。",
+          "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&Mode=0&id=155260936",
+          "flag": "意見募集"
         }
       ],
       "labels": [
