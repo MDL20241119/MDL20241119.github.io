@@ -341,6 +341,22 @@
 .meeting-eligibility dl>div:nth-child(2) :is(dt,dd b){color:var(--member-paid-ink)}
 .meeting-eligibility dd b{font-size:.8rem}
 .compact-concept{margin-block:12px;max-width:640px}.compact-concept .guide-concept{margin-block:0 9px}.compact-concept .concept-key{margin-block:7px}
+
+/* Membership comparison: attendance and voting are separate. */
+#fees .glance-hero{padding:16px 18px;margin:0 0 16px;background:#fff5db;border:1px solid #efdca8;border-radius:14px;color:#293046;display:flex;align-items:baseline;gap:8px 15px;flex-wrap:wrap}
+#fees .glance-hero span{font-size:1.02rem;font-weight:830}#fees .glance-hero strong{font-size:clamp(2rem,5.6vw,3.3rem);line-height:1;font-weight:940;letter-spacing:-.045em}
+#fees .glance-hero strong small{font-size:.6em;letter-spacing:0}#fees .glance-same{margin:7px 0 15px;font-size:1rem;line-height:1.5}
+#fees .glance-profile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#fees .glance-profile div{border-radius:12px;padding:10px 12px;min-width:0;line-height:1.35}#fees .glance-profile .free{background:var(--member-free-bg);color:var(--member-free-ink)}#fees .glance-profile .paid{background:var(--member-paid-bg);color:var(--member-paid-ink)}
+#fees .glance-profile b,#fees .glance-profile small{display:block}#fees .glance-profile strong{font-size:clamp(1.25rem,4.5vw,2rem);white-space:nowrap}
+.glance-table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;color:#293046;margin:0}.glance-table caption{text-align:left;font-weight:900;padding:0 0 7px;font-size:1.14rem}
+.glance-table :is(th,td){border-bottom:1px solid #dadce3;padding:10px 8px;line-height:1.35;font-size:clamp(.82rem,2.8vw,1rem);vertical-align:middle;overflow-wrap:anywhere}
+.glance-table thead th:first-child,.glance-table tbody th{width:48%;text-align:left}.glance-table thead th{font-weight:850}.glance-table :is(td,thead th):not(:first-child){text-align:center}
+.glance-table thead th:nth-child(2){background:var(--member-free-bg);color:var(--member-free-ink)}.glance-table thead th:nth-child(3){background:var(--member-paid-bg);color:var(--member-paid-ink)}
+.glance-table td b{display:block;font-size:1em;line-height:1.25}.glance-table td span{display:block;font-size:.78em;line-height:1.25}.glance-table td.no{color:#6a5260}.glance-table td.yes{color:#255d4f}.glance-table .vote{background:#f3f5fb}.glance-table .vote th span{display:block;font-weight:600;font-size:.8em}
+#fees .glance-note{margin:7px 0 4px;color:#55596b;font-size:.83rem;line-height:1.55}#fees .glance-link{display:inline-block;margin:8px 0 10px;font-weight:850}
+.meeting-eligibility .meeting-short{margin:0 0 6px;line-height:1.4}.meeting-eligibility .meeting-short b{display:block}.meeting-eligibility .meeting-small-link{font-size:.78rem;font-weight:800;color:#253b73}
+@media(max-width:385px){#fees .glance-profile div{padding:8px}.glance-table :is(th,td){padding:9px 5px}.glance-table thead th:first-child,.glance-table tbody th{width:46%}}
 </style><script defer src="./consortium-public/chapter-progress.js"></script></head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-head chapter-header" id="chapter-header">
@@ -394,9 +410,9 @@
 <div class="secretariat"><p class="eyebrow">事務局</p><div class="secretariat-names"><strong>トヨタカローラ大分</strong><strong>モビリティデザインラボ</strong></div><p>参加・提案の窓口です。関係者をつなぎ、会議を運営します。</p></div>
 <h3 class="meeting-title" id="meeting-comparison">集まる。動かす。決める。</h3>
 <div class="meeting-focus-list">
-<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">01 / 集まる</p><h3>大分未来会議</h3><p class="meeting-subtitle">みんなで未来を描く</p><p class="meeting-work">県内の困りごとを持ち寄り、一緒に取り組める人を見つけます。事務局が進行し、次に具体化するテーマを絞ります。</p><p class="meeting-example"><strong>たとえば</strong> 買い物に行きづらい地区を挙げ、住民と交通事業者をつなぐ。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加・提案できる<br><b>採決がある場合：投票権なし</b></dd></div><div><dt>有料会員</dt><dd>参加・提案できる<br><b>採決がある場合：投票権あり</b></dd></div></dl><p class="meeting-vote">通常事項の採決に限り、有料会員が1団体1票。</p></div></article>
-<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">02 / 動かす</p><h3>プロジェクト作戦会議</h3><p class="meeting-subtitle">仲間と、まず動く</p><p class="meeting-work">案件ごとに、誰に向けて何をどこで試すかを決めます。案件リーダーが進行し、役割、費用、成果の測り方を当事者で合意します。</p><p class="meeting-example"><strong>たとえば</strong> 買い物送迎の行き帰りをどう組み、何人が使い、いくらで続けられるかを決める。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>案件の関係団体が参加<br><b>採決がある場合：投票権なし</b></dd></div><div><dt>有料会員</dt><dd>案件の関係団体が参加<br><b>採決がある場合：投票権あり</b></dd></div></dl><p class="meeting-vote">当事者で合意。原則、採決は行いません。</p></div></article>
-<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">03 / 決める</p><h3>コンソーシアム運営会議 <small>（重要事項決定会議）</small></h3><p class="meeting-subtitle">団体として決める</p><p class="meeting-work">団体全体の運営を担います。事務局長が議案を出し、出席した有料会員と審議。会長または規約上の代理者が議長として決議します。</p><p class="meeting-example"><strong>たとえば</strong> 規約・理念を見直す、決算・年次報告を承認する。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加しない<br><b>採決がある場合：投票権なし</b></dd></div><div><dt>有料会員</dt><dd>出席して審議に参加<br><b>採決がある場合：投票権あり</b></dd></div></dl><p class="meeting-vote">会長が決議。１団体１票の採決はここでは行いません。</p></div></article>
+<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">01 / 集まる</p><h3>大分未来会議</h3><p class="meeting-subtitle">みんなで未来を描く</p><p class="meeting-work">県内の困りごとを持ち寄り、一緒に取り組める人を見つけます。事務局が進行し、次に具体化するテーマを絞ります。</p><p class="meeting-example"><strong>たとえば</strong> 買い物に行きづらい地区を挙げ、住民と交通事業者をつなぐ。</p></div><div class="meeting-eligibility"><p class="meeting-short"><b>無料・有料、どちらも参加できます。</b></p><a class="meeting-small-link" href="#membership-comparison">採決がある場合の投票権を見る</a></div></article>
+<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">02 / 動かす</p><h3>プロジェクト作戦会議</h3><p class="meeting-subtitle">仲間と、まず動く</p><p class="meeting-work">案件ごとに、誰に向けて何をどこで試すかを決めます。案件リーダーが進行し、役割、費用、成果の測り方を当事者で合意します。</p><p class="meeting-example"><strong>たとえば</strong> 買い物送迎の行き帰りをどう組み、何人が使い、いくらで続けられるかを決める。</p></div><div class="meeting-eligibility"><p class="meeting-short"><b>無料・有料とも、その案件に関係する団体が参加できます。</b>原則は関係団体の合意で進めます。</p><a class="meeting-small-link" href="#membership-comparison">採決がある場合の投票権を見る</a></div></article>
+<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">03 / 決める</p><h3>コンソーシアム運営会議 <small>（重要事項決定会議）</small></h3><p class="meeting-subtitle">団体として決める</p><p class="meeting-work">団体全体の運営を担います。事務局長が議案を出し、出席した有料会員と審議。会長または規約上の代理者が議長として決議します。</p><p class="meeting-example"><strong>たとえば</strong> 規約・理念を見直す、決算・年次報告を承認する。</p></div><div class="meeting-eligibility"><p class="meeting-short"><b>有料会員だけ参加できます。</b>重要事項は会員投票ではなく、会長が決めます。</p><a class="meeting-small-link" href="#membership-comparison">採決がある場合の投票権を見る</a></div></article>
 </div>
 <details class="guide-details compact-decision" id="ordinary-decisions"><summary>通常事項はどう決める？（規約第12条）</summary><p>案件の検討開始や実施計画の認定は、出席した有料会員が1団体1票で投票し、過半数で決めます。同数の場合は事務局長または代理者が決定します。無料会員は、提案・説明・意見交換ができますが、投票はできません。</p></details><p class="note">任意団体として設立準備中です。<a href="https://docs.google.com/document/d/1mGC6CcpY4eUCt_37qOto0NxGWrYZVIr_QDb0JZUwtc0/edit">コンソーシアム規約</a></p>
 </section>
@@ -408,10 +424,21 @@
 </div><div class="guide-wrap" id="membership" data-chapter="membership">
 <section class="section-pad" id="fees" aria-labelledby="fees-title">
 <div class="section-label"><span>03 / MEMBERSHIP</span><span>規約案に基づく準備方針</span></div>
-<p class="fee-zero"><b>入会費 どちらも0円</b><span>自治体・大学・NPOなどは年会費も0円</span></p>
-<h2 id="fees-title">無料と有料、何が違う？</h2><p class="guide-intro"><strong>活動にはどちらも参加できます。正式な採決で投票できるのは有料会員だけです。</strong></p>
-<div class="guide-grid fees"><article class="member-free"><p class="eyebrow">無料会員</p><h3>年会費</h3><span class="money">0<small>円</small></span><p><b>採決がある場合：投票権なし</b><br>課題の提案・実証には参加できる</p></article><article class="member-paid"><p class="eyebrow">有料会員</p><h3>年会費</h3><span class="money">10<small>万円</small></span><p><b>採決がある場合：投票権あり</b><br>通常事項の採決で1団体1票</p></article></div>
-<p>無料会員は、今後新設するものも含め、本会が開催するすべての会議体で議決権を持ちません。<br><a href="./consortium-public/oita-membership-comparison-1page.pdf?v=20261208-entry-zero">会員区分・参加ガイド（1枚PDF）を見る</a></p>
+<div class="glance-hero"><span>入会費はどちらも</span><strong>0<small>円</small></strong></div>
+<h2 id="fees-title">無料と有料、何が違う？</h2>
+<p class="glance-same"><strong>違いは、運営会議への参加と投票。</strong><br>課題の提案や実証には、どちらも参加できます。</p>
+<div class="glance-profile"><div class="free"><b>無料会員</b><small>年会費</small><strong>0円</strong></div><div class="paid"><b>有料会員</b><small>年会費</small><strong>10万円</strong></div></div>
+<table class="glance-table" id="membership-comparison">
+<caption>参加できる会議と、投票できる人</caption>
+<thead><tr><th scope="col">できること</th><th scope="col">無料会員</th><th scope="col">有料会員</th></tr></thead>
+<tbody>
+<tr><th scope="row">大分未来会議</th><td class="yes"><b>○ 参加</b></td><td class="yes"><b>○ 参加</b></td></tr>
+<tr><th scope="row">プロジェクト作戦会議</th><td class="yes"><b>○ 参加</b><span>関係団体</span></td><td class="yes"><b>○ 参加</b><span>関係団体</span></td></tr>
+<tr><th scope="row">コンソーシアム運営会議</th><td class="no"><b>× 参加不可</b></td><td class="yes"><b>○ 参加</b></td></tr>
+<tr class="vote"><th scope="row">採決がある場合<span>コンソーシアムの全会議に共通</span></th><td class="no"><b>投票権なし</b></td><td class="yes"><b>投票権あり</b><span>1団体1票</span></td></tr>
+</tbody></table>
+<p class="glance-note">運営会議の重要事項は会長が決めるため、会員は投票しません。<br>自治体・大学・NPOなど公共性の高い団体は無料です。</p>
+<a class="glance-link" href="./consortium-public/oita-membership-comparison-1page.pdf?v=20261208-one-look">この比較を1枚のPDFで見る ↓</a>
 <details class="guide-details"><summary>年会費以外の費用は？</summary><p>実証など個別事業の費用は年会費に含まれません。事業を実施する団体が、負担額と役割を事前に確認し、合意してから進めます。</p></details>
 <details class="guide-details"><summary>会費の対象期間と支払いは？</summary><p>会費の年度は1月から12月を予定しています。初年度・途中入会時の金額、納付期限、税の扱いは、確定後に事務局から案内します。</p></details>
 </section>
@@ -424,7 +451,7 @@
 <h2 id="downloads-title">資料ダウンロード</h2>
 <div class="downloads-grid">
 <article><span class="downloads-label">A4縦・4ページ</span><h3>大分未来モビリティコンソーシアム概要</h3><p>20年後の大分へ。目指す未来、4つの共創ケース、会議と参加方法。</p><a class="downloads-link" href="./consortium-public/oita-consortium-overview.pdf" download>大分未来モビリティコンソーシアム概要（PDF）</a></article>
-<article><span class="downloads-label">A4縦・1ページ</span><h3>会員区分・参加ガイド</h3><p>無料・有料会員の会費、参加できる会議、議決権を1枚で比較。</p><a class="downloads-link" href="./consortium-public/oita-membership-comparison-1page.pdf?v=20261208-entry-zero" download>会員区分・参加ガイド（1枚PDF）</a></article>
+<article><span class="downloads-label">A4縦・1ページ</span><h3>会員区分・参加ガイド</h3><p>無料・有料会員の会費、参加できる会議、議決権を1枚で比較。</p><a class="downloads-link" href="./consortium-public/oita-membership-comparison-1page.pdf?v=20261208-one-look" download>会員区分・参加ガイド（1枚PDF）</a></article>
 <article><span class="downloads-label">横型・10ページ</span><h3>構想説明スライド</h3><p>地元の移動課題、事務局の役割、参加の形を説明するスライドです。</p><a class="downloads-link" href="https://docs.google.com/presentation/d/1F3vyC0BBoCA-xpzHqOjI61CcCMY5IUZm67p8AtzZZtQ/edit">横型スライドを見る</a></article>
 </div></section>
 </main>
