@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T22:08:31.353Z",
+  "checkedAt": "2026-12-08T09:47:36.732Z",
   "groups": [
     {
       "id": "cao",
@@ -198,11 +198,60 @@
       "id": "cao",
       "date": "2026-12-08",
       "title": "第3回 自動運転・モビリティ サブWG",
-      "note": "13:00〜14:45。無人航空機（ドローン）の社会実装と、国産機の競争力強化を議論。公式ページで資料は後日掲載予定。",
+      "note": "内閣府の12月8日会合（13:00〜14:45）。空のドローンの認証・通信、水上ドローンの通信拡充要望、道路のETCとの電波共用を扱う資料6本。議事録・この会合での決定は未確認。",
       "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_agenda.html",
-      "docs": [],
-      "labels": [],
-      "state": "開催予定・資料未掲載"
+      "docs": [
+        {
+          "author": "内閣府事務局",
+          "title": "規制改革実施計画の進捗",
+          "note": "条件付きのレベル3.5飛行に関する9月の審査要領改定を報告。垂直離着陸型の操縦試験、衛星との直接通信、ロードマップの見直しは検討中。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_01.pdf",
+          "flag": "進捗報告"
+        },
+        {
+          "author": "日本産業用無人航空機工業会",
+          "title": "無人航空機の認証・通信に関する提案",
+          "note": "運航リスクに応じた第一種型式認証の証明方法や、ドローン通信の利用環境の見直しを要望。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_02.pdf",
+          "flag": "団体提案"
+        },
+        {
+          "author": "国土交通省 航空局",
+          "title": "無人航空機の安全認証",
+          "note": "レベル4飛行などに必要な認証の仕組みを説明。安全水準を保ち、運航条件に応じた証明方法の見直しを年度内の成案に向け検討。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_03.pdf",
+          "flag": "省庁説明"
+        },
+        {
+          "author": "日本水上ドローン協会",
+          "title": "携帯電波が届かない水域での通信",
+          "note": "港湾点検などを想定し、携帯圏外でも使える通信手段の拡充を要望。商用利用の解禁を示す資料ではない。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_04.pdf",
+          "flag": "団体提案"
+        },
+        {
+          "author": "総務省",
+          "title": "ドローン通信の現行制度と実験状況",
+          "note": "5.8GHz帯の実験制度とETCなどとの電波共用を説明。2026年11月末時点で特定実験試験局4局、通常の実験試験局0局（失効済みを除く）。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_05.pdf",
+          "flag": "運用実績"
+        },
+        {
+          "author": "国土交通省 道路局",
+          "title": "ETC・ETC2.0の利用と災害対応",
+          "note": "2026年8月、全国の高速道路でETCを1日約900万台が利用。ETC2.0の走行データは渋滞対策や災害時の通行状況の把握にも活用。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_06.pdf",
+          "flag": "省庁説明"
+        }
+      ],
+      "labels": [
+        "ドローン",
+        "水上ドローン",
+        "型式認証",
+        "通信",
+        "ETC"
+      ],
+      "state": "資料掲載"
     },
     {
       "id": "cao",
