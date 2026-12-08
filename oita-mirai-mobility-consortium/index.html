@@ -333,6 +333,13 @@
   #governance .future-meeting-art figcaption{display:none}
 }
 
+
+:root{--member-free-bg:#fbe4cc;--member-free-ink:#a34c17;--member-paid-bg:#e3e9fb;--member-paid-ink:#253b73}
+.guide-grid.fees>article.member-free,.meeting-eligibility dl>div:first-child{background:var(--member-free-bg);color:var(--member-free-ink);border-color:var(--member-free-ink)}
+.guide-grid.fees>article.member-paid,.meeting-eligibility dl>div:nth-child(2){background:var(--member-paid-bg);color:var(--member-paid-ink);border-color:var(--member-paid-ink)}
+.meeting-eligibility dl>div:first-child :is(dt,dd b){color:var(--member-free-ink)}
+.meeting-eligibility dl>div:nth-child(2) :is(dt,dd b){color:var(--member-paid-ink)}
+.meeting-eligibility dd b{font-size:.8rem}
 </style><script defer src="./consortium-public/chapter-progress.js"></script></head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-head chapter-header" id="chapter-header">
@@ -387,7 +394,7 @@
 <h3 class="meeting-title" id="meeting-comparison">集まる。動かす。決める。</h3>
 <figure class="future-meeting-art"><img src="./consortium-public/oita-future-art.webp" width="1200" height="557" loading="lazy" decoding="async" alt="大分の風景を描いたイラスト。人が集まってアイデアを話し、バスで移動し、地域の店を訪ねる。"><figcaption>持ち寄ったアイデアを、地元の暮らしと仕事につなぐ。</figcaption></figure>
 <div class="meeting-focus-list">
-<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">01 / 集まる</p><h3>大分未来会議</h3><p class="meeting-subtitle">みんなで未来を描く</p><p class="meeting-work">県内の困りごとを持ち寄り、一緒に取り組める人を見つけます。事務局が進行し、次に具体化するテーマを絞ります。</p><p class="meeting-example"><strong>たとえば</strong> 買い物に行きづらい地区を挙げ、住民と交通事業者をつなぐ。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加・提案できる</dd></div><div><dt>有料会員</dt><dd>参加・提案できる</dd></div></dl><p class="meeting-vote">意見交換の場では投票なし。</p></div></article>
+<article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">01 / 集まる</p><h3>大分未来会議</h3><p class="meeting-subtitle">みんなで未来を描く</p><p class="meeting-work">県内の困りごとを持ち寄り、一緒に取り組める人を見つけます。事務局が進行し、次に具体化するテーマを絞ります。</p><p class="meeting-example"><strong>たとえば</strong> 買い物に行きづらい地区を挙げ、住民と交通事業者をつなぐ。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加・提案できる<br><b>採決では投票不可</b></dd></div><div><dt>有料会員</dt><dd>参加・提案できる<br><b>正式な採決で投票可</b></dd></div></dl><p class="meeting-vote">通常事項の採決に限り、有料会員が1団体1票。</p></div></article>
 <article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">02 / 動かす</p><h3>プロジェクト作戦会議</h3><p class="meeting-subtitle">仲間と、まず動く</p><p class="meeting-work">案件ごとに、誰に向けて何をどこで試すかを決めます。案件リーダーが進行し、役割、費用、成果の測り方を当事者で合意します。</p><p class="meeting-example"><strong>たとえば</strong> 買い物送迎の行き帰りをどう組み、何人が使い、いくらで続けられるかを決める。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>案件の関係団体が参加</dd></div><div><dt>有料会員</dt><dd>案件の関係団体が参加</dd></div></dl><p class="meeting-vote">当事者で合意。会員区分による投票なし。</p></div></article>
 <article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">03 / 決める</p><h3>コンソーシアム運営会議 <small>（重要事項決定会議）</small></h3><p class="meeting-subtitle">団体として決める</p><p class="meeting-work">団体全体の運営を担います。事務局長が議案を出し、出席した有料会員と審議。会長または規約上の代理者が議長として決議します。</p><p class="meeting-example"><strong>たとえば</strong> 規約・理念を見直す、決算・年次報告を承認する。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加しない</dd></div><div><dt>有料会員</dt><dd>出席して審議に参加</dd></div></dl><p class="meeting-vote">会長が決議。１団体１票の採決はここでは行いません。</p></div></article>
 </div>
@@ -403,7 +410,7 @@
 <div class="section-label"><span>03 / MEMBERSHIP</span><span>規約案に基づく準備方針</span></div>
 <h2 id="fees-title">参加にいくらかかる？</h2>
 <p class="fee-zero"><b>入会金 0円</b><span>自治体・大学・NPOなどは年会費も0円</span></p>
-<div class="guide-grid fees"><article><p class="eyebrow">有料会員</p><h3>年会費</h3><span class="money">10<small>万円</small></span><p><b>通常事項の決議に参加</b><br>１団体につき１票</p></article><article><p class="eyebrow">無料会員</p><h3>年会費</h3><span class="money">0<small>円</small></span><p><b>提案・意見交換・実証に参加</b><br>すべての会議体で議決権なし</p></article></div>
+<div class="guide-grid fees"><article class="member-free"><p class="eyebrow">無料会員</p><h3>年会費</h3><span class="money">0<small>円</small></span><p><b>議決権なし</b><br>対象の会議への参加・提案は可</p></article><article class="member-paid"><p class="eyebrow">有料会員</p><h3>年会費</h3><span class="money">10<small>万円</small></span><p><b>議決権あり</b><br>通常事項の採決で1団体1票</p></article></div>
 <p>無料会員は、今後新設するものも含め、本会が開催するすべての会議体で議決権を持ちません。<br><a href="./consortium-public/oita-consortium-guide.pdf">会員区分・参加ガイド（1枚PDF）を見る</a></p>
 <details class="guide-details"><summary>年会費以外の費用は？</summary><p>実証など個別事業の費用は年会費に含まれません。事業を実施する団体が、負担額と役割を事前に確認し、合意してから進めます。</p></details>
 <details class="guide-details"><summary>会費の対象期間と支払いは？</summary><p>会費の年度は1月から12月を予定しています。初年度・途中入会時の金額、納付期限、税の扱いは、確定後に事務局から案内します。</p></details>
