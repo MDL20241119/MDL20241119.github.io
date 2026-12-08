@@ -293,6 +293,46 @@
 .meeting-focus-list{display:grid;gap:12px;margin:15px 0}.meeting-focus-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(185px,3fr);gap:clamp(14px,3vw,34px);padding:clamp(14px,3vw,28px);border:1px solid #cbd9d1;border-radius:15px;background:#fffdf4;align-items:start;min-width:0}.meeting-focus-row:nth-child(2){background:#fffbf0}.meeting-focus-row:nth-child(3){background:#fcf8fb}.meeting-practice,.meeting-eligibility{min-width:0;overflow-wrap:anywhere}.meeting-no{margin:0;color:#466255;font-size:.76rem;letter-spacing:.045em;font-weight:850}.meeting-focus-row h3,.meeting-focus-row h4{margin:.22rem 0 .18rem;font-size:clamp(1.05rem,2.1vw,1.75rem);line-height:1.3}.meeting-focus-row h3 small{display:inline-block;font-size:.68em;color:#506358;font-weight:750}.meeting-subtitle{font-weight:900;font-size:clamp(.98rem,1.6vw,1.25rem);margin:.23rem 0 .38rem}.meeting-work{font-size:clamp(.94rem,1.4vw,1.06rem);margin:.36rem 0;line-height:1.68}.meeting-example{margin:.62rem 0 0;padding:.44rem .55rem;background:#f0ead9;border-radius:6px;font-size:.86rem;line-height:1.6}.meeting-example strong{display:inline-block;margin-right:.35em;color:#3e5549}.meeting-eligibility{padding:.59rem .66rem .52rem;background:#f0f5f0;border:1px solid #d8e1d8;border-radius:8px;font-size:.78rem;line-height:1.45;color:#304a3b}.meeting-eligibility-label{margin:0 0 .29rem;font-size:.69rem;font-weight:900;letter-spacing:.06em}.meeting-eligibility dl{margin:0}.meeting-eligibility dl>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:.35em;align-items:baseline;padding:.16rem 0}.meeting-eligibility dt{font-weight:870}.meeting-eligibility dd{margin:0}.meeting-vote{margin:.35rem 0 0;border-top:1px solid #d0ddd0;padding-top:.3rem;font-size:.73rem}.meeting-ordinary.meeting-focus-row{margin:0 0 16px;border-left:4px solid #6a917e;background:#f8faf3}.meeting-focus-row h4{font-size:clamp(1rem,1.7vw,1.33rem)}@media(max-width:620px){.meeting-focus-list{gap:9px}.meeting-focus-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:13px}.meeting-eligibility{padding:.37rem .49rem;font-size:.72rem}.meeting-eligibility-label{margin-bottom:.18rem}.meeting-eligibility dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7px}.meeting-eligibility dl>div{display:block}.meeting-eligibility dt{font-size:.64rem}.meeting-vote{font-size:.67rem}}
 
 @media(min-width:1020px){.downloads-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Compact landing layout: preserve chapter anchors and direct actions. */
+#why,#projects,#who,#governance,#projects-workflow,#fees,#contact,#downloads,.compact-approach,.compact-value{padding-block:clamp(22px,4vw,54px)}
+#why .why-grid{padding-block:clamp(14px,3vw,34px);align-items:start}
+#why .why-images figure{height:clamp(130px,22vw,260px)}
+#why .why-copy p{max-width:38rem}#why .why-copy .lead{margin:0 0 10px}
+.compact-approach{background:#fffdf6}.compact-approach h2,.compact-value h2{font-size:clamp(1.6rem,4vw,3.25rem);margin:16px 0;color:var(--ink)}
+.compact-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.compact-pillars article{background:#fff;min-width:0;overflow:hidden;border:1px solid #ded4d7;border-radius:12px}
+.compact-pillars figure{height:clamp(120px,14vw,190px)}.compact-pillars article>div{padding:14px}
+.compact-pillars h3{font-size:clamp(1rem,2vw,1.35rem);line-height:1.4;letter-spacing:-.025em}
+.compact-pillars h3 span{display:inline-block;color:var(--accent-ink);margin-right:.25em}
+.compact-pillars p{font-size:.93rem;line-height:1.6;margin:6px 0}
+.compact-pillars a,.compact-process a{font-size:.88rem;font-weight:800}
+#projects .project-list{gap:12px}#projects .section-heading{margin-block:14px 18px}
+#projects .project-card figure{height:clamp(115px,17vw,220px)}#projects .project-copy{min-width:0}
+.compact-process{margin-top:16px;border-top:1px solid #ded4d7;padding-top:13px}
+.compact-process h3{font-size:1.2rem;margin-bottom:9px}
+.compact-process ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;counter-reset:phase;margin:0 0 8px}
+.compact-process li{counter-increment:phase;background:var(--accent-tint);padding:8px 6px;border-radius:6px;min-width:0;font-size:.88rem;font-weight:800}
+.compact-process li::before{content:counter(phase) " ";color:var(--accent-ink)}
+.compact-value h2{font-size:clamp(1.45rem,3.8vw,2.32rem);margin-top:0}
+.compact-value .value-words{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0;margin:0}
+.compact-value .value-words li{font-size:.95rem;padding:7px 12px;background:#fff;border:1px solid #ded4d7;border-radius:6px;color:var(--ink);line-height:1.5}
+#who .who-body{margin-top:14px;padding-block:0}#who .who-body h2{font-size:clamp(1.7rem,3.8vw,3rem)}
+#governance .future-meeting-art{max-width:550px;margin-block:8px 10px}
+#governance .future-meeting-art img{height:clamp(110px,19vw,205px);object-fit:cover}
+.meeting-focus-row{padding:clamp(12px,2vw,23px)}#governance .meeting-focus-list{gap:8px}
+#projects-workflow .guide-details{margin-block:7px}#fees .fee-zero{margin-block:8px 12px}
+@media(max-width:680px){
+  #why .why-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #why .why-images figure{height:118px}#why .why-images figcaption{font-size:.62rem;padding:3px 5px}
+  .compact-pillars{grid-template-columns:1fr;gap:8px}
+  .compact-pillars article{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr)}
+  .compact-pillars figure{height:100%;min-height:106px}.compact-pillars article>div{padding:9px}
+  .compact-pillars p{font-size:.86rem}.compact-process li{font-size:.72rem}
+  #projects .project-card figure{height:130px}
+  #governance .future-meeting-art figcaption{display:none}
+}
+
 </style><script defer src="./consortium-public/chapter-progress.js"></script></head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-head chapter-header" id="chapter-header">
@@ -306,92 +346,71 @@
 <section class="hero" id="vision" data-chapter="vision" aria-labelledby="hero-title">
 <div class="section-label"><span>01 / AN INVITATION TO BUILD</span><span>2026 / 設立に向けて、ともにつくる</span></div>
 <div class="hero-title"><p class="eyebrow">大分未来モビリティ・コンソーシアム</p><h1 id="hero-title"><span>大分の未来に、</span><strong>成長投資を。</strong></h1><p class="hero-definition">大分の暮らしと観光を、もっと移動しやすく。企業・行政・大学・地元の仲間が、移動を起点に新しい仕事と事業をつくる共創の場です。<strong>設立日：<time datetime="2027-01-28">2027年1月28日（木）</time>。現在、設立準備中です。</strong></p><span class="hero-arrow" aria-hidden="true">↘</span></div>
-<div class="hero-bottom"><figure class="hero-photo"><img src="./consortium-public/garraway0-cocreation.webp" alt="Garraway0でテーブルを囲み、笑顔で話す人たち" width="1600" height="844" loading="eager" decoding="async" fetchpriority="high"><figcaption>Garraway0 / 人とアイデアが出会う現場</figcaption></figure><div class="hero-invite"><p class="story">人を育てる。<br>地元の仲間と共創。<br>次の事業をつくる。</p><p>大分の人と力をつないで、<br>まだない仕事と事業を、一緒に。</p><div class="hero-actions"><a class="button" href="#apply">参画を申し込む <span aria-hidden="true">↗</span></a><a class="text-link" href="#why">構想を見る <span aria-hidden="true">↓</span></a><a class="text-link" href="./consortium-public/oita-consortium-overview.pdf" download="大分未来モビリティコンソーシアム概要.pdf">大分未来モビリティコンソーシアム概要（PDF） <span aria-hidden="true">↓</span></a><a class="text-link" href="#operations">運営・会議体 <span aria-hidden="true">↗</span></a></div><p class="membership-teaser"><a href="#membership">入会金0円。会費を見る <span aria-hidden="true">↗</span></a></p></div></div>
+<div class="hero-bottom"><figure class="hero-photo"><img src="./consortium-public/garraway0-cocreation.webp" alt="Garraway0でテーブルを囲み、笑顔で話す人たち" width="1600" height="844" loading="eager" decoding="async" fetchpriority="high"><figcaption>Garraway0 / 人とアイデアが出会う現場</figcaption></figure><div class="hero-invite"><p class="story">大分の移動を、<br>地元の仕事に。</p><div class="hero-actions"><a class="button" href="#apply">参画を申し込む <span aria-hidden="true">↗</span></a><a class="text-link" href="#why">構想を見る <span aria-hidden="true">↓</span></a><a class="text-link" href="#operations">運営・会議体 <span aria-hidden="true">↗</span></a></div><p class="membership-teaser"><a href="#membership">入会金0円。会費を見る <span aria-hidden="true">↗</span></a></p></div></div>
 </section>
 
 <section class="why section-pad" id="why" aria-labelledby="why-title">
 <div class="section-label"><span>02 / WHY WE START</span><span>私たちが、ここで始める理由</span></div>
-<div class="why-grid"><h2 id="why-title">大分で、<br>挑戦できる<br><em>仕事を。</em></h2><div class="why-copy"><p class="lead">若者が大分で挑戦したくなる<br>仕事と産業をつくる。</p><p>人材、企業、観光、食、文化、自然、技術。大分がすでに持っている力をつなぎ、新しい事業へ変えていく。</p><p>考えたいのは、大分で成長できる仕事と所得を、どう増やすか。モビリティをそのための手段にして、地元に価値が残る仕組みをつくります。</p><p class="investment-note">ここでいう成長投資は、人材・知識・つながりを育て、次の仕事や事業につなげること。資金だけでなく、それぞれの経験や力を持ち寄ります。</p><p class="micro">OUR MISSION / 育てる。つなぐ。事業にする。</p></div></div>
+<div class="why-grid"><h2 id="why-title">大分で、<br>挑戦できる<br><em>仕事を。</em></h2><div class="why-copy"><p class="lead">若者が大分で挑戦したくなる仕事を。</p><p>移動の困りごとから始め、人材・技術・地域の資源をつなぐ。現場で試した取り組みを、地元で続く事業と所得に育てます。</p></div></div>
 <div class="why-images"><figure class=""><img src="./consortium-public/fujimigaoka-dialogue.jpg" alt="富士見が丘で参加者が地域の移動について話し合う様子" width="1477" height="1108" loading="lazy" decoding="async"><figcaption>地域の声から、次の一歩へ / 富士見が丘</figcaption></figure><figure class=""><img src="./consortium-public/oita-yufudake-spring.webp" srcset="./consortium-public/oita-yufudake-spring-small.webp 750w, ./consortium-public/oita-yufudake-spring.webp 1800w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 70vw, 1000px" alt="春の由布岳と大分の田園風景" width="1800" height="1350" loading="lazy" decoding="async"><figcaption>大分の魅力を、次の仕事へ / 由布市</figcaption></figure></div>
 </section>
 
-<section class="approach" id="approach" aria-labelledby="approach-title">
-<div class="approach-intro section-pad"><div class="section-label"><span>03 / OUR APPROACH</span><span>活動を動かす、3つの基盤</span></div><h2 id="approach-title">人<span>×</span>モノ<span>×</span>場</h2><p>育つ人。つながる移動。出会う場所。<br>この3つを掛け合わせて、大分の次をつくる。</p></div>
-<article class="pillar people" id="people" aria-labelledby="people-title"><div class="pillar-heading"><span class="pillar-index">01 / PEOPLE</span><h3 class="pillar-word" id="people-title">人</h3><div class="pillar-message"><h4>人を育てる。<br>挑戦する人を増やす。</h4><p>研修やワークショップ、フィールドワークを通じて、立場の違う仲間と地元の課題を知り、企画を育てます。</p><a class="text-link" href="https://mobilitydlab.com/oita-mobility-2026/">人材育成プログラムを見る ↗</a></div></div>
-<div class="people-photo-grid"><figure class="people-wide"><img src="./consortium-public/garraway0-learning.webp" alt="モビリティ人材育成の公開イベントに集まった参加者" width="1200" height="798" loading="lazy" decoding="async"><figcaption>学びが、次のプロジェクトの入口になる。</figcaption></figure><figure class=""><img src="./consortium-public/fujimigaoka-resident-briefing.jpg" alt="富士見が丘で実証に向けた説明を聞く地域の人たち" width="1108" height="1477" loading="lazy" decoding="async"><figcaption>現場で聞く。ともに考える。</figcaption></figure><figure class=""><img src="./consortium-public/garraway0-cocreation.webp" alt="Garraway0でアイデアを交わす利用者たち" width="1600" height="844" loading="lazy" decoding="async"><figcaption>人と人の間に、アイデアが生まれる。</figcaption></figure></div>
+<section class="approach compact-approach section-pad" id="approach" aria-labelledby="approach-title">
+<div class="section-label"><span>03 / OUR APPROACH</span><span>社会実装を支える3つの力</span></div>
+<h2 id="approach-title">人 × モノ × 場</h2>
+<div class="compact-pillars">
+<article id="people"><figure><img src="./consortium-public/garraway0-learning.webp" alt="人材育成イベントの参加者" width="1200" height="798" loading="lazy" decoding="async"></figure><div><h3 id="people-title"><span>人</span> 挑戦する人を育てる</h3><p>研修や現地調査で、地域の課題を学び、チームで企画を育てます。</p><a href="https://mobilitydlab.com/oita-mobility-2026/">人材育成プログラム ↗</a></div></article>
+<article id="mobility"><figure><img src="./consortium-public/mobility-hover.webp" alt="大分で展示されたホーバークラフト" width="1280" height="719" loading="lazy" decoding="async"></figure><div><h3 id="mobility-title"><span>モノ</span> 先進技術を使う</h3><p>e-Palette、自動運転、陸・海・空のモビリティを、地域の移動課題に合わせて活用します。</p><a href="#projects">共創テーマを見る ↓</a></div></article>
+<article id="place"><figure><img src="./consortium-public/garraway0-cocreation.webp" alt="大分駅前の共創拠点 Garraway 0" width="1600" height="844" loading="lazy" decoding="async"></figure><div><h3 id="place-title"><span>場</span> 仲間と挑戦する</h3><p>大分駅前のGarraway 0に、地域の困りごとと、技術・場所・経験を持つ人が集まります。</p></div></article>
+</div></section>
 
-</article>
+<section class="projects section-pad" id="projects" aria-labelledby="projects-title"><div class="section-label"><span>05 / PROJECTS</span><span>地元の課題から始める、3つの共創テーマ</span></div><div class="section-heading"><h2 id="projects-title">大分で、何を試す？</h2><p>暮らしの足や観光の困りごとから、使う技術と仲間を考えます。</p></div><div class="project-list"><article class="project-card"><div class="project-no">01</div><figure class="epalette-photo"><img src="./consortium-public/epalette-oita.jpg" alt="大分の街なかに停車するトヨタ e-Palette" width="1536" height="864" loading="lazy" decoding="async"><figcaption>トヨタ e-Palette / 大分で撮影</figcaption></figure><div class="project-copy"><span class="tag">サービス企画</span><h3>e-Paletteの活用</h3><p>トヨタのe-Paletteを暮らしや観光にどう生かせるか。使う人、行き先、乗り方から企画します。</p></div></article><article class="project-card"><div class="project-no">02</div><figure><img src="./consortium-public/fujimigaoka-boarding.jpg" alt="富士見が丘で行った移動の実証。自動運転ではありません。" loading="lazy" decoding="async"><figcaption>富士見が丘で行った移動の実証。自動運転ではありません。</figcaption></figure><div class="project-copy"><span class="tag">現場での検証</span><h3>自動運転の実証</h3><p>トヨタと連携し、自動運転が役立つ場面を検討します。運行する人、安全対策、費用を今ある交通と比べ、実施条件を確かめます。</p><a class="text-link" href="https://mobilitydlab.com/evidence/#fujimigaoka">富士見が丘の移動実証を見る ↗</a></div></article><article class="project-card"><div class="project-no">03</div><figure><img src="./consortium-public/oita-beppu-bay.webp" alt="別府の街並みと別府湾" loading="lazy" decoding="async"><figcaption>別府の街並みと別府湾</figcaption></figure><div class="project-copy"><span class="tag">将来構想</span><h3>陸・海・空のモビリティ</h3><p>トヨタの陸・海・空のモビリティの可能性を、地元の交通や観光とどうつなげるか。駅や港から目的地までの移動や乗り継ぎから考えます。</p><details class="guide-details"><summary>海・空のモビリティを見る</summary><figure><img src="./consortium-public/mobility-air.webp" alt="空のモビリティの実験機" width="1280" height="852" loading="lazy" decoding="async"><figcaption>空のモビリティの実験機 / 2023年</figcaption></figure><p>海・空のモビリティは将来構想です。</p></details></div></article></div>
 
-<article class="pillar mobility" id="mobility" aria-labelledby="mobility-title"><div class="pillar-heading"><span class="pillar-index">02 / MOBILITY</span><h3 class="pillar-word two-letters" id="mobility-title">モノ</h3><div class="pillar-message"><h4>地元の魅力を<br>未来へつなぐ。</h4><p>移動する人の目的から考え、既存の交通にトヨタの技術や車両をどう組み合わせられるか、地元の現場で考えます。</p></div></div>
-<div class="mobility-title"><p>LAND / SEA / AIR</p><h4>陸・海・空。</h4></div>
-<div class="mobility-collage"><div class="mobility-land"><figure class=""><img src="./consortium-public/epalette-oita.jpg" alt="大分の街なかに停車するトヨタ e-Palette" width="1536" height="864" loading="lazy" decoding="async"><figcaption>e-Palette / 大分の街なかで撮影</figcaption></figure><div class="photo-label"><span>LAND</span><b class="tag solid">車両導入済み</b></div></div><div class="mobility-sea"><figure class=""><img src="./consortium-public/mobility-hover.webp" alt="大分空港で展示されたホーバークラフトBaien" width="1280" height="719" loading="lazy" decoding="async"><figcaption>大分のホーバークラフト Baien / 2023年展示時</figcaption></figure><div class="photo-label"><span>SEA</span><b class="tag">連携は将来構想</b></div></div><div class="mobility-air"><figure class=""><img src="./consortium-public/mobility-air.webp" alt="米国で撮影されたJobyの実験用eVTOL機" width="1280" height="852" loading="lazy" decoding="async"><figcaption>Joby eVTOL / 米国での実験機写真（2023年）</figcaption></figure><div class="photo-label"><span>AIR</span><b class="tag">将来構想</b></div></div></div>
+<p class="note">各テーマは企画・検討段階です。個別の導入・運行や費用負担は決まっていません。</p>
+<div class="compact-process" id="process"><h3 id="process-title">相談から社会実装へ</h3><ol><li>課題を持ち寄る</li><li>仲間と現場で試す</li><li>続く仕事・事業に育てる</li></ol><a href="#projects-workflow">進め方を見る ↓</a></div></section>
 
-
-
-</article>
-
-<article class="pillar place" id="place" aria-labelledby="place-title"><div class="pillar-heading"><span class="pillar-index">03 / PLACE</span><h3 class="pillar-word" id="place-title">場</h3><div class="pillar-message"><h4>出会う。話す。<br>一緒につくる。</h4><p>大分駅前の共創拠点、Garraway 0。課題を持つ人、技術や場所を持つ人が出会い、企画を地元の現場につなげます。</p></div></div>
-<div class="place-poster"><p>Garraway0</p><figure class=""><img src="./consortium-public/garraway0-cocreation.webp" alt="Garraway0で人々が一緒に話し合っている様子" width="1600" height="844" loading="lazy" decoding="async"><figcaption>2025年10月開設 / 大分の挑戦が集まる共創拠点</figcaption></figure></div>
-</article></section>
-
-<section class="project-machine section-pad" id="process" aria-labelledby="process-title"><div class="section-label"><span>04 / FROM PROJECT TO BUSINESS</span><span>掛け合わせて、事業をつくる</span></div><h2 id="process-title">実証で終わらせず、<br>次の事業をつくる。</h2><div class="machine"><div class="machine-input"><span>PEOPLE<small>人を育てる</small></span><b aria-hidden="true">×</b><span>MOBILITY<small>モビリティを使う</small></span><b aria-hidden="true">×</b><span>PLACE<small>地元の仲間が集まる</small></span></div><div class="machine-arrow" aria-hidden="true">↓</div><div class="machine-step"><b>PROJECT</b><p>課題を持ち寄る。実施主体を決める。<br>現場で試し、成果を確かめる。</p></div><div class="machine-arrow" aria-hidden="true">↓</div><div class="machine-step business"><b>BUSINESS</b><p>続けられる仕組みにして、<br>大分の仕事と事業へ育てる。</p></div></div>
-</section>
-
-<section class="projects section-pad" id="projects" aria-labelledby="projects-title"><div class="section-label"><span>05 / PROJECTS</span><span>地元の課題から始める、3つの共創テーマ</span></div><div class="section-heading"><h2 id="projects-title">大分で、<br>次の可能性を。</h2><p>暮らしの足や観光地の周遊など、地元の課題から始めます。</p></div><div class="project-list"><article class="project-card"><div class="project-no">01</div><figure class="epalette-photo"><img src="./consortium-public/epalette-oita.jpg" alt="大分の街なかに停車するトヨタ e-Palette" width="1536" height="864" loading="lazy" decoding="async"><figcaption>トヨタ e-Palette / 大分で撮影</figcaption></figure><div class="project-copy"><span class="tag">サービス企画</span><h3>e-Paletteの活用</h3><p>トヨタのe-Paletteを暮らしや観光にどう生かせるか。使う人、行き先、乗り方から企画します。</p></div></article><article class="project-card"><div class="project-no">02</div><figure><img src="./consortium-public/fujimigaoka-boarding.jpg" alt="富士見が丘で行った移動の実証。自動運転ではありません。" loading="lazy" decoding="async"><figcaption>富士見が丘で行った移動の実証。自動運転ではありません。</figcaption></figure><div class="project-copy"><span class="tag">現場での検証</span><h3>自動運転の実証</h3><p>トヨタと連携し、自動運転が役立つ場面を検討します。運行する人、安全対策、費用を今ある交通と比べ、実施条件を確かめます。</p><a class="text-link" href="https://mobilitydlab.com/evidence/#fujimigaoka">富士見が丘の移動実証を見る ↗</a></div></article><article class="project-card"><div class="project-no">03</div><figure><img src="./consortium-public/oita-beppu-bay.webp" alt="別府の街並みと別府湾" loading="lazy" decoding="async"><figcaption>別府の街並みと別府湾</figcaption></figure><div class="project-copy"><span class="tag">将来構想</span><h3>陸・海・空のモビリティ</h3><p>トヨタの陸・海・空のモビリティの可能性を、地元の交通や観光とどうつなげるか。駅や港から目的地までの移動や乗り継ぎから考えます。</p></div></article></div>
-
-<p class="note">どのテーマも、地元の仲間と企画を育てる段階です。個別の導入・運行や費用負担は決まっていません。</p></section>
-
-<section class="value section-pad" id="value" aria-labelledby="value-title"><div class="section-label"><span>06 / BUILDING OITA’S FUTURE</span><span>私たちが大切にする成果</span></div><h2 id="value-title">大分の未来へ<br>つなぐ。</h2><ul class="value-words"><li>所得<span>INCOME</span></li><li>仕事<span>JOBS</span></li><li>人材<span>PEOPLE</span></li><li>事業<span>BUSINESS</span></li><li>データ<span>DATA</span></li><li>仲間<span>NETWORK</span></li></ul><div class="value-end"><p class="lead">移動から生まれた仕事やつながりを、<br>大分の次の挑戦へ。</p><p>地元で生まれる売上、仕事、所得。挑戦する人、使い続けられる知識とデータ、地域を越えてつながる仲間。その蓄積を、次の成長投資へ。</p></div><figure class="value-photo"><img src="./consortium-public/oita-beppu-bay.webp" srcset="./consortium-public/oita-beppu-bay-small.webp 750w, ./consortium-public/oita-beppu-bay.webp 1800w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 70vw, 1000px" alt="別府の街並みと別府湾を見渡す風景" width="1800" height="1200" loading="lazy" decoding="async"><figcaption>この土地に残る価値を、次の世代へ。 / 別府市</figcaption></figure></section>
+<section class="value section-pad compact-value" id="value" aria-labelledby="value-title"><h2 id="value-title">大分に残すもの</h2><ul class="value-words"><li>所得</li><li>仕事</li><li>人材</li><li>事業</li><li>データ</li><li>仲間</li></ul></section>
 
 
 
-<section class="who section-pad" id="who" aria-labelledby="who-title"><div class="section-label"><span>08 / WHO WE ARE</span><span>この挑戦を呼びかける主体</span></div><div class="corolla-word" aria-hidden="true"><span>TOYOTA</span><span>COROLLA</span><span>OITA<span class="dot">.</span></span></div><div class="who-body"><h2 id="who-title">大分でクルマを<br>売る会社から、<br>大分の未来を<br>つくる会社へ。</h2><div><h3>トヨタカローラ大分</h3><p>地元の販売店として、自治体・事業者・教育機関とトヨタの技術をつなぎ、大分の暮らしや観光に役立つ移動サービスを一緒に考えます。</p><a class="text-link" href="https://www.toyota.c-oita.co.jp/">トヨタカローラ大分について ↗</a></div></div></section>
+<section class="who section-pad" id="who" aria-labelledby="who-title"><div class="section-label"><span>08 / WHO WE ARE</span><span>この挑戦を呼びかける主体</span></div><div class="who-body"><h2 id="who-title">大分の未来をつくる。</h2><div><h3>トヨタカローラ大分</h3><p>地元の販売店として、自治体・事業者・教育機関とトヨタの技術をつなぎ、大分の暮らしや観光に役立つ移動サービスを一緒に考えます。</p><a class="text-link" href="https://www.toyota.c-oita.co.jp/">トヨタカローラ大分について ↗</a></div></div></section>
 
-<section class="closing" aria-labelledby="closing-title"><div class="closing-copy section-pad"><div class="section-label"><span>09 / THE FUTURE STARTS HERE</span><span>大分で、ともにつくる</span></div><h2 id="closing-title">大分の未来は、<br>大分でつくる。</h2><div class="closing-end"><p class="story">人を育てる。<br>地元の仲間と共創。<br>次の事業をつくる。</p><div><p>大分未来モビリティ・コンソーシアム</p><a class="button light" href="#apply">参画を申し込む <span aria-hidden="true">↗</span></a></div></div></div></section>
+
 
 
 <div class="guide-wrap" id="operations" data-chapter="operations">
 <section class="section-pad" id="governance" aria-labelledby="governance-title">
 <div class="section-label"><span>02 / GOVERNANCE</span><span>設立準備中の運営方針</span></div>
 <h2 id="governance-title">誰が運営するのか</h2>
-<p class="guide-intro">参加の相談も、地元で試したいことの提案も、最初の窓口は事務局です。</p>
-<nav class="guide-shortcuts" aria-label="参加案内の目次"><a href="#fees">会費を確認</a><a href="#projects-workflow">提案の進め方</a><a href="#apply">参加を申し込む</a></nav>
-<div class="secretariat"><p class="eyebrow">事務局</p><div class="secretariat-names"><strong>トヨタカローラ大分</strong><strong>モビリティデザインラボ</strong></div><p>この2社が窓口となり、必要な関係者をつなぎ、会議の運営を担う方針です。</p></div>
-<h3 class="meeting-title" id="meeting-comparison">集まる。動かす。決める。</h3><p class="guide-intro"><strong>大分の「こうなったらいい」を、一緒に仕事にしよう。</strong> 20年後の大分へ。移動の困りごとから、地元で続く事業と仕事をつくる。そのために、集まる場、動かす場、決める場を分けています。</p>
+
+<div class="secretariat"><p class="eyebrow">事務局</p><div class="secretariat-names"><strong>トヨタカローラ大分</strong><strong>モビリティデザインラボ</strong></div><p>参加・提案の窓口です。関係者をつなぎ、会議を運営します。</p></div>
+<h3 class="meeting-title" id="meeting-comparison">集まる。動かす。決める。</h3>
 <figure class="future-meeting-art"><img src="./consortium-public/oita-future-art.webp" width="1200" height="557" loading="lazy" decoding="async" alt="大分の風景を描いたイラスト。人が集まってアイデアを話し、バスで移動し、地域の店を訪ねる。"><figcaption>持ち寄ったアイデアを、地元の暮らしと仕事につなぐ。</figcaption></figure>
 <div class="meeting-focus-list">
 <article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">01 / 集まる</p><h3>大分未来会議</h3><p class="meeting-subtitle">みんなで未来を描く</p><p class="meeting-work">県内の困りごとを持ち寄り、一緒に取り組める人を見つけます。事務局が進行し、次に具体化するテーマを絞ります。</p><p class="meeting-example"><strong>たとえば</strong> 買い物に行きづらい地区を挙げ、住民と交通事業者をつなぐ。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加・提案できる</dd></div><div><dt>有料会員</dt><dd>参加・提案できる</dd></div></dl><p class="meeting-vote">意見交換の場では投票なし。</p></div></article>
 <article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">02 / 動かす</p><h3>プロジェクト作戦会議</h3><p class="meeting-subtitle">仲間と、まず動く</p><p class="meeting-work">案件ごとに、誰に向けて何をどこで試すかを決めます。案件リーダーが進行し、役割、費用、成果の測り方を当事者で合意します。</p><p class="meeting-example"><strong>たとえば</strong> 買い物送迎の行き帰りをどう組み、何人が使い、いくらで続けられるかを決める。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>案件の関係団体が参加</dd></div><div><dt>有料会員</dt><dd>案件の関係団体が参加</dd></div></dl><p class="meeting-vote">当事者で合意。会員区分による投票なし。</p></div></article>
 <article class="meeting-focus-row"><div class="meeting-practice"><p class="meeting-no">03 / 決める</p><h3>コンソーシアム運営会議 <small>（重要事項決定会議）</small></h3><p class="meeting-subtitle">団体として決める</p><p class="meeting-work">団体全体の運営を担います。事務局長が議案を出し、出席した有料会員と審議。会長または規約上の代理者が議長として決議します。</p><p class="meeting-example"><strong>たとえば</strong> 規約・理念を見直す、決算・年次報告を承認する。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>参加しない</dd></div><div><dt>有料会員</dt><dd>出席して審議に参加</dd></div></dl><p class="meeting-vote">会長が決議。１団体１票の採決はここでは行いません。</p></div></article>
 </div>
-<aside class="meeting-ordinary meeting-focus-row" id="ordinary-decisions" aria-labelledby="ordinary-title"><div class="meeting-practice"><p class="meeting-no">別手続き / 日常の運営判断</p><h4 id="ordinary-title">通常事項の決議（規約第12条）</h4><p class="meeting-work">案件の検討を始めるか、実施計画を認めるかなどを決めます。出席した有料会員の過半数で決し、賛否同数の場合は事務局長または代理者が決定します。</p></div><div class="meeting-eligibility"><p class="meeting-eligibility-label">参加・議決</p><dl><div><dt>無料会員</dt><dd>提案・説明・意見交換可。投票なし</dd></div><div><dt>有料会員</dt><dd>出席団体は<strong>１団体１票</strong></dd></div></dl><p class="meeting-vote">有料会員だけが投票します。</p></div></aside><p class="note">任意団体として設立準備中です。<a href="https://docs.google.com/document/d/1mGC6CcpY4eUCt_37qOto0NxGWrYZVIr_QDb0JZUwtc0/edit">コンソーシアム規約</a></p>
+<details class="guide-details compact-decision" id="ordinary-decisions"><summary>通常事項はどう決める？（規約第12条）</summary><p>案件の検討開始や実施計画の認定は、出席した有料会員が1団体1票で投票し、過半数で決めます。同数の場合は事務局長または代理者が決定します。無料会員は、提案・説明・意見交換ができますが、投票はできません。</p></details><p class="note">任意団体として設立準備中です。<a href="https://docs.google.com/document/d/1mGC6CcpY4eUCt_37qOto0NxGWrYZVIr_QDb0JZUwtc0/edit">コンソーシアム規約</a></p>
 </section>
 <section class="section-pad" id="projects-workflow" aria-labelledby="workflow-title">
 <div class="section-label"><span>FROM IDEA TO PROJECT</span><span>大分での活用イメージ</span></div>
 <h2 id="workflow-title">相談から、地元の実証へ。</h2>
-<p class="guide-intro">大分の移動の困りごとやアイデアを持ち寄り、実車を見ながら使い方を考え、仲間と地元で試す。まずは、そんな入口をつくります。</p>
-<figure class="guide-concept"><img src="./consortium-public/epalette-cocreation-map.webp" width="1536" height="864" loading="lazy" decoding="async" alt="e-Paletteのある未来を共に創る場所。Garraway 0で相談し、祝祭の広場で実車を見て、コンソーシアムで地域につなぐ構想案。"></figure>
-<ol class="concept-key" aria-label="構想の三つの段階"><li><b>相談する</b><span>Garraway 0</span></li><li><b>実車を見る</b><span>祝祭の広場</span></li><li><b>地元につなぐ</b><span>コンソーシアム</span></li></ol>
-<p class="note concept-note">大分市中心部での構想案です。実車の展示や運行を告知するものではありません。</p>
+<details class="guide-details"><summary>大分市中心部での構想図を見る</summary><figure class="guide-concept"><img src="./consortium-public/epalette-cocreation-map.webp" width="1536" height="864" loading="lazy" decoding="async" alt="e-Paletteのある未来を共に創る場所。Garraway 0で相談し、祝祭の広場で実車を見て、コンソーシアムで地域につなぐ構想案。"></figure><ol class="concept-key" aria-label="構想の三つの段階"><li><b>相談する</b><span>Garraway 0</span></li><li><b>実車を見る</b><span>祝祭の広場</span></li><li><b>地元につなぐ</b><span>コンソーシアム</span></li></ol><p class="note concept-note">大分市中心部での構想案です。実車の展示や運行を告知するものではありません。</p></details>
 <details class="guide-details"><summary>提案から実施まで、詳しく見る</summary><p>事務局に相談すると、自治体や事業者など必要な相手をつなぎます。通常事項の決議（規約第12条）で検討を始めるかを判断し、対象者・実施主体・評価方法を整理して計画の認定を受けます。実施する団体で費用と役割を合意し、必要な許認可を確認してから現場で試します。計画の認定だけで車両の提供や運行許可が決まるわけではありません。</p></details></section>
 </div><div class="guide-wrap" id="membership" data-chapter="membership">
 <section class="section-pad" id="fees" aria-labelledby="fees-title">
 <div class="section-label"><span>03 / MEMBERSHIP</span><span>規約案に基づく準備方針</span></div>
 <h2 id="fees-title">参加にいくらかかる？</h2>
-<p class="fee-zero"><b>入会金 0円</b><span>どちらの会員区分でも、入会金はかかりません。</span></p>
+<p class="fee-zero"><b>入会金 0円</b><span>自治体・大学・NPOなどは年会費も0円</span></p>
 <div class="guide-grid fees"><article><p class="eyebrow">有料会員</p><h3>年会費</h3><span class="money">10<small>万円</small></span><p><b>通常事項の決議に参加</b><br>１団体につき１票</p></article><article><p class="eyebrow">無料会員</p><h3>年会費</h3><span class="money">0<small>円</small></span><p><b>提案・意見交換・実証に参加</b><br>すべての会議体で議決権なし</p></article></div>
-<p class="guide-intro"><strong>どちらの会員も、課題を提案し、個別事業の検討・実施に参加できます。</strong> 区分が分からなければ、申込時に相談できます。</p>
-<p>無料会員は、今後新設するものも含め、コンソーシアムが開催するすべての会議体で議決権を持ちません。参加できる会議では提案・説明・意見交換ができます。<br><a href="#meeting-comparison">各会議への参加と決め方を見比べる</a></p>
+<p>無料会員は、今後新設するものも含め、本会が開催するすべての会議体で議決権を持ちません。<br><a href="./consortium-public/oita-consortium-guide.pdf">会員区分・参加ガイド（1枚PDF）を見る</a></p>
 <details class="guide-details"><summary>年会費以外の費用は？</summary><p>実証など個別事業の費用は年会費に含まれません。事業を実施する団体が、負担額と役割を事前に確認し、合意してから進めます。</p></details>
 <details class="guide-details"><summary>会費の対象期間と支払いは？</summary><p>会費の年度は1月から12月を予定しています。初年度・途中入会時の金額、納付期限、税の扱いは、確定後に事務局から案内します。</p></details>
 </section>
-<section class="section-pad" id="apply-steps" aria-labelledby="apply-steps-title">
-<div class="section-label"><span>HOW TO JOIN</span><span>団体単位で受付</span></div><h2 id="apply-steps-title">参加するには？</h2><p style="margin:12px 0 18px"><a href="./join-guide/" style="font-weight:900;color:var(--accent-ink)">申込から入会までの流れを見る</a></p>
-<p class="guide-intro">企業・スタートアップ、自治体、学校・大学、地元の事業者や団体などを募集しています。まだアイデアが固まっていなくても、地元で気になっている課題から相談できます。</p>
-<ol class="guide-steps"><li><strong aria-hidden="true">01</strong><div><h3>フォームを送る</h3><p>団体名、担当者名、仕事用メールアドレス、希望する参加区分を入力します。</p></div></li><li><strong aria-hidden="true">02</strong><div><h3>事務局から案内を受ける</h3><p>メールで参加条件や規約、会費、必要な手続きをご案内します。</p></div></li><li><strong aria-hidden="true">03</strong><div><h3>団体として参加を決める</h3><p>条件を確認し、必要な場合は正式な申込書を提出します。入会の手続き後、活動をご案内します。</p></div></li></ol>
-</section>
+
 <section class="join section-pad" id="contact" aria-labelledby="apply-title">
-<div id="apply" class="public-apply contact-box"><div><h2 id="apply-title">参加を申し込む</h2><p>会員区分が決まっていない方は「区分について相談したい」を選んでください。フォームの送信だけでは、入会や支払いは確定しません。</p><p>お申し込み前に、<a href="https://docs.google.com/document/d/1mGC6CcpY4eUCt_37qOto0NxGWrYZVIr_QDb0JZUwtc0/edit">コンソーシアム規約</a>と<a href="https://docs.google.com/document/d/1JnVXmZSbCwsnX6YB0o9fOtxf52g8uq7K-xg4w8FiIs0/edit">プライバシーポリシー</a>をご確認ください。</p></div><div>
+<div id="apply" class="public-apply contact-box"><div><h2 id="apply-title">参加を申し込む</h2><p id="apply-steps">団体単位で受付。会員区分が決まっていなくても、フォームから相談できます。<br><a href="./join-guide/">申込から正式入会までの流れを見る</a></p><p>お申し込み前に、<a href="https://docs.google.com/document/d/1mGC6CcpY4eUCt_37qOto0NxGWrYZVIr_QDb0JZUwtc0/edit">コンソーシアム規約</a>と<a href="https://docs.google.com/document/d/1JnVXmZSbCwsnX6YB0o9fOtxf52g8uq7K-xg4w8FiIs0/edit">プライバシーポリシー</a>をご確認ください。</p></div><div>
 <div class="static-apply-action"><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSekBJt3TBN8egzhqaODRZh_PFN08Hg3mb9HHdw7xK1c3drfeA/viewform?usp=header">参加申込フォームを開く <span aria-hidden="true">↗</span></a><p>Googleフォームで受け付けます。送信後は完了画面をご確認ください。案内が届かない場合は、再送せず、団体名と申込日を添えて<a href="mailto:info@mobilitydlab.com">事務局にご連絡ください</a>。</p></div></div></div></section></div>
 <section class="downloads section-pad" id="downloads" aria-labelledby="downloads-title">
 <div class="section-label"><span>DOWNLOADS</span><span>説明・共有に使える資料</span></div>
