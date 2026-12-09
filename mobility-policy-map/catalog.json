@@ -96,9 +96,39 @@
       "lane": "司令塔・計画",
       "role": "政府横断のAX・DXと社会実装",
       "url": "https://www.digital.go.jp/councils/ai_digital"
+    },
+    {
+      "id": "growth-strategy",
+      "agency": "内閣官房",
+      "name": "日本成長戦略会議",
+      "lane": "司令塔・計画",
+      "role": "自動運転技術の官民投資と産業戦略",
+      "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/index.html"
     }
   ],
   "meetings": [
+    {
+      "id": "growth-strategy",
+      "date": "2026-12-08",
+      "title": "第11回 日本成長戦略会議",
+      "note": "自動運転技術の官民投資の想定と事業化の工程。内閣府の規制改革会合とは別の会議。",
+      "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/kaigi/dai11/gijishidai.html",
+      "docs": [
+        {
+          "author": "内閣官房",
+          "title": "自動運転技術｜官民投資ロードマップ",
+          "note": "2040年度までの官民投資想定8.2兆円。確定予算ではない。2030年度までに自動運転サービス専用車両1万台を目指す。",
+          "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/kaigi/dai11/shiryou7.pdf#page=48",
+          "flag": "投資想定・目標"
+        }
+      ],
+      "labels": [
+        "自動運転",
+        "官民投資",
+        "ロードマップ"
+      ],
+      "state": "資料掲載"
+    },
     {
       "id": "cas",
       "date": "2026-12-07",
@@ -175,9 +205,9 @@
         {
           "author": "デジタル庁",
           "title": "自動運転の政策と社会的ルール",
-          "note": "レベルの定義、モビリティ施策、社会的ルールの検討の全体を把握できる。",
+          "note": "固定経路と広域運行の見通し（p.7）、2030年度1万台目標（p.11）、データ共有（p.12–13）、各府省庁の分担（p.14）、事故対応（p.18–20）を説明。目標・検討段階を含む。",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_06.pdf",
-          "flag": "資料"
+          "flag": "デジタル庁提出"
         },
         {
           "author": "国土交通省",
