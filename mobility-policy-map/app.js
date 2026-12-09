@@ -3,6 +3,8 @@
   const $=id=>document.getElementById(id);
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const official=u=>{try{const x=new URL(u);return x.protocol==='https:'&&['cao.go.jp','digital.go.jp','mlit.go.jp','meti.go.jp','npa.go.jp','cas.go.jp','soumu.go.jp'].some(d=>x.hostname===d||x.hostname.endsWith('.'+d));}catch{return false;}};
+  const isPdf=u=>/\.pdf(?:[?#]|$)/i.test(u);
+  const sourceLabel=u=>isPdf(u)?'PDF原本':'公式ページ';
   const link=(u,label,cls)=>official(u)?'<a class="'+cls+'" href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':'';
   try{
    const response=await fetch('catalog.json',{cache:'no-cache'});
