@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T21:45:26.315Z",
+  "checkedAt": "2026-12-10T22:36:49.683Z",
   "groups": [
     {
       "id": "cao",
@@ -104,9 +104,40 @@
       "lane": "司令塔・計画",
       "role": "自動運転技術の官民投資と産業戦略",
       "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/index.html"
+    },
+    {
+      "id": "maritime-safety",
+      "agency": "国土交通省",
+      "name": "自動運航船・国際海事安全",
+      "lane": "規制改革",
+      "role": "自動運航船の国際ルール、遠隔操船者の訓練・資格",
+      "url": "https://www.mlit.go.jp/report/press/kaiji_news.html"
     }
   ],
   "meetings": [
+    {
+      "id": "maritime-safety",
+      "date": "2026-12-14",
+      "title": "第112回 IMO海上安全委員会｜自動運航船の遠隔操船者",
+      "note": "国交省が12月10日に開催予定を公表。12月14〜18日の会合で、陸上から監視・操船する遠隔操船者の訓練と資格証明を審議予定。2026年5月に自動運航船の国際基準を策定済みだが、今回の資格要件は未決定。",
+      "url": "https://www.mlit.go.jp/report/press/kaiji06_hh_000411.html",
+      "docs": [
+        {
+          "author": "国土交通省 海事局",
+          "title": "第112回 海上安全委員会の開催概要",
+          "note": "自動運航船の遠隔操船者に関する審議予定を掲載。会合結果は後日公表予定。",
+          "url": "https://www.mlit.go.jp/report/press/content/002049763.pdf",
+          "flag": "開催案内"
+        }
+      ],
+      "labels": [
+        "自動運航船",
+        "海のモビリティ",
+        "遠隔操船",
+        "国際基準"
+      ],
+      "state": "開催予定"
+    },
     {
       "id": "growth-strategy",
       "date": "2026-12-08",
