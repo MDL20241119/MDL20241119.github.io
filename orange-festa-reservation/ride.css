@@ -118,3 +118,58 @@ dialog::backdrop{background:#36201566}dialog p{margin-block:16px}
 .slot[aria-pressed=true]:after{right:9px;top:50%;transform:translateY(-50%);text-align:center}
 @media(max-width:800px){#book{position:sticky;bottom:0;background:#fff;border-top:1px solid #dec8b9;box-shadow:0 -6px 12px #fff;padding-bottom:max(6px,env(safe-area-inset-bottom))}#book:has(#submit:disabled){position:static;box-shadow:none}.slot{scroll-margin-bottom:108px}}
 @media(max-width:355px){.slot{min-height:44px;padding-block:4px}}
+
+/* Orange Festa: a photo-led ticket and a single editorial departures board. */
+:root{--fest:#e95506;--festdeep:#ba3d02;--shell:#fff8f0;--warmink:#2d251f}
+body{background:#fff9f3}
+.topbar{background:#fff9f3;border:0}
+main.wrap{align-items:start;border:0;background:transparent;box-shadow:none;gap:18px;margin-top:5px}
+.ride-hero{border-radius:22px;background:#c94707;box-shadow:0 10px 24px #922c0e13}
+.title{padding:24px 25px 22px}
+.title:before{right:-85px;top:-95px;width:235px;height:235px}
+.ride-kicker{font-weight:800;font-size:.66rem;letter-spacing:.17em;color:#fff6ed;margin-bottom:8px}
+h1{font-size:1.55rem;letter-spacing:-.03em}h1 span{font-size:clamp(2.85rem,5.2vw,4.6rem);line-height:.94;margin-bottom:8px}
+#daybar{font-size:.92rem;margin-top:14px;gap:7px}
+#daybar svg{width:16px;height:16px}
+.scene{background-size:cover;background-position:center 66%;min-height:0;aspect-ratio:1.65;border-top:2px solid #fff6ea}
+.picker{background:#fff;border:1px solid #eadbd0;border-radius:22px;padding:20px 22px 18px}
+#pick{line-height:1.24}
+#refresh{color:#944009}
+#party{margin-top:8px;border-color:#efe2d7}
+.step button{color:#9f3507;border-color:#eecfb8;background:#fff7ed}
+#slots{gap:9px;margin-top:11px}
+.slot-group{gap:0;padding:0 0 1px;border-radius:11px;overflow:visible}
+.slot-period{display:flex;align-items:center;gap:8px;margin:0;padding:6px 10px;background:#f9ecdf;border:0;border-radius:8px 8px 0 0;font-size:.78rem;letter-spacing:.1em;color:#733415}
+.slot-period::before{content:"";width:6px;height:6px;border-radius:50%;background:#d65012}
+.slot-group .slot{border:0;border-bottom:1px solid #f1e6df;min-height:45px;gap:8px;border-radius:0;padding:5px 14px;justify-items:start;background:#fff;color:var(--warmink)}
+.slot-group .slot strong{font-size:1.55rem;line-height:1.05;font-weight:830;letter-spacing:-.045em}
+.slot-group .slot small{font-size:.79rem;border-radius:100px;padding:3px 7px;background:#e9f3ed;color:#27604b;white-space:nowrap}
+.slot-group .slot.limited small{background:#fff0df;color:#903b0c}
+.slot-group .slot:disabled{color:#776e65;background:#f9f6f2}
+.slot-group .slot:disabled small{background:#efe9e4;color:#665c54}
+.slot-group .slot[aria-pressed=true]{background:#fff1e4;box-shadow:inset 3px 0 #dd500a;padding-right:35px}
+.slot-group .slot[aria-pressed=true]:after{right:10px;background:#c54500}
+.slot-group .slot:focus-visible{outline-offset:-3px;z-index:1}
+@media(hover:hover){.slot-group .slot:enabled:hover{background:#fff7ee}}
+#book{border-color:#efdfd4;margin-top:9px;gap:6px;padding-top:9px}
+#submit{background:#c84807;font-weight:850;min-height:50px;letter-spacing:.025em}
+#submit:enabled:hover{background:#ac3b05}
+@media(min-width:801px){.ride-hero{position:sticky;top:18px}}
+@media(max-width:800px){
+ .wrap{width:min(100% - 24px,480px)}
+ .topbar .wrap{height:47px}
+ main.wrap{margin-top:0}
+ .ride-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);border-radius:17px;min-height:128px;box-shadow:none}
+ .scene{grid-area:1/2;aspect-ratio:auto;border-top:0;border-left:2px solid #ffffff42;background-position:90% 59%;background-size:cover}
+ .title{padding:13px 11px 12px 13px}
+ .title:before{display:block;right:-142px}
+ .ride-kicker{font-size:.57rem;letter-spacing:.08em;margin-bottom:6px;line-height:1.27}
+ h1{font-size:1.16rem}h1 span{font-size:clamp(1.66rem,7.4vw,2.42rem);margin-bottom:5px}
+ #daybar{margin-top:10px;font-size:.78rem;gap:4px}
+ #daybar svg{width:13px;height:13px}
+ .picker{margin-top:10px;padding:6px 10px 9px;border-radius:16px}
+ #slots{margin-top:3px}
+ #book{padding-bottom:max(5px,env(safe-area-inset-bottom))}
+}
+@media(max-width:355px){.slot-group .slot{padding-inline:10px}.slot-group .slot[aria-pressed=true]{padding-right:33px}.slot-group .slot strong{font-size:1.43rem}.slot-group .slot small{font-size:.75rem}.picker{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.slot{transition:none}}
