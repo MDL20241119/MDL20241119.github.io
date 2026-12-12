@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f3ec"><title>ORANGE FESTA｜e-Palette 乗車体験</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="/orange-festa-design-compare/compare-nav.css"></head><body><div class="compare-nav" aria-label="デザイン比較"><a href="/orange-festa-design-compare/">A・B・C比較に戻る</a><span>サンプル・実予約なし</span></div>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="nav"><a class="logo" href="#ride"><b>OF.</b><span>ORANGE FESTA<small>PHOTO EDITION / DESIGN C</small></span></a><nav aria-label="画面"><a href="#ride">予約</a><a href="#ticket-preview">乗車券</a><a href="#desk">事務局</a><a href="#guide">ガイド</a></nav></header>
+<main id="main" tabindex="-1">
+<section id="screen-ride" data-page="ride">
+<div class="photo-hero">
+<img class="cover-photo" src="../epalette.jpg" alt="大分の街なかに停まる実際のe-Palette" fetchpriority="high" width="1536" height="864">
+<div class="cover-inner frame"><div class="cover-kicker"><span>ORANGE FESTA</span><span>OITA, JAPAN</span></div>
+<div class="cover-copy"><p>次世代モビリティの乗車体験</p><h1>e-Palette<span>.</span></h1><p class="cover-sub">いつもの街を、ちょっと未来の乗りものから。</p></div></div>
+<div class="cover-cta frame"><a class="btn yellow" href="#times">出発時刻を選ぶ</a></div>
+</div>
+<section class="frame reserve" id="times"><div class="section-intro"><div><p class="eyebrow">01 / FIND YOUR RIDE</p><h2>出発時刻を選ぶ。</h2></div><p class="pill">デザイン体験用</p></div>
+<div class="reserve-grid"><div><div class="line"><p>出発時刻と空席</p><div class="party"><button id="minus" aria-label="人数を減らす">−</button><output id="qty">1名</output><button id="plus" aria-label="人数を増やす">＋</button></div></div><div id="slotlist" aria-label="便の一覧"></div></div>
+<aside class="booking" id="booking"><p class="eyebrow">YOUR RIDE</p><h3 id="selected">便を選んでください</h3><p id="bookingNote" aria-live="polite">1名なら2タップ。ログイン不要。</p><button class="btn yellow wide" id="book" disabled>予約を確定 <b>↗</b></button><a href="#ticket-preview">乗車券のデザインを見る ↗</a></aside></div></section>
+<section class="route-wrap"><div class="frame route"><div><p class="eyebrow">02 / THE ROUTE</p><h2>どこを走る？</h2><p>トヨタカローラ大分 本店を出て、国道10号を北上。芸短大北方面から折り返し、本店へ戻ります。</p><span class="pill">予定ルート / 約10分</span><p class="minor">経路・所要時間は試走後に確定します。乗り場は当日のご案内をご確認ください。</p></div><img src="route.svg" alt="本店から国道10号を北上し、芸短大北方面で折り返して本店に戻る概略図"></div></section>
+</section>
+<section id="screen-ticket" data-page="ticket" class="frame sub" hidden><div class="section-intro"><div><p class="eyebrow">02 / BOARDING PASS</p><h1>乗車券。</h1></div><a class="btn plain" href="#ride">予約画面へ</a></div><div id="pass"></div></section>
+<section id="screen-desk" data-page="desk" class="frame sub" hidden>
+<div class="desk-head"><p class="eyebrow">事務局 / SAMPLE</p><h1>便の状況</h1>
+<div class="desk-summary"><button id="deskConfig" type="button" class="desk-date" aria-controls="deskSettings"><span id="deskDateText"></span><small>運行設定</small></button><p id="deskstatus" class="desk-status" aria-live="polite"></p></div></div>
+<div class="desk-board"><div class="numbers" id="numbers" aria-label="運行集計"></div><h2 class="desk-subtitle">出発時刻と予約状況</h2><div id="deskrows"></div></div>
+<details class="desk-settings" id="deskSettings"><summary>運行日・ルート・Web受付の設定</summary><div class="desk-settings-inner"><label for="day">運行日</label><input id="day" type="date" value="2027-01-16"><label for="pack">ルート</label><select id="pack"><option>本店周辺（見本）</option><option>Garraway0周辺（見本）</option></select><button class="btn plain wide" id="toggle" type="button">Web受付を停止</button></div></details>
+</section>
+<section id="screen-guide" data-page="guide" class="frame sub" hidden><div class="section-intro"><div><p class="eyebrow">04 / FIELD GUIDE</p><h1>迷ったら、ここ。</h1></div><button class="btn plain" id="print">このガイドを印刷</button></div>
+<div class="filters" id="filters" aria-label="ガイドの種類"></div><label class="search">キーワードで探す <input id="query" type="search" placeholder="例：乗車券、受付、取消"></label><div id="guidebody"></div></section>
+</main>
+<footer><div class="frame"><div><b>ORANGE FESTA.</b><p>デザイン確認用。本番の予約・運行・データにはつながりません。</p></div><a href="/orange-festa-design-compare/">A・B・C比較に戻る</a></div></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div id="dialogbody"></div></dialog></body></html>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 424" role="img" aria-labelledby="title desc">
+<title id="title">e-Palette 乗車ルート図（予定）</title><desc id="desc">トヨタカローラ大分 本店を出発し、国道10号を北上。東元町交差点付近から左折し芸短大北方面で折り返す。国道10号を南下しHIヒロセ元町店前を通って本店に戻る。</desc>
+<defs>
+<pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#d2bda6" opacity=".45"/></pattern>
+<g id="arrow"><path d="M-6 9 0 3 6 9M0 4v13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="tree"><path d="M0 6V0" stroke="#67837d" stroke-width="1.5"/><circle r="4.2" fill="#a3b59d"/></g>
+</defs>
+<rect width="420" height="424" rx="24" fill="#fff5e6"/><rect width="420" height="424" rx="24" fill="url(#paper)"/>
+<g fill="#f0e4d2" stroke="#e7d8c3" stroke-width="1.3">
+<path d="M19 91h42v57H19zm52 33h40v49H71zm51 20h37v35h-37zm-102 51h38v27H20zm5 44h57v67H25zm71 29h39v29H96zm237-113h62v37h-62zm19 48h42v30h-42zm-45 28h83v67h-83zm38 77h39v32h-39zM18 26h46v23H18zm85 3h67v20h-67z"/>
+</g>
+<g fill="none" stroke-linecap="round">
+<path d="M-8 90H428M269 90C297 157 290 218 251 277S173 365 159 402M-9 237h104l91 52M278 260l95 61 54-6M389 0l-8 92 42 79" stroke="#e3d8c9" stroke-width="19"/>
+<path d="M0 90H420M269 90C297 157 290 218 251 277S173 365 159 402M-9 237h104l91 52M278 260l95 61 54-6M389 0l-8 92 42 79" stroke="#fffdf8" stroke-width="14"/>
+<path d="M50 4C47 75 105 94 162 154S215 243 171 318S118 380 106 416" stroke="#a4bcb8" stroke-width="3" stroke-dasharray="3 7"/>
+</g>
+<g fill="#dbe4c8" opacity=".95"><rect x="26" y="158" width="46" height="27" rx="12"/><rect x="121" y="216" width="41" height="28" rx="12"/><rect x="312" y="314" width="24" height="29" rx="12"/></g>
+<use href="#tree" x="39" y="168"/><use href="#tree" x="52" y="174"/><use href="#tree" x="138" y="226"/><use href="#tree" x="150" y="229"/><use href="#tree" x="323" y="326"/>
+<!-- Follow the source itinerary text, not the conflicting arrowheads in its screenshot. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M151 366C167 330 209 294 236 250S273 148 250 111Q245 102 227 102H125Q86 102 86 86Q86 70 125 70H245Q276 70 283 97C306 153 296 215 264 265S194 334 171 366Q161 380 151 366" stroke="#fffdf8" stroke-width="23"/>
+<path d="M151 366C167 330 209 294 236 250S273 148 250 111Q245 102 227 102H125Q86 102 86 86" stroke="#cb4913" stroke-width="14"/>
+<path d="M86 86Q86 70 125 70H245Q276 70 283 97C306 153 296 215 264 265S194 334 171 366Q161 380 151 366" stroke="#2c645f" stroke-width="14"/>
+</g>
+<use href="#arrow" transform="translate(178 326) rotate(36) translate(0 -10)"/>
+<use href="#arrow" transform="translate(263 162) translate(0 -10)"/>
+<use href="#arrow" transform="translate(167 102) rotate(-90) translate(0 -10)"/>
+<use href="#arrow" transform="translate(189 70) rotate(90) translate(0 -10)"/>
+<use href="#arrow" transform="translate(295 171) rotate(180) translate(0 -10)"/>
+<use href="#arrow" transform="translate(248 287) rotate(220) translate(0 -10)"/>
+<use href="#arrow" transform="translate(191 340) rotate(219) translate(0 -10)"/>
+<g transform="translate(24 321)">
+<rect x="0" y="2" width="86" height="49" rx="13" fill="#f2d9b5" opacity=".8"/>
+<path d="M7 13Q8 5 18 5h53q10 0 12 10l2 21q0 8-9 8H12q-9 0-9-8z" fill="#fffdf7" stroke="#39332a" stroke-width="2"/>
+<path d="M10 15q0-5 6-5h58q5 0 6 6l1 11H9z" fill="#45716b"/>
+<path d="M27 10v17m22-17v17m17-17v17M49 27v16" stroke="#fffdf7" stroke-width="2"/>
+<path d="M6 35h75" stroke="#e45a24" stroke-width="3"/>
+<circle cx="21" cy="44" r="6" fill="#39332a"/><circle cx="68" cy="44" r="6" fill="#39332a"/>
+</g>
+<g font-family="Helvetica Neue,Arial,Hiragino Sans,Noto Sans JP,Noto Sans CJK JP,Meiryo,sans-serif" font-weight="750" fill="#263732">
+<rect x="18" y="19" width="131" height="34" rx="9" fill="#fffdf8" stroke="#beaa90"/>
+<path d="M78 53v13l8 12" fill="none" stroke="#2c645f" stroke-width="2"/>
+<circle cx="86" cy="86" r="12" fill="#fffafa" stroke="#2c645f" stroke-width="3"/><text x="86" y="91" text-anchor="middle" font-size="14">3</text>
+<text x="32" y="42" font-size="17">芸短大北方面</text>
+<rect x="257" y="22" width="145" height="34" rx="9" fill="#fffdf8" stroke="#beaa90"/><path d="m285 56-7 17" stroke="#756a58" stroke-width="2"/><text x="268" y="45" font-size="16">東元町交差点付近</text>
+<rect x="124" y="169" width="108" height="33" rx="9" fill="#fffdf8" stroke="#beaa90"/><text x="142" y="192" font-size="18">国道10号</text>
+<circle cx="260" cy="187" r="12" fill="#fffdf8" stroke="#cb4913" stroke-width="3"/><text x="260" y="192" text-anchor="middle" font-size="14">2</text>
+<rect x="286" y="233" width="120" height="36" rx="9" fill="#fffdf8" stroke="#beaa90"/><path d="m287 251-14 6" stroke="#2c645f" stroke-width="2"/><circle cx="272" cy="254" r="12" fill="#fffdf8" stroke="#2c645f" stroke-width="3"/><text x="272" y="259" text-anchor="middle" font-size="14">4</text><text x="293" y="256" font-size="15">HIヒロセ元町店</text>
+<circle cx="155" cy="365" r="15" fill="#cb4913" stroke="#fffdf8" stroke-width="4"/><text x="155" y="370" text-anchor="middle" font-size="14" fill="#fff">1</text>
+<path d="m169 368 14 10" stroke="#cb4913" stroke-width="3"/>
+<rect x="182" y="354" width="219" height="53" rx="12" fill="#28201a"/>
+<text x="194" y="375" font-size="14" fill="#ffc598">ここから乗って、ここに戻る</text>
+<text x="194" y="395" font-size="17" fill="#fff">トヨタカローラ大分 本店</text>
+</g>
+</svg>
