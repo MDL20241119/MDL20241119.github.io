@@ -7,7 +7,7 @@ const today=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const newToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
 const get=key=>{try{return JSON.parse(localStorage.getItem('of-ride:'+key))}catch{return null}};
 const put=(key,val)=>{try{localStorage.setItem('of-ride:'+key,JSON.stringify(val))}catch{}};
-let selected=null, busy=false, loading=false, count=1, slots=[], attempt=get(today()), stale=false;
+let selected=null, busy=false, loading=false, count=1, slots=[], attempt=get(today()), stale=false, slotButtons=[];
 const valid=a=>/^[0-9a-f]{64}$/.test(a?.token);
 const link=token=>endpoint+'/ticket#'+token;
 const reasons={full:'満席です。時間をおいて再確認を。',closed:'Web受付停止中です。会場受付へ。',suspended:'運休中です。会場受付でご確認を。'};
@@ -15,7 +15,7 @@ function forget(){
  attempt=null;put(today(),null);$('#existing').hidden=true;$('#ticketLink').href='#help';
 }
 function showTicket(){
- selected=null;slots=[];list.replaceChildren();party.hidden=book.hidden=true;
+ selected=null;slots=[];slotButtons=[];list.replaceChildren();party.hidden=book.hidden=true;
  $('#existing').href=$('#ticketLink').href=link(attempt.token);$('#existing').hidden=false;
  message.textContent='予約済みです。乗車券で時刻と乗り場をご確認ください。';
  $('#pick').textContent='予約の確認';refresh.hidden=true;
@@ -42,7 +42,7 @@ function update(){
  $('#less').disabled=busy||count<=1;
  $('#more').disabled=busy||count>=8;
  if(selected?.available<count)selected=null;
- for(const [i,b] of [...list.children].entries()){
+ for(const [i,b] of slotButtons.entries()){
   const s=slots[i],full=!s.available;
   b.disabled=busy||full||s.available<count;
   b.setAttribute('aria-pressed',String(s===selected));
@@ -57,7 +57,7 @@ function update(){
  submit.textContent=busy?'予約を確認中…':selected?'予約を確定（'+count+'名）':'予約を確定';
 }
 function render(data,quiet){
- const all=[...data.slots,...(data.fullSlots??[])].sort((a,b)=>a.slot-b.slot);
+ const all=[...data.slots,...(data.fullSlots??[])].sort((a,b)=>a.time.localeCompare(b.time)||a.slot-b.slot);
  const prev=selected;
  const same=quiet&&!stale&&JSON.stringify(all)===JSON.stringify(slots)&&all.length>0;
  stale=false;
@@ -72,12 +72,23 @@ function render(data,quiet){
  $('#pick').textContent=data.slots.length?'乗りたい便を選ぶ':'受付状況';
  party.hidden=book.hidden=!data.slots.length;
  message.textContent=data.slots.length?'':reasons[data.reason]||reasons.closed;
- list.replaceChildren(...slots.map(s=>{
+ const groups=[];
+ let group, previousPeriod;
+ slotButtons=slots.map(s=>{
+  const period=Number(s.time.split(':')[0])<12?'午前便':'午後便';
+  if(period!==previousPeriod){
+   group=document.createElement('section');
+   const heading=document.createElement('h3');
+   heading.className='slot-period';heading.textContent=period;
+   group.className='slot-group';group.setAttribute('aria-label',period);group.append(heading);
+   groups.push(group);previousPeriod=period;
+  }
   const b=document.createElement('button'),t=document.createElement('strong');
   b.type='button';b.className='slot'+(s.available<=2?' limited':'');t.textContent=s.time;b.append(t,document.createElement('small'));
-  b.onclick=()=>{if(busy||stale)return;selected=s;update();if(b.getBoundingClientRect().bottom>book.getBoundingClientRect().top)b.scrollIntoView({block:'center'})};
-  return b;
- }));
+  b.onclick=()=>{if(busy||stale)return;selected=s;update();const box=book.getBoundingClientRect();if(box.bottom>window.innerHeight||box.top<0)book.scrollIntoView?.({block:'nearest'})};
+  group.append(b);return b;
+ });
+ list.replaceChildren(...groups);
  update();
  if(prev&&!selected&&data.slots.length)message.textContent='空席が変わりました。便を再選択。';
 }

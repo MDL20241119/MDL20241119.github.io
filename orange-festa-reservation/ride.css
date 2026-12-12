@@ -106,3 +106,15 @@ dialog::backdrop{background:#36201566}dialog p{margin-block:16px}
 @media(max-width:800px){body{min-height:100dvh}#state:not(:empty){font-size:.875rem;padding:10px 7px;margin-block:6px}}
 
 @media(min-width:801px){main.wrap:has(#party[hidden]) .scene{min-height:205px}main.wrap:has(#party[hidden]) .picker{align-self:center}}
+
+/* Timetable: one time per row, with seats aligned at the right. */
+#slots{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:8px}
+.slot-group{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.slot-period{margin:0 0 2px;padding:2px 8px;border-left:3px solid #df560c;font-size:.9rem;color:#633719;line-height:1.4}
+.slot{grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;gap:12px;min-height:46px;line-height:1.2;text-align:left;padding:6px 14px;border-radius:9px}
+.slot strong{font-variant-numeric:tabular-nums}
+.slot small{justify-self:end;text-align:right}
+.slot[aria-pressed=true]{padding-right:34px}
+.slot[aria-pressed=true]:after{right:9px;top:50%;transform:translateY(-50%);text-align:center}
+@media(max-width:800px){#book{position:sticky;bottom:0;background:#fff;border-top:1px solid #dec8b9;box-shadow:0 -6px 12px #fff;padding-bottom:max(6px,env(safe-area-inset-bottom))}#book:has(#submit:disabled){position:static;box-shadow:none}.slot{scroll-margin-bottom:108px}}
+@media(max-width:355px){.slot{min-height:44px;padding-block:4px}}
