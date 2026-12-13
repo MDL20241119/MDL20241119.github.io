@@ -1,15 +1,53 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f3ec"><title>ORANGE FESTA｜e-Palette 乗車体験</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="/orange-festa-design-compare/compare-nav.css"></head><body><div class="compare-nav" aria-label="デザイン比較"><a href="/orange-festa-design-compare/">A・B・C比較に戻る</a><span>サンプル・実予約なし</span></div>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f3ec"><title>ORANGE FESTA｜e-Palette 乗車体験</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="/orange-festa-design-compare/compare-nav.css"><style>
+/* PHOTO EDITION | Direct boarding flow */
+:root{--paper:#fffaf1;--ink:#171713;--edge:#28251e;--accent:#ffe348}
+.photo-hero{min-height:0;aspect-ratio:1.23;border:1px solid var(--edge);border-radius:4px;grid-template-rows:1fr}
+.cover-photo{object-position:74% 58%}
+.photo-hero::before{background:linear-gradient(86deg,#111412e5,#17181588 41%,transparent 74%),linear-gradient(0deg,#121411bc,transparent 55%)}
+.cover-inner{width:calc(100% - 40px);justify-content:flex-end}
+.cover-copy{padding:22px 0 20px}
+.cover-copy>p:first-child{width:max-content;max-width:100%;background:var(--accent);color:var(--ink);font-size:11px;font-weight:850;letter-spacing:.08em;padding:4px 7px;margin-bottom:10px}
+.cover-copy h1{font-size:clamp(54px,6.4vw,100px);margin:0;line-height:.94}
+.cover-copy h1 span{color:var(--accent)}
+#screen-ride{width:min(1130px,calc(100% - 50px));margin:18px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(365px,1.08fr);gap:20px;align-items:start}
+#screen-ride[hidden]{display:none!important}
+#times{min-width:0;width:auto;margin:0;padding:16px;border:1px solid var(--edge);border-radius:4px;background:#fff;min-height:0}
+#times .section-intro{margin-bottom:12px;padding-bottom:8px;align-items:center}
+#times h2{font-size:clamp(22px,3.25vw,38px);margin:2px 0}
+#times .reserve-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+#times .slot{margin-bottom:4px;min-height:45px;border-radius:3px;padding:4px 10px}
+#times .slot strong{font-size:26px}
+#times .slot[aria-pressed=true]{background:#fff2a6;border-color:var(--edge)}
+#times .booking{border-radius:3px;padding:10px 11px;margin:0}
+#times #book{min-height:46px;border-radius:3px;background:var(--accent);color:var(--ink);border-color:var(--edge);margin-block:5px}
+#times #book:disabled{background:#eee8db;color:#625a50;border-color:#d8d0c2;opacity:1}
+#times #book:enabled:hover{background:#f8d93e}
+#screen-ride .route-wrap{grid-column:1/-1;margin-top:6px}
+#screen-ride .route{width:calc(100% - 30px)}
+#screen-ticket .ticket,#screen-ticket .panel{border-radius:4px}
+#screen-ticket .ticket-head{border-bottom:1px solid var(--edge);background:#25231d}
+@media(max-width:780px){
+ #screen-ride{display:block;width:min(100% - 24px,540px);margin-top:10px}
+ #screen-ride .photo-hero{aspect-ratio:auto;min-height:clamp(152px,41vw,215px);margin-bottom:10px}
+ .photo-hero .cover-photo{object-position:79% 59%}
+ .photo-hero .cover-inner{width:calc(100% - 24px)}
+ .cover-copy{padding:12px 0 13px}.cover-copy>p:first-child{font-size:9px;margin-bottom:6px}
+ .cover-copy h1{font-size:clamp(40px,11vw,58px)}
+ #times{padding:9px 10px}#times .section-intro{margin-bottom:7px;padding-bottom:5px}#times .line{margin-bottom:2px}
+ #screen-ride .route-wrap{margin-top:14px}
+}
+</style></head><body><div class="compare-nav" aria-label="デザイン比較"><a href="/orange-festa-design-compare/">A・B・C比較に戻る</a><span>サンプル・実予約なし</span></div>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="nav"><a class="logo" href="#ride"><b>OF.</b><span>ORANGE FESTA<small>PHOTO EDITION / DESIGN C</small></span></a><nav aria-label="画面"><a href="#ride">予約</a><a href="#ticket-preview">乗車券</a><a href="#desk">事務局</a><a href="#guide">ガイド</a></nav></header>
 <main id="main" tabindex="-1">
 <section id="screen-ride" data-page="ride">
 <div class="photo-hero">
 <img class="cover-photo" src="../epalette.jpg" alt="大分の街なかに停まる実際のe-Palette" fetchpriority="high" width="1536" height="864">
-<div class="cover-inner frame"><div class="cover-kicker"><span>ORANGE FESTA</span><span>OITA, JAPAN</span></div>
-<div class="cover-copy"><p>次世代モビリティの乗車体験</p><h1>e-Palette<span>.</span></h1><p class="cover-sub">いつもの街を、ちょっと未来の乗りものから。</p></div></div>
-<div class="cover-cta frame"><a class="btn yellow" href="#times">出発時刻を選ぶ</a></div>
+<div class="cover-inner frame">
+<div class="cover-copy"><p>次世代モビリティの乗車体験</p><h1>e-Palette<span>.</span></h1></div></div>
+
 </div>
-<section class="frame reserve" id="times"><div class="section-intro"><div><p class="eyebrow">01 / FIND YOUR RIDE</p><h2>出発時刻を選ぶ。</h2></div><p class="pill">デザイン体験用</p></div>
+<section class="frame reserve" id="times"><div class="section-intro"><div><p class="eyebrow">01 / FIND YOUR RIDE</p><h2>出発時刻を選ぶ</h2></div></div>
 <div class="reserve-grid"><div><div class="line"><p>出発時刻と空席</p><div class="party"><button id="minus" aria-label="人数を減らす">−</button><output id="qty">1名</output><button id="plus" aria-label="人数を増やす">＋</button></div></div><div id="slotlist" aria-label="便の一覧"></div></div>
 <aside class="booking" id="booking"><p class="eyebrow">YOUR RIDE</p><h3 id="selected">便を選んでください</h3><p id="bookingNote" aria-live="polite">1名なら2タップ。ログイン不要。</p><button class="btn yellow wide" id="book" disabled>予約を確定 <b>↗</b></button><a href="#ticket-preview">乗車券のデザインを見る ↗</a></aside></div></section>
 <section class="route-wrap"><div class="frame route"><div><p class="eyebrow">02 / THE ROUTE</p><h2>どこを走る？</h2><p>トヨタカローラ大分 本店を出て、国道10号を北上。芸短大北方面から折り返し、本店へ戻ります。</p><span class="pill">予定ルート / 約10分</span><p class="minor">経路・所要時間は試走後に確定します。乗り場は当日のご案内をご確認ください。</p></div><img src="route.svg" alt="本店から国道10号を北上し、芸短大北方面で折り返して本店に戻る概略図"></div></section>
