@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ja">
-<head>
+<head data-release="design-c-production-20261213">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf1"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="booking-origin" content="https://orange-festa-epalette-desk.delpiero.chatgpt.site"><title>e-Palette 乗車予約｜ORANGE FESTA</title>
 <link rel="stylesheet" href="./ride.css?v=20261213-2">
 <style>
-/* Design C / Photo Edition. Styling only; booking and ticket logic are unchanged. */
+/* Design C / Photo Edition — production booking entry */
 :root { --paper:#fffaf1; --ink:#181713; --muted:#57534a; --line:#29261e; --signal:#ffe348; --orange:#ff691c; }
 body,.topbar {background:var(--paper);color:var(--ink)}
 .topbar {border-bottom:1px solid #262317}
@@ -25,6 +25,10 @@ main.wrap {width:min(1120px,calc(100% - 52px));grid-template-columns:minmax(0,1f
 h1 {font-size:clamp(1.22rem,2.3vw,2rem);font-weight:880;letter-spacing:-.025em}
 h1 span {font-size:clamp(2.45rem,5.8vw,4.8rem);line-height:.93;letter-spacing:-.075em;font-weight:920;white-space:nowrap;margin-bottom:8px}
 h1 span::after {content:".";color:var(--signal)}
+.ride-links {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 1px}
+.ride-links a {min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;color:var(--ink);background:var(--paper);font-size:.83rem;font-weight:800;text-decoration:none;border:1px solid #d9d0bd;border-radius:4px}
+.ride-links a:hover {border-color:var(--ink)}
+:is(button,a):focus-visible {outline:3px solid #a14212;outline-offset:3px}
 #daybar {font-size:.86rem;margin-top:11px;color:#fff}
 .picker,main.wrap:has(#party[hidden]) .picker {align-self:start;background:#fff;border:1px solid var(--ink);border-radius:4px;padding:21px 21px 17px;margin-top:0}
 #pick {font-weight:900;letter-spacing:-.045em}
@@ -95,6 +99,9 @@ h1 span::after {content:".";color:var(--signal)}
   <div id="slots" aria-label="出発時刻と残席"></div>
   <div id="book" hidden><div id="summary" aria-live="polite"><strong id="when"></strong><span id="detail"></span></div><button id="submit" type="button" disabled>予約を確定</button></div>
   <a id="existing" class="action" hidden>この端末の乗車券を開く</a>
+  <nav class="ride-links" aria-label="乗車案内">
+   <a href="https://orange-festa-epalette-desk.delpiero.chatgpt.site/ride-route">ルートを見る <span aria-hidden="true">↗</span></a>
+  </nav>
  </section>
 </main>
 <dialog id="help" aria-labelledby="helpTitle">
