@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T22:36:49.683Z",
+  "checkedAt": "2026-12-16 07:53 JST",
   "groups": [
     {
       "id": "cao",
@@ -40,6 +40,14 @@
       "lane": "地域実装",
       "role": "地域交通・物流の普及と車両安全",
       "url": "https://www.mlit.go.jp/jidosha/jidosha_mn7_000006.html"
+    },
+    {
+      "id": "mlit-implementation",
+      "agency": "国土交通省",
+      "name": "モビリティ新技術実装推進本部",
+      "lane": "地域実装",
+      "role": "陸・海・空を横断するモビリティ技術の社会実装",
+      "url": "https://www.mlit.go.jp/report/press/sogo17_hh_000216.html"
     },
     {
       "id": "vehicle-safety",
@@ -115,6 +123,50 @@
     }
   ],
   "meetings": [
+    {
+      "id": "mlit",
+      "date": "2026-12-17",
+      "title": "第4回 国土交通省 自動運転社会実現本部",
+      "note": "12月17日（木）16:00〜16:25開催予定。自動運転の動向、七つの方策の進捗、アクションプランと今後の進め方を議論。会議資料・結果は未公表。",
+      "url": "https://www.mlit.go.jp/report/press/road01_hh_002184.html",
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "開催案内・議題",
+          "note": "自動運転の取組を所管分野横断で確認する第4回の開催案内。",
+          "url": "https://www.mlit.go.jp/report/press/content/002050344.pdf",
+          "flag": "開催案内"
+        }
+      ],
+      "labels": [
+        "自動運転",
+        "アクションプラン",
+        "七つの方策"
+      ],
+      "state": "開催予定"
+    },
+    {
+      "id": "mlit-implementation",
+      "date": "2026-12-17",
+      "title": "第1回 国土交通省 モビリティ新技術実装推進本部",
+      "note": "12月17日（木）11:35〜11:50開催予定。陸・海・空をまたいだモビリティ新技術の実装推進を議論。11:00から国交省本省で大臣がパネル展示を視察予定。会議資料・結果は未公表。",
+      "url": "https://www.mlit.go.jp/report/press/sogo17_hh_000216.html",
+      "docs": [
+        {
+          "author": "国土交通省 総合政策局",
+          "title": "設置趣旨・開催案内",
+          "note": "分野横断で技術の活用を進める新本部。午後の自動運転社会実現本部とは別会議。",
+          "url": "https://www.mlit.go.jp/report/press/content/002050510.pdf",
+          "flag": "開催案内"
+        }
+      ],
+      "labels": [
+        "陸・海・空",
+        "社会実装",
+        "分野横断"
+      ],
+      "state": "開催予定"
+    },
     {
       "id": "maritime-safety",
       "date": "2026-12-14",
