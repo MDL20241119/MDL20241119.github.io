@@ -41,6 +41,8 @@
    $('filter').innerHTML=['',...agencies].map(agencyButton).join('');
    $('organizer-legend').innerHTML=agencies.map(agencyButton).join('');
    const documentCard=d=>'<article class="doc"><div class="doc-text"><span class="badge">'+escape(d.author)+'｜'+escape(d.flag)+'</span><h4>'+escape(d.title)+'</h4><p>'+escape(d.note)+'</p></div>'+link(d.url,sourceLabel(d.url),'pdf')+'</article>';
+   const decisionLine=t=>t?.text?'<p class="policy-takeaway"><strong>'+escape(t.label)+'</strong><span>'+escape(t.text)+'</span></p>':'';
+   const opinionPanel=m=>m.opinions?.length?'<details class="policy-opinions"><summary>専門家の意見（賛否・条件）</summary><p>'+escape(m.opinionContext)+'</p><ul>'+m.opinions.map(o=>'<li><div><strong>'+escape(o.stance)+'</strong> <b>'+escape(o.author)+'</b></div><p>'+escape(o.text)+'</p>'+link(o.url,'意見書を読む','policy-source')+'</li>').join('')+'</ul></details>':'';
    const meetingCard=(m,subset,open=false)=>{
     const g=G.get(m.id), day=m.date||'';
     const date=day?'<time class="meeting-date" datetime="'+escape(day)+'"><b>'+escape(day.slice(5).replace('-','/'))+'</b><small>'+escape(day.slice(0,4))+'</small></time>':'<span class="meeting-date undated">日付なし</span>';
@@ -48,13 +50,13 @@
     const state='<span class="tag '+(upcoming?'pending':'')+'">'+escape(m.state)+'</span>';
     const direct=subset.length===1?link(subset[0].url,sourceLabel(subset[0].url),'original direct'):'';
     const original=link(m.url,sourceLabel(m.url),'original');
-    return '<article class="meeting" data-conference="'+escape(g.id)+'"'+organizerAttr(g)+'><div class="meeting-head">'+date+'<div class="meeting-main"><div class="conference-origin">'+pin(g)+'<span class="conference-title"><b>'+escape(g.name)+'</b>'+organizerLabel(g)+'</span></div><h3>'+escape(m.title)+'</h3><div class="meeting-meta">'+state+' '+(subset.length?'<span class="quantity">'+subset.length+'本の資料</span>':'')+'</div></div><div class="meeting-actions">'+(direct||original)+'</div></div><details class="meeting-more"'+(open?' open':'')+'><summary>'+(subset.length>1?'資料 '+subset.length+'本・要点':subset.length===1?'要点と会議ページ':'議題・内容')+'</summary><p>'+escape(m.note)+'</p>'+(direct?original:'')+(m.archive?link(m.archive,'旧会議の資料','original'):'')+(subset.length?'<div class="cards">'+subset.map(documentCard).join('')+'</div>':'')+'</details></article>';
+    return '<article class="meeting" data-conference="'+escape(g.id)+'"'+organizerAttr(g)+'><div class="meeting-head">'+date+'<div class="meeting-main"><div class="conference-origin">'+pin(g)+'<span class="conference-title"><b>'+escape(g.name)+'</b>'+organizerLabel(g)+'</span></div><h3>'+escape(m.title)+'</h3>'+decisionLine(m.takeaway)+'<div class="meeting-meta">'+state+' '+(subset.length?'<span class="quantity">'+subset.length+'本の資料</span>':'')+'</div></div><div class="meeting-actions">'+(direct||original)+'</div></div>'+opinionPanel(m)+'<details class="meeting-more"'+(open?' open':'')+'><summary>'+(subset.length>1?'資料 '+subset.length+'本・要点':subset.length===1?'要点と会議ページ':'議題・内容')+'</summary><p>'+escape(m.note)+'</p>'+(direct?original:'')+(m.archive?link(m.archive,'旧会議の資料','original'):'')+(subset.length?'<div class="cards">'+subset.map(documentCard).join('')+'</div>':'')+'</details></article>';
    };
    const normalize=s=>String(s).normalize('NFKC').toLocaleLowerCase();
    const render=()=>{
     const words=normalize($('q').value).trim().split(/\s+/).filter(Boolean), match=v=>words.every(w=>normalize(v).includes(w));
     const sorted=[...meetings].sort((a,b)=>{const pending=x=>/開催予定/.test(x.state);return Number(pending(a))-Number(pending(b))||(b.date??'').localeCompare(a.date??'');});
-    const matches=sorted.flatMap(m=>{const g=G.get(m.id);if((agency&&!agenciesFor(g).includes(agency))||(group&&m.id!==group)||(stage&&pathFor(g)?.key!==stage))return [];const h=[g.name,g.agency,m.title,m.note,m.state,...(m.labels??[])].join(' ');const head=[g.name,g.agency,m.title,m.state].join(' ');const docs=m.docs.filter(d=>match(head+' '+[d.author,d.title,d.note].join(' ')));return match(h)||docs.length?[[m,docs]]:[];});
+    const matches=sorted.flatMap(m=>{const g=G.get(m.id);if((agency&&!agenciesFor(g).includes(agency))||(group&&m.id!==group)||(stage&&pathFor(g)?.key!==stage))return [];const h=[g.name,g.agency,m.title,m.note,m.state,m.takeaway?.label,m.takeaway?.text,...(m.opinions??[]).flatMap(o=>[o.author,o.stance,o.text]),...(m.labels??[])].join(' ');const head=[g.name,g.agency,m.title,m.state].join(' ');const docs=m.docs.filter(d=>match(head+' '+[d.author,d.title,d.note].join(' ')));return match(h)||docs.length?[[m,docs]]:[];});
     const links=matches.reduce((a,[,d])=>a+d.length,0);
     $('resultcount').textContent=(group?G.get(group).name+'｜':stage?path.find(s=>s.key===stage).title+'｜':agency?agency+'｜':'')+matches.length+'件 · 原典 '+links+'本';
     $('docs').innerHTML=matches.map(([m,d],i)=>meetingCard(m,d,!!d.length&&(!!words.length||i===0))).join('')||'<p>該当資料はありません。省庁や検索語を変えてください。</p>';
