@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T22:08:04.859Z",
+  "checkedAt": "2026-12-17T22:22:05.590Z",
   "groups": [
     {
       "id": "cao",
@@ -120,6 +120,14 @@
       "lane": "規制改革",
       "role": "自動運航船の国際ルール、遠隔操船者の訓練・資格",
       "url": "https://www.mlit.go.jp/report/press/kaiji_news.html"
+    },
+    {
+      "id": "walking-data",
+      "agency": "国土交通省",
+      "name": "歩行空間の移動支援データWG",
+      "lane": "道路・通信",
+      "role": "歩行者の移動を支える段差・幅員などのデータ整備",
+      "url": "https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_fr_000064.html"
     }
   ],
   "meetings": [
@@ -127,7 +135,7 @@
       "id": "mlit",
       "date": "2026-12-17",
       "title": "第4回 国土交通省 自動運転社会実現本部",
-      "note": "12月17日の会合資料を公開。自動運転の7施策の進捗と、交通・物流・インフラの2027年度以降のロードマップを掲載。議事要旨は後日公表予定。",
+      "note": "12月17日に自動運転社会実現に向けたアクションプランを策定。2030年度までの自動運転サービス車両1万台は全国目標で、すべてがレベル4という意味ではありません。地域別の割当・採択は決まっていません。",
       "url": "https://www.mlit.go.jp/jidosha/jidosha_tk1_000048.html",
       "docs": [
         {
@@ -178,20 +186,45 @@
         "アクションプラン",
         "七つの方策"
       ],
-      "state": "資料掲載"
+      "state": "計画策定・資料公開",
+      "takeaway": {
+        "label": "策定",
+        "text": "自動運転のアクションプランを策定。2027～28年度はL2++・L4の展開基盤を整え、2029～30年度は先行地域から広げる。"
+      },
+      "opinions": [
+        {
+          "stance": "推進・安全が条件",
+          "author": "落合座長",
+          "text": "安全性が確認されたL2++の審査を速める。人による運転と同等以上の安全性を根拠に制度を見直し、責任の所在とデータへのアクセスも明確にする。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref01.pdf"
+        },
+        {
+          "stance": "慎重・地域の足を優先",
+          "author": "細川珠生座長代理",
+          "text": "L2++は運転者が必要。共同の事業体をつくっても運転手不足や採算は自動的には解決しない。自動運転の実用化を待たずに、複数の手段で地域の足を守る。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref03.pdf"
+        },
+        {
+          "stance": "推進・都市と地域を並行",
+          "author": "石山委員",
+          "text": "安全ルールに沿って駅・空港の乗降場所を公平に使えるようにする。都市の実証で得た知見は活かすが、地域の道路の安全性は現地で確かめる。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref04.pdf"
+        }
+      ],
+      "opinionContext": "関連する内閣府サブWGの公開意見書。国土交通省の本部会合での発言・決定ではありません。"
     },
     {
       "id": "mlit-implementation",
       "date": "2026-12-17",
       "title": "第1回 国土交通省 モビリティ新技術実装推進本部",
-      "note": "12月17日（木）11:35〜11:50開催予定。陸・海・空をまたいだモビリティ新技術の実装推進を議論。11:00から国交省本省で大臣がパネル展示を視察予定。会議資料・結果は未公表。",
+      "note": "12月17日に陸・海・空の新技術を横断する本部の設置を公表。公式案内の展示15件は採択一覧ではありません。午後の自動運転社会実現本部とは別会議です。",
       "url": "https://www.mlit.go.jp/report/press/sogo17_hh_000216.html",
       "docs": [
         {
           "author": "国土交通省 総合政策局",
           "title": "設置趣旨・開催案内",
           "note": "分野横断で技術の活用を進める新本部。午後の自動運転社会実現本部とは別会議。",
-          "url": "https://www.mlit.go.jp/report/press/content/002050510.pdf",
+          "url": "https://www.mlit.go.jp/report/press/content/002050815.pdf",
           "flag": "開催案内"
         }
       ],
@@ -200,7 +233,11 @@
         "社会実装",
         "分野横断"
       ],
-      "state": "開催予定"
+      "state": "設置公表・会合結果未確認",
+      "takeaway": {
+        "label": "本部設置",
+        "text": "陸・海・空のモビリティ新技術の実装を進める本部を設置。個別施策・採択の決定は確認できない。"
+      }
     },
     {
       "id": "maritime-safety",
@@ -223,7 +260,11 @@
         "遠隔操船",
         "国際基準"
       ],
-      "state": "開催予定"
+      "state": "開催案内・結果未確認",
+      "takeaway": {
+        "label": "審議・結果未確認",
+        "text": "IMOで自動運航船の遠隔操船者を審議する日程を公表。新たな資格要件の決定は確認できない。"
+      }
     },
     {
       "id": "growth-strategy",
@@ -245,7 +286,11 @@
         "官民投資",
         "ロードマップ"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "投資想定",
+        "text": "自動運転分野の官民投資を2040年度までに8.2兆円と想定。確定予算ではない。"
+      }
     },
     {
       "id": "cas",
@@ -268,6 +313,13 @@
           "note": "AI・デジタル改革の基本方針と、規制・制度、社会実装の進め方。",
           "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/1ad561b4/20261207_meeting_ai-digital_decision-doc_01.pdf",
           "flag": "決定資料"
+        },
+        {
+          "author": "デジタル庁",
+          "title": "12月7日会議の議事録",
+          "note": "12月16日掲載。加速化プランの決定と会議の発言を確認できる。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/030f4a66-ed3d-44f6-88db-4108b394e5cd/93c0fa19/20261207_meeting_ai-digital_minutes.pdf",
+          "flag": "議事録"
         }
       ],
       "labels": [
@@ -276,13 +328,17 @@
         "L2++",
         "デジタル行財政改革会議"
       ],
-      "state": "決定資料"
+      "state": "決定資料",
+      "takeaway": {
+        "label": "計画決定",
+        "text": "AX社会実装加速化プランを決定。L2++の導入環境を整え、車両・配車・保険・保守をまとめた支援は今後検討。"
+      }
     },
     {
       "id": "cao",
       "date": "2026-12-07",
       "title": "第2回 自動運転・モビリティ サブWG",
-      "note": "国の施策、別府市の地域実装、民間の技術・制度提案を7本で比較。提出資料は決定事項ではありません。",
+      "note": "国の施策、別府市の地域実装、事業者の技術・制度提案に加え、座長・委員の意見書と質疑への回答を掲載。",
       "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_agenda.html",
       "docs": [
         {
@@ -333,14 +389,74 @@
           "note": "2030年度の自動運転サービス車両1万台は政府目標。車両・地域・道路の施策を整理。",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_07.pdf",
           "flag": "資料"
+        },
+        {
+          "author": "落合座長",
+          "title": "意見書｜推進・安全が条件",
+          "note": "安全性が確認されたL2++の審査を速める。人による運転と同等以上の安全性を根拠に制度を見直し、責任の所在とデータへのアクセスも明確にする。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref01.pdf",
+          "flag": "有識者意見"
+        },
+        {
+          "author": "細川珠生座長代理",
+          "title": "意見書｜慎重・地域の足を優先",
+          "note": "L2++は運転者が必要。共同の事業体をつくっても運転手不足や採算は自動的には解決しない。自動運転の実用化を待たずに、複数の手段で地域の足を守る。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref03.pdf",
+          "flag": "有識者意見"
+        },
+        {
+          "author": "石山委員",
+          "title": "意見書｜推進・都市と地域を並行",
+          "note": "安全ルールに沿って駅・空港の乗降場所を公平に使えるようにする。都市の実証で得た知見は活かすが、地域の道路の安全性は現地で確かめる。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref04.pdf",
+          "flag": "有識者意見"
+        },
+        {
+          "author": "細川珠生座長代理",
+          "title": "第2回への意見書",
+          "note": "都市部での実証と、地方の移動手段の確保は分けて考える。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref02.pdf",
+          "flag": "有識者意見"
+        },
+        {
+          "author": "内閣府",
+          "title": "事前・追加質問に対する回答",
+          "note": "提出者・省庁の回答。政策の決定事項ではない。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref05.pdf",
+          "flag": "質疑回答"
         }
       ],
       "labels": [
-        "7本の提出資料",
         "自治体・事業者・省庁",
-        "規制改革"
+        "規制改革",
+        "有識者意見"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "論点整理",
+        "text": "L2++をどう広げるか、地方の移動をどう守るか、駅・空港でどう乗降するかを議論。提出意見は政府の決定ではない。"
+      },
+      "opinions": [
+        {
+          "stance": "推進・安全が条件",
+          "author": "落合座長",
+          "text": "安全性が確認されたL2++の審査を速める。人による運転と同等以上の安全性を根拠に制度を見直し、責任の所在とデータへのアクセスも明確にする。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref01.pdf"
+        },
+        {
+          "stance": "慎重・地域の足を優先",
+          "author": "細川珠生座長代理",
+          "text": "L2++は運転者が必要。共同の事業体をつくっても運転手不足や採算は自動的には解決しない。自動運転の実用化を待たずに、複数の手段で地域の足を守る。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref03.pdf"
+        },
+        {
+          "stance": "推進・都市と地域を並行",
+          "author": "石山委員",
+          "text": "安全ルールに沿って駅・空港の乗降場所を公平に使えるようにする。都市の実証で得た知見は活かすが、地域の道路の安全性は現地で確かめる。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref04.pdf"
+        }
+      ],
+      "opinionContext": "内閣府サブWGの公開意見書の要約。採決結果ではありません。"
     },
     {
       "id": "cao",
@@ -399,7 +515,11 @@
         "通信",
         "ETC"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "進捗報告",
+        "text": "ドローンの審査要領改定などを報告。今後の制度見直しは検討段階。"
+      }
     },
     {
       "id": "cao",
@@ -440,7 +560,11 @@
       "labels": [
         "4つの提出主体"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "ヒアリング",
+        "text": "事業者から自動運転の制度・実装上の課題を聴取。新ルールの決定ではない。"
+      }
     },
     {
       "id": "vehicle-safety",
@@ -476,7 +600,11 @@
         "安全・事故報告",
         "リコール"
       ],
-      "state": "方針公表・制度整備へ"
+      "state": "方針公表・制度整備へ",
+      "takeaway": {
+        "label": "方針公表",
+        "text": "レベル4を巡る事故報告・原因調査・リコールの制度整備の方向性を公表。施行とは別。"
+      }
     },
     {
       "id": "rules",
@@ -522,7 +650,11 @@
         }
       ],
       "labels": [],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "検討",
+        "text": "自動運転の事故調査、関係者の責任、データ活用の論点を整理。この段階で新ルールは決まっていない。"
+      }
     },
     {
       "id": "digital",
@@ -535,7 +667,11 @@
         "レベル4通信",
         "ロードマップ案"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "案を議論",
+        "text": "モビリティ・ロードマップ2026の案を審議。この会合は最終版の公表ではない。"
+      }
     },
     {
       "id": "digital",
@@ -553,19 +689,42 @@
         }
       ],
       "labels": [],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "検討",
+        "text": "モビリティ政策の論点を継続審議。結論ではなく、当時の検討過程。"
+      }
     },
     {
       "id": "mlit",
       "date": "2026-06-08",
       "title": "第3回 自動運転社会実現本部",
-      "note": "交通、道路、物流を所管局横断で考える。",
+      "note": "道路・都市、L2++、交通空白、安全受容、物流など7施策を取りまとめ。",
       "url": "https://www.mlit.go.jp/jidosha/content/002005395.pdf",
-      "docs": [],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "第3回の議事概要",
+          "note": "当日の議題・議事を確認する。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002005772.pdf",
+          "flag": "議事概要"
+        },
+        {
+          "author": "国土交通省",
+          "title": "自動運転の社会実装に向けた7施策",
+          "note": "12月のアクションプランに先立つ、6月の取りまとめ。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002005396.pdf#page=2",
+          "flag": "取りまとめ"
+        }
+      ],
       "labels": [
         "省内横断"
       ],
-      "state": "議事次第PDF"
+      "state": "取りまとめ",
+      "takeaway": {
+        "label": "取りまとめ",
+        "text": "L2++の普及、道路・まちづくり、交通空白対策など、自動運転を進める7施策を取りまとめ。"
+      }
     },
     {
       "id": "cities",
@@ -578,7 +737,11 @@
         "まちづくり",
         "会議資料"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "検討開始",
+        "text": "都市交通に自動運転をどう取り入れるか、活用方策の検討を開始。導入地域の決定ではない。"
+      }
     },
     {
       "id": "infra",
@@ -588,7 +751,11 @@
       "url": "https://www.mlit.go.jp/road/ir/ir-council/jido-infra/",
       "docs": [],
       "labels": [],
-      "state": "公式一覧"
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "自動運転を支える道路インフラに関する会議と資料への入口。"
+      }
     },
     {
       "id": "its",
@@ -598,7 +765,11 @@
       "url": "https://www.mlit.go.jp/road/ir/ir-council/jisedai_its/index.html",
       "docs": [],
       "labels": [],
-      "state": "公式一覧"
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "次世代ITSに関する会議と資料への入口。"
+      }
     },
     {
       "id": "industry",
@@ -611,7 +782,11 @@
         "3つの戦略領域",
         "自動運転・SDV"
       ],
-      "state": "資料掲載"
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "戦略更新",
+        "text": "モビリティDX戦略を更新。SDVの世界販売に占める日系シェア3割は目標。"
+      }
     },
     {
       "id": "lifeline",
@@ -621,7 +796,11 @@
       "url": "https://www.meti.go.jp/policy/mono_info_service/digital_architecture/lifeline.html",
       "docs": [],
       "labels": [],
-      "state": "公式一覧"
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "デジタルライフラインの実装を進める会議と資料への入口。"
+      }
     },
     {
       "id": "safety",
@@ -631,7 +810,80 @@
       "url": "https://www.npa.go.jp/bureau/traffic/selfdriving/",
       "docs": [],
       "labels": [],
-      "state": "公式一覧"
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "警察庁の自動運転に関する会議・制度資料への入口。"
+      }
+    },
+    {
+      "id": "walking-data",
+      "date": "2026-12-21",
+      "title": "歩行空間の移動支援データWG",
+      "state": "開催予定",
+      "note": "自治体が歩行空間のデータをどう更新し、移動支援サービスに活かすかを議論する予定。今回の決定事項はまだない。",
+      "url": "https://www.mlit.go.jp/report/press/sogo23_hh_000198.html",
+      "docs": [],
+      "labels": [
+        "バリアフリー",
+        "オープンデータ"
+      ],
+      "takeaway": {
+        "label": "開催予定",
+        "text": "自治体が歩行空間のデータをどう更新し、移動支援サービスに活かすかを議論する予定。今回の決定事項はまだない。"
+      }
+    },
+    {
+      "id": "walking-data",
+      "date": "2026-10-16",
+      "title": "歩行空間ネットワークデータの仕様・整備ガイドライン",
+      "state": "仕様公表",
+      "note": "歩行経路の段差・幅員など、バリアフリー経路案内に使うデータの仕様と整備ガイドラインを公表。",
+      "url": "https://www.mlit.go.jp/report/press/sogo23_hh_000195.html",
+      "docs": [],
+      "labels": [
+        "バリアフリー",
+        "オープンデータ"
+      ],
+      "takeaway": {
+        "label": "仕様公表",
+        "text": "歩行経路の段差・幅員など、バリアフリー経路案内に使うデータの仕様と整備ガイドラインを公表。"
+      }
+    },
+    {
+      "id": "mlit",
+      "date": "2026-12-16",
+      "title": "国土交通大臣がトヨタ東富士・Woven Cityを視察",
+      "state": "視察",
+      "note": "L2++の試乗やインフラ連携、Woven Cityでの取り組みを視察。制度変更や事業採択ではない。",
+      "url": "https://www.mlit.go.jp/page/kanbo01_hy_011298.html",
+      "docs": [],
+      "labels": [
+        "自動運転",
+        "Woven City",
+        "L2++"
+      ],
+      "takeaway": {
+        "label": "実証視察",
+        "text": "L2++の試乗やインフラ連携、Woven Cityでの取り組みを視察。制度変更や事業採択ではない。"
+      }
+    },
+    {
+      "id": "digital",
+      "date": "2026-07-21",
+      "title": "モビリティ・ロードマップ2026",
+      "state": "最終版公表",
+      "note": "5月の作業部会で扱った案を経て、モビリティ・ロードマップ2026の最終版を公表。",
+      "url": "https://www.digital.go.jp/councils/mobility-working-group",
+      "docs": [],
+      "labels": [
+        "モビリティ・ロードマップ",
+        "2026年版"
+      ],
+      "takeaway": {
+        "label": "最終版公表",
+        "text": "5月の作業部会で扱った案を経て、モビリティ・ロードマップ2026の最終版を公表。"
+      }
     }
   ],
   "photos": [
