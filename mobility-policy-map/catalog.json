@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T22:54:19.111Z",
+  "checkedAt": "2026-12-17T22:08:04.859Z",
   "groups": [
     {
       "id": "cao",
@@ -127,8 +127,8 @@
       "id": "mlit",
       "date": "2026-12-17",
       "title": "第4回 国土交通省 自動運転社会実現本部",
-      "note": "12月17日（木）16:00〜16:25開催予定。自動運転の動向、七つの方策の進捗、アクションプランと今後の進め方を議論。会議資料・結果は未公表。",
-      "url": "https://www.mlit.go.jp/report/press/road01_hh_002184.html",
+      "note": "12月17日の会合資料を公開。自動運転の7施策の進捗と、交通・物流・インフラの2027年度以降のロードマップを掲載。議事要旨は後日公表予定。",
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_tk1_000048.html",
       "docs": [
         {
           "author": "国土交通省",
@@ -136,6 +136,41 @@
           "note": "自動運転の取組を所管分野横断で確認する第4回の開催案内。",
           "url": "https://www.mlit.go.jp/report/press/content/002050344.pdf",
           "flag": "開催案内"
+        },
+        {
+          "author": "国土交通省",
+          "title": "議事次第",
+          "note": "自動運転の現状、7施策のフォローアップ、アクションプラン、今後の進め方を扱う。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002051052.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料1｜自動運転に係る経緯、現状",
+          "note": "本部の経緯と、自動運転バス・タクシー・トラックの国内事例や各社の計画を整理。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002051041.pdf",
+          "flag": "資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料2｜七つの方策のフォローアップ",
+          "note": "L2++の普及、道路、まちづくり、交通空白、社会受容性、物流、輸送モードに関する進捗を整理。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002051042.pdf",
+          "flag": "進捗報告"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料3｜自動運転社会実現に向けたアクションプラン",
+          "note": "2027〜28年度はL2++とL4の展開基盤を整備、2029〜30年度は先行地域の実績を踏まえて拡大。2030年度の自動運転サービス車両1万台は全国目標であり、達成実績や地域別の割当ではない。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002051049.pdf",
+          "flag": "方針"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料4｜今後の進め方",
+          "note": "技術動向や各局の施策を継続確認。第5回本部は2027年夏頃を想定。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002051050.pdf",
+          "flag": "資料"
         }
       ],
       "labels": [
@@ -143,7 +178,7 @@
         "アクションプラン",
         "七つの方策"
       ],
-      "state": "開催予定"
+      "state": "資料掲載"
     },
     {
       "id": "mlit-implementation",
