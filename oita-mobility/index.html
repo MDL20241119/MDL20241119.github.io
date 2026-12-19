@@ -1,5 +1,6 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffeef5"><link rel="canonical" href="https://mobilitydlab.com/oita-mobility/"><title>行って帰れる？｜大分市の交通空白マップ</title><meta name="description" content="大分県で、必要な場所へ行って帰れるか。公開時刻表による往復候補、地域の移動課題、改善案の費用と効果を調べるモビリティデザインラボの公開デモ。"><link rel="icon" href="assets/favicon.svg?v=10"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="v2/style.css?v=ridership2"><script defer src="assets/leaflet.js"></script><link rel="stylesheet" href="v2/start.css?v=3"><link rel="stylesheet" href="v2/atlas-30.css?v=2"><link rel="stylesheet" href="v2/local-service.css?v=1"><style>.atlas-start [hidden],.atlas-start #start-map-frame[hidden]{display:none!important}.atlas-start a.start-guide{white-space:nowrap}.start-tabs{max-width:35rem}.start-grid-hint{padding:0 12px;margin:.15rem 0 .65rem;color:#62585f;font-size:.84rem}@media(max-width:600px){#trip-view .people-work>.map-column{order:-1}#trip-view .people-work .main-map{height:clamp(270px,47svh,410px)}.atlas-start .start-tabs a{line-height:1.25}}</style><link rel="stylesheet" href="v2/unified-detail.css?v=1"><script type="module">
+<!doctype html><html lang="ja" class="atlas-cover-mode"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffeef5"><link rel="canonical" href="https://mobilitydlab.com/oita-mobility/"><title>大分モビリティ・アトラス｜何を調べたい？</title><meta name="description" content="大分県で、必要な場所へ行って帰れるか。公開時刻表による往復候補、地域の移動課題、改善案の費用と効果を調べるモビリティデザインラボの公開デモ。"><link rel="icon" href="assets/favicon.svg?v=10"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="v2/style.css?v=ridership2"><script>if(!((!location.hash||location.hash==='#atlas-cover')&&[...new URLSearchParams(location.search).keys()].every(k=>k==='v'||k.startsWith('utm_'))))document.documentElement.classList.remove('atlas-cover-mode');</script><script defer src="assets/leaflet.js"></script><link rel="stylesheet" href="v2/start.css?v=3"><link rel="stylesheet" href="v2/atlas-30.css?v=2"><link rel="stylesheet" href="v2/local-service.css?v=1"><style>.atlas-start [hidden],.atlas-start #start-map-frame[hidden]{display:none!important}.atlas-start a.start-guide{white-space:nowrap}.start-tabs{max-width:35rem}.start-grid-hint{padding:0 12px;margin:.15rem 0 .65rem;color:#62585f;font-size:.84rem}@media(max-width:600px){#trip-view .people-work>.map-column{order:-1}#trip-view .people-work .main-map{height:clamp(270px,47svh,410px)}.atlas-start .start-tabs a{line-height:1.25}}</style><link rel="stylesheet" href="v2/unified-detail.css?v=1"><script type="module">
 import {isDetail,mountDetail,validDate} from "./v2/detail-route.mjs?v=1";
+if(!document.documentElement.classList.contains("atlas-cover-mode")){
 const $=s=>document.querySelector(s);
 const frame=$('#start-map-frame'), tripView=$('#trip-view'), mapView=$('.start-map');
 const technical=new Set(['map','ridership','od','forecast','cost','bc','sources']);
@@ -144,7 +145,9 @@ $('#tab-tour').addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>render());
 window.addEventListener('popstate',()=>render());
 render(true);
-</script><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=four-routes1"><script defer src="/oita-mobility/nav/shell.js?v=unified1"></script><link rel="stylesheet" href="v2/desktop-map.css?v=1" media="screen and (min-width:960px)"><style id="atlas-task-style">
+
+}
+</script><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=four-routes1"><script defer src="/oita-mobility/nav/shell.js?v=cover1"></script><link rel="stylesheet" href="v2/desktop-map.css?v=1" media="screen and (min-width:960px)"><style id="atlas-task-style">
 
 /* Compact controls for the Atlas app entry. Does not restyle other Atlas pages. */
 body.atlas30:has(#atlas-task-style)>.atlas-shell .atlas-shell__crumb{display:none}
@@ -200,13 +203,34 @@ body.atlas30 .atlas-start #detail-view .detail-intro p{margin-block:3px}
  body.atlas30 .atlas-start .atlas-task-more{grid-column:3}
  body.atlas30 #trip-view .main-map{height:clamp(305px,calc(100svh - 310px),680px)!important}
 }
-</style></head><body class="atlas30"><a class="skip" href="#main">本文へ移動</a><header class="atlas-shell" data-atlas-group="map" data-atlas-label="行って帰れる？" data-atlas-label-url=""><div class="atlas-shell__row">
+</style><style id="atlas-cover-style">
+html:not(.atlas-cover-mode) :is(#atlas-cover,#atlas-cover-skip),html.atlas-cover-mode :is(.atlas-app-skip,body.atlas30>#main,.atlas-shell__tabs){display:none!important}
+.atlas-cover{box-sizing:border-box;width:min(100%,1080px);margin:0 auto;padding:clamp(14px,3.5vw,40px) clamp(12px,4vw,44px) 18px;color:#162f31}
+.atlas-cover *{box-sizing:border-box}
+.ac-intro{display:flex;justify-content:space-between;align-items:end;gap:2px 16px;flex-wrap:wrap;margin-bottom:clamp(10px,2vw,24px)}
+.ac-kicker{font-size:.8rem;letter-spacing:.07em;color:#286066;font-weight:800}
+.atlas-cover h1{font-size:clamp(2rem,7vw,4.2rem);line-height:1.1;letter-spacing:-.04em;margin:5px 0 7px;color:inherit}
+.atlas-cover .ac-intro p{margin:0;color:#40595b;font-size:clamp(.82rem,3.2vw,1rem);line-height:1.45}
+.ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.atlas-cover .ac-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(7px,2vw,15px);align-items:start;min-width:0;padding:clamp(10px,2.3vw,22px);border:1px solid #adc9c6;border-radius:10px;background:#f4fbf8;text-decoration:none;color:inherit;box-shadow:0 2px 0 #dceae7}
+.atlas-cover .ac-card:nth-child(even){background:#f7f6ff;border-color:#cbc6e4}
+.atlas-cover .ac-card:hover{background:#e4f5ef;border-color:#397b74}
+.atlas-cover .ac-card:nth-child(even):hover{background:#eeebfe;border-color:#7165a4}
+.atlas-cover a:focus-visible{outline:3px solid #1b645b;outline-offset:2px}
+.atlas-cover svg{width:clamp(19px,4vw,29px);height:auto;fill:none;stroke:#24675e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.atlas-cover h2{font-size:clamp(1.02rem,4vw,1.55rem);line-height:1.2;margin:0;color:#152e31;letter-spacing:-.02em;overflow-wrap:anywhere}
+.atlas-cover .ac-example{font-size:clamp(.77rem,3.2vw,1rem);font-weight:750;margin:5px 0 2px;line-height:1.4}
+.atlas-cover .ac-answer{font-size:clamp(.74rem,3vw,.88rem);color:#40595b;margin:0;line-height:1.4}
+.atlas-cover .ac-more{display:flex;gap:0 16px;flex-wrap:wrap;margin-top:6px}
+.atlas-cover :is(.ac-more,.ac-intro)>a{min-height:44px;display:inline-flex;align-items:center;color:#205c57;font-size:.83rem;font-weight:750;text-underline-offset:3px}
+@media(max-width:620px){.ac-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body class="atlas30"><a class="skip atlas-app-skip" href="#main">本文へ移動</a><header class="atlas-shell" data-atlas-group="map" data-atlas-label="行って帰れる？" data-atlas-label-url=""><div class="atlas-shell__row">
 <a class="atlas-shell__brand" href="/oita-mobility/" aria-label="大分市の交通空白マップの入口">交通空白マップ</a>
-<nav class="atlas-shell__tabs" aria-label="アトラスの大項目"><a href="/oita-mobility/" data-atlas-tab="map" aria-current="true">地図</a><a href="/oita-mobility/overview.html" data-atlas-tab="overview" data-story-entry>現状分析</a><a href="/oita-mobility/overview.html#next-check" data-atlas-tab="trials" data-story-entry>これまでの実証</a><a href="/oita-mobility/policy.html" data-atlas-tab="improve">改善を考える</a></nav>
+<nav class="atlas-shell__tabs" aria-label="アトラスの大項目"><a href="/oita-mobility/?view=trip" data-atlas-tab="map" aria-current="true">地図</a><a href="/oita-mobility/overview.html" data-atlas-tab="overview" data-story-entry>現状分析</a><a href="/oita-mobility/overview.html#next-check" data-atlas-tab="trials" data-story-entry>これまでの実証</a><a href="/oita-mobility/policy.html" data-atlas-tab="improve">改善を考える</a></nav>
 <details class="atlas-shell__directory"><summary>全体<span class="atlas-shell__arrow" aria-hidden="true">⌄</span></summary>
 <div class="atlas-shell__panel" aria-label="アトラス全体の構成"><noscript><a href="/oita-mobility/tools.html">全体の目次・資料</a></noscript></div></details>
 </div><nav class="atlas-shell__crumb" aria-label="現在地"><a href="/oita-mobility/">大分市</a><span aria-hidden="true">›</span><a href="/oita-mobility/" data-atlas-parent>地図</a><span aria-hidden="true" data-atlas-separator>›</span><b aria-current="location" data-atlas-current>行って帰れる？</b></nav></header>
-<main id="main" class="atlas-start"><noscript><p>往復検索にはJavaScriptが必要です。<a href="transport-gaps.html#time-gaps">交通空白マップの詳細</a></p></noscript>
+<a class="skip" href="#atlas-cover" id="atlas-cover-skip">本文へ移動</a><main id="atlas-cover" class="atlas-cover"><div class="ac-intro"><div><span class="ac-kicker">大分モビリティ・アトラス</span><h1>何を調べたい？</h1><p>行き帰りの便から、地域の交通の改善まで。</p></div><a href="guide/">使い方を見る ↗</a></div><div class="ac-grid" aria-label="できること"><a class="ac-card" href="?view=trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h16m-4-4 4 4-4 4M21 16H5m4-4-4 4 4 4"/></svg><div><h2>往復を調べる</h2><p class="ac-example">病院やお店に、行って帰れる？</p><p class="ac-answer">行き・帰りの便と、帰宅時刻の候補</p></div><span aria-hidden="true">→</span></a><a class="ac-card" href="?view=map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><div><h2>地域の移動を調べる</h2><p class="ac-example">夕方、どこでバスに乗れる？</p><p class="ac-answer">時間帯別の地図と、乗り場までの距離</p></div><span aria-hidden="true">→</span></a><a class="ac-card" href="policy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V9m5 7V5"/></svg><div><h2>改善案を比べる</h2><p class="ac-example">帰りのバスを１便増やしたら？</p><p class="ac-answer">帰れる範囲の変化と、改善にかかる費用</p></div><span aria-hidden="true">→</span></a><a class="ac-card" href="ridership.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v13H5zM5 10h14M8 17v3m8-3v3M8 14h1m6 0h1"/></svg><div><h2>乗り降りを分析する</h2><p class="ac-example">どの停留所で、何人乗った？</p><p class="ac-answer">手元の集計データから、停留所・便ごとの利用状況</p></div><span aria-hidden="true">→</span></a></div><nav class="ac-more" aria-label="関連する機能"><a href="?view=detail#city-form">地域を詳しく分析</a><a href="data-catalog.html?layers=bus-stops%2Chospitals%2Cboundaries#data-map">データを地図で重ねる</a><a href="../oita-tourism/#mobility">観光・周遊を調べる</a><a href="tools.html">全機能の一覧</a></nav></main><main id="main" class="atlas-start"><noscript><p>往復検索にはJavaScriptが必要です。<a href="transport-gaps.html#time-gaps">交通空白マップの詳細</a></p></noscript>
 <section class="start-head" aria-labelledby="start-title">
   <div class="atlas-editorial-title">
     <p class="atlas-editorial-kicker"><span>交通空白マップ</span><span id="start-city">大分市</span></p>
