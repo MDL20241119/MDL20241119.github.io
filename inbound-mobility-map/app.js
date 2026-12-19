@@ -110,7 +110,7 @@ function refs(d){const list=[...array(d?.sources),...['national','pref','kyushu'
 function init(d,g){trend(d.national);pref(d.pref,g);locale('kyushu',d.kyushu);locale('oita',d.oita);cities(d.oita);flows(d.flow,d.gateway,g);refs(d);visuals(d)}
 async function load(p,fallback){try{const r=await fetch(p);if(!r.ok)throw Error(String(r.status));return await r.json()}catch{return fallback}}
 Promise.all([load('data.json',{}),load('geography.json',[])]).then(([d,g])=>init(d,g));
-const sections=[...document.querySelectorAll('.chapter-nav a')];if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){sections.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}}),{rootMargin:'-25% 0px -55% 0px'});sections.forEach(a=>{const s=document.querySelector(a.hash);if(s)observer.observe(s)})}
+const sections=[...document.querySelectorAll('.chapter-nav a')];if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){sections.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}}),{rootMargin:'-25% 0px -55% 0px'});sections.forEach(a=>{const id=a.hash.slice(1);if(id){const s=document.getElementById(id);if(s)observer.observe(s)}})}
 
 
 /* Progressive enhancement: numbers and source tables remain available independently of motion. */
