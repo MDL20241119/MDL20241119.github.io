@@ -1,6 +1,14 @@
 {
-  "checkedAt": "2026-12-19T19:03:48.954Z",
+  "checkedAt": "2026-12-19T22:43:06.000Z",
   "groups": [
+    {
+      "id": "cao-committee",
+      "agency": "内閣府",
+      "name": "規制改革推進会議",
+      "lane": "規制改革",
+      "role": "政府に求める見直しと工程を意見書にまとめる",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/meeting.html"
+    },
     {
       "id": "cao",
       "agency": "内閣府",
@@ -163,6 +171,41 @@
     }
   ],
   "meetings": [
+    {
+      "id": "cao-committee",
+      "date": "2026-12-18",
+      "title": "第30回 規制改革推進会議｜優良L2++、2027年10月の施行を目指す",
+      "note": "優良L2++車の認定制度は2027年10月の施行を目指す。無人・AIベース車両の審査を迅速化する方向を示し、事故原因究明の体制整備は2027年通常国会への法案提出を目指す。制度施行・法案成立が決まったわけではない。",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/committee/261218/agenda.html",
+      "docs": [
+        {
+          "author": "内閣府・規制改革推進会議",
+          "title": "規制・制度改革の意見書（公表版）",
+          "note": "優良L2++の認定、無人・AIベース車両の審査、事故調査体制の方向と期限を明記。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/committee/261218/261218dec_02.pdf",
+          "flag": "意見書・施行目標"
+        },
+        {
+          "author": "内閣府・規制改革推進会議",
+          "title": "意見書概要｜優先事項と年明けの論点",
+          "note": "遠隔監視、タクシー制度、免許、地方展開、停留所・駅前広場の使い方は今後の検討。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/committee/261218/261218dec_01.pdf",
+          "flag": "今後の検討"
+        }
+      ],
+      "labels": [
+        "自動運転",
+        "優良L2++",
+        "車両認定",
+        "事故調査",
+        "ロボタクシー"
+      ],
+      "state": "意見書公表",
+      "takeaway": {
+        "label": "施行目標",
+        "text": "優良L2++の制度施行目標は2027年10月。遠隔監視・タクシー制度・駅前広場の使い方は年明け以降の検討。"
+      }
+    },
     {
       "id": "mlit",
       "date": "2026-12-17",
