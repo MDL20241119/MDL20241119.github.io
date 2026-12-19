@@ -1,0 +1,82 @@
+/* Only the standalone and embedded Atlas tool panes load this sheet. */
+body.page-gaps:not(.atlas-embedded) #main{padding-block-start:10px}
+body.page-gaps:not(.atlas-embedded) .heading{padding:0;gap:4px 10px;margin:0 0 6px;align-items:end}
+body.page-gaps:not(.atlas-embedded) main .heading h1{font-size:clamp(22px,3.4vw,38px);line-height:1.12;letter-spacing:-.035em;margin:0}
+body.page-gaps:not(.atlas-embedded) .heading p{font-size:.88rem;line-height:1.45;margin:4px 0 0}
+body.page-gaps:not(.atlas-embedded) .heading .button{min-height:44px;padding:6px 10px;white-space:nowrap}
+body.page-gaps:not(.atlas-embedded) .context-bar{padding:5px 9px;margin:0 0 5px;gap:4px 10px;min-width:0}
+body.page-gaps .context-bar select{min-height:44px;margin:0}
+body.page-gaps:not(.atlas-embedded) .context-bar label{font-size:.82rem;margin:0;line-height:1.3}
+body.page-gaps:not(.atlas-embedded) .context-bar .populated-switch{min-height:44px}
+body.page-gaps:not(.atlas-embedded) .screen-jumps{margin:0 0 5px}
+body.page-gaps:not(.atlas-embedded) .data-entry{margin:10px 0}
+body.page-gaps .time-gap-panel{padding:5px 7px;margin:0 0 4px}
+body.page-gaps .time-gap-panel .time-gap-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center}
+body.page-gaps.atlas-embedded .time-gap-panel .time-gap-head{display:none}
+body.page-gaps .time-gap-head:has(details[open]){grid-template-columns:minmax(0,1fr)}
+body.page-gaps .time-gap-head h2{margin:0;font-size:clamp(.9rem,2.8vw,1.15rem);line-height:1.3}
+body.page-gaps .time-gap-head summary{min-height:44px;padding:5px 7px;align-content:center}
+body.page-gaps .time-gap-tabs{gap:4px;margin:0 0 3px}
+body.page-gaps .time-gap-tabs button{min-height:44px;padding:3px;font-size:.86rem}
+body.page-gaps .time-play #gap-play,body.page-gaps #fit-city{min-height:44px;padding:4px 8px}
+body.atlas.page-gaps .time-play #gap-hour{min-height:44px}
+body.page-gaps .map-toolbar{padding:4px 7px;min-height:0;gap:4px 8px}
+body.page-gaps .map-toolbar .layers{gap:3px 8px}
+body.page-gaps .map-toolbar .layers label,body.page-gaps .basic-map-layers .layers label{min-height:44px;padding-block:3px}
+body.page-gaps .leaflet-control-zoom a,body.atlas.page-gaps.atlas-embedded #map .leaflet-control-zoom a{width:44px;height:44px;line-height:44px}
+body.page-gaps .legend{-webkit-columns:auto;columns:auto;font-size:.77rem;padding:6px 8px;gap:4px 9px}
+body.page-gaps .map-tip{font-size:.82rem;padding:5px 7px}
+body.page-gaps .demo-notice{margin-top:6px}
+body.regional-tool .overview-head,body.regional-tool .detail-engine-intro{padding:9px 0 7px}
+body.regional-tool main :is(.overview-head,.detail-engine-intro) h1{font-size:clamp(22px,3.5vw,38px);line-height:1.14;letter-spacing:-.035em;margin:1px 0 3px}
+body.regional-tool :is(.overview-head,.detail-engine-intro) p{font-size:.9rem;margin:3px 0 0;line-height:1.5}
+body.regional-tool #detail-back,body.regional-tool .compact-map-jump{display:inline-flex;align-items:center;min-height:44px;color:#154854;font-size:.85rem;font-weight:750}
+body.regional-tool .compact-map-jump{white-space:nowrap;padding-inline:6px}
+body.regional-tool .compact-form-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+body.regional-tool .city-work{margin-top:0}
+body.regional-tool .city-work .search-panel{padding:10px 12px}
+body.regional-tool .city-work .number-label{font-size:.93rem;min-height:30px;gap:6px;margin:4px 0}
+body.regional-tool .city-work .number-label span{width:23px;height:23px;flex:0 0 23px}
+body.regional-tool .city-work .form-grid{gap:4px 8px}
+body.regional-tool #city-form label{font-size:.84rem;gap:3px;margin:0 0 6px;min-width:0;line-height:1.3}
+body.regional-tool #city-form :is(select,input:not([type="checkbox"])){min-height:44px;padding:6px 8px}
+body.regional-tool #city-form .note{margin:4px 0;font-size:.8rem;line-height:1.5}
+body.regional-tool #city-form .note:empty,body.regional-tool #progress:empty{display:none}
+body.regional-tool .city-work .advanced{margin:5px 0;padding:0 7px}
+body.regional-tool .city-work .advanced summary{min-height:44px;align-content:center}
+body.regional-tool .city-work :is(button,.button){min-height:44px}
+body.regional-tool .city-work .map-column{padding:8px;min-width:0}
+body.regional-tool .stage-switch{margin:0 0 5px}
+body.regional-tool .stage-switch button{min-height:44px;padding:5px 6px}
+body.regional-tool .stage-title{margin:0 0 3px}
+body.regional-tool .city-work .map-heading{padding:4px;min-width:0;overflow-wrap:anywhere}
+body.regional-tool .city-work .map-heading .check{min-height:44px}
+body.regional-tool .city-work .metrics:empty{display:none}
+body.regional-tool .city-work .main-map{margin:0}
+body.regional-tool .overview-links{margin:9px 0;padding:8px 0}
+body.regional-tool .overview-link-list a{padding:6px 8px;min-height:44px}
+html.atlas-detail-embed body.regional-tool .city-work{border-top:0}
+@media(max-width:760px){
+  body.regional-tool #main{padding-inline:8px}
+  body.regional-tool .city-work .search-panel{padding:7px 8px}
+  body.regional-tool .city-work .map-column{padding:5px}
+  body.regional-tool .overview-head .eyebrow{font-size:.72rem}
+}
+@media(max-width:620px){
+  body.page-gaps:not(.atlas-embedded) #main{padding:7px 7px 14px}
+  body.page-gaps:not(.atlas-embedded) .heading{align-items:center;display:grid;grid-template-columns:minmax(0,1fr) auto}
+  body.page-gaps:not(.atlas-embedded) .heading .button{font-size:.75rem;padding:5px 6px}
+  body.page-gaps:not(.atlas-embedded) .heading p{font-size:.79rem}
+  body.page-gaps:not(.atlas-embedded) .context-bar .populated-switch{grid-column:1/-1}
+  body.page-gaps:not(.atlas-embedded) .context-bar{padding:3px 5px;gap:3px 5px}
+  body.page-gaps .time-play{grid-template-columns:auto minmax(0,1fr) auto;gap:0 5px}
+  body.page-gaps .time-play label{grid-column:2;grid-row:1;display:block;font-size:0}
+  body.page-gaps .time-play output{grid-column:3;grid-row:1}
+  body.page-gaps .map-toolbar .layers{flex-basis:100%}
+}
+@media(max-width:380px){
+  body.page-gaps:not(.atlas-embedded) .heading{grid-template-columns:minmax(0,1fr)}
+  body.page-gaps:not(.atlas-embedded) .heading .button{justify-self:start}
+  body.regional-tool .city-work .form-grid{gap:4px 5px}
+}
+@media print{body.page-gaps .demo-notice,body.regional-tool .compact-map-jump{display:none!important}}
