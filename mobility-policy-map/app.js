@@ -2,7 +2,7 @@
 (async()=>{
   const $=id=>document.getElementById(id);
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const official=u=>{try{const x=new URL(u);return x.protocol==='https:'&&['cao.go.jp','digital.go.jp','mlit.go.jp','meti.go.jp','npa.go.jp','cas.go.jp','soumu.go.jp'].some(d=>x.hostname===d||x.hostname.endsWith('.'+d));}catch{return false;}};
+  const official=u=>{try{const x=new URL(u);return x.protocol==='https:'&&['cao.go.jp','digital.go.jp','mlit.go.jp','meti.go.jp','npa.go.jp','cas.go.jp','soumu.go.jp','imo.org'].some(d=>x.hostname===d||x.hostname.endsWith('.'+d));}catch{return false;}};
   const isPdf=u=>/\.pdf(?:[?#]|$)/i.test(u);
   const sourceLabel=u=>isPdf(u)?'PDF原本':'公式ページ';
   const link=(u,label,cls)=>official(u)?'<a class="'+cls+'" href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':'';
@@ -30,7 +30,7 @@
    const organizerAttr=g=>agenciesFor(g).map((a,i)=>' data-organizer'+(i?'-joint':'')+'="'+agencyKey(a)+'"').join('');
    const organizerLabel=g=>'<span class="organizer-label">'+agenciesFor(g).map(agencyMark).join('')+(agenciesFor(g).length>1?'<small class="joint-label">共同</small>':'')+'</span>';
    const agencyButton=(name='')=>'<button type="button" data-agency="'+escape(name)+'"'+(name?' data-organizer="'+agencyKey(name)+'"':'')+' aria-pressed="'+(!name)+'" aria-controls="docs">'+(name?agencyMark(name):'すべて')+'</button>';
-   $('stats').innerHTML=[[agencies.length,'府省庁'],[groups.length,'会議体'],[meetings.reduce((a,m)=>a+m.docs.length,0),'原典資料']].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
+   $('stats').innerHTML=[[agencies.length,'府省庁'],[groups.length,'会議体・政策'],[meetings.reduce((a,m)=>a+m.docs.length,0),'原典資料']].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
    $('status').textContent='資料確認 '+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.checkedAt))+' JST';
    if(photos[0])document.querySelector('.hero-media').style.setProperty('--hero','url("photos/'+photos[0][0]+'")');
    $('gallery').innerHTML=photos.map(([file,caption,author,original,license])=>'<figure><img loading="lazy" src="photos/'+escape(file)+'" alt="'+escape(caption)+'"><figcaption><b>'+escape(caption)+'</b><br>写真：'+escape(author)+'／<a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(original)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>・<a href="https://creativecommons.org/licenses/'+escape(license)+'/" target="_blank" rel="noopener noreferrer">CC '+escape(license.toUpperCase().replace("/"," "))+'</a>（縮小）</figcaption></figure>').join('');
