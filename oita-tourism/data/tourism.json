@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchAsOf": "2026-09-13",
-  "editedAt": "2026-09-13",
+  "editedAt": "2026-12-19",
   "title": "大分観光・周遊データマップ",
   "sourceWorkbook": {
     "name": "oita_tourism_data_20260913(1).xlsx",
@@ -131,6 +131,270 @@
       }
     },
     {
+      "id": "b25-01",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "総観光客数",
+      "value": 7330300,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市観光動態調査",
+      "note": "前年比3.6%増",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 7
+      }
+    },
+    {
+      "id": "b25-02",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "日帰り客数",
+      "value": 4578107,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "総観光客数から宿泊客数を差し引く",
+      "note": "前年比1.5%増",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 7
+      }
+    },
+    {
+      "id": "b25-03",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "宿泊客数",
+      "value": 2752193,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市の入湯税申告を基に集計",
+      "note": "前年比7.3%増。入湯税の課税対象外施設は含まない。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 7
+      }
+    },
+    {
+      "id": "b25-04",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "観光消費額",
+      "value": 129076220000,
+      "unit": "円",
+      "originalUnit": "円",
+      "series": "別府市・市観光動態調査",
+      "method": "区分別客数×県の消費単価による市推計",
+      "note": "前年比7.1%減。市内で実測した金額ではない。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7",
+      "category": "消費",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 7
+      }
+    },
+    {
+      "id": "b25-05",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "外国人観光客数",
+      "value": 1099582,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市観光動態調査の推計",
+      "note": "宿泊と日帰りの合計。2024年比較は市の遡及改訂値を使用。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 10
+      }
+    },
+    {
+      "id": "b25-06",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "外国人宿泊客数",
+      "value": 962230,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "観光予報プラットフォームに基づく市推計",
+      "note": "2026年7月10日の拡大推計方法変更を反映。県の人泊集計とは別。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 10
+      }
+    },
+    {
+      "id": "b25-07",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "外国人日帰り客数",
+      "value": 137352,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市の関連団体資料を用いた推計",
+      "note": "外国人観光客数の内数。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "01_6市町データ",
+        "row": 10
+      }
+    },
+    {
+      "id": "b25-08",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "宿泊客数÷総観光客数",
+      "value": 0.3754543470253605,
+      "unit": "割合",
+      "originalUnit": "割合",
+      "series": "別府市・市観光動態調査",
+      "method": "市観光動態要覧掲載値から計算",
+      "note": "平均泊数・施策の因果効果ではない。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "06_別府詳細",
+        "row": 7
+      }
+    },
+    {
+      "id": "b25-09",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "北浜・中央",
+      "value": 1391050,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市の入湯税申告を基に集計",
+      "note": "構成比50.5%、前年比3.4%増。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "06_別府詳細",
+        "row": 12
+      }
+    },
+    {
+      "id": "b25-10",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "鉄輪・明礬",
+      "value": 404562,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市の入湯税申告を基に集計",
+      "note": "構成比14.7%、前年比7.3%減。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "06_別府詳細",
+        "row": 12
+      }
+    },
+    {
+      "id": "b25-11",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "堀田・観海寺",
+      "value": 812039,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市の入湯税申告を基に集計",
+      "note": "構成比29.5%、前年比28.7%増。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "06_別府詳細",
+        "row": 12
+      }
+    },
+    {
+      "id": "b25-12",
+      "area": "別府市",
+      "areaCode": "44202",
+      "period": "2025年",
+      "metric": "その他",
+      "value": 144542,
+      "unit": "人",
+      "originalUnit": "人",
+      "series": "別府市・市観光動態調査",
+      "method": "市の入湯税申告を基に集計",
+      "note": "構成比5.3%、前年比5.1%減。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12",
+      "category": "観光客・宿泊",
+      "status": "確認済み",
+      "verification": "別府市公式要覧",
+      "provenance": {
+        "sheet": "06_別府詳細",
+        "row": 12
+      }
+    },
+    {
       "id": "t-0006",
       "area": "別府市",
       "areaCode": "44202",
@@ -141,7 +405,7 @@
       "originalUnit": "人",
       "series": "別府市・市観光動態調査",
       "method": "市観光動態調査",
-      "note": "今回確認できた市年次詳細の最新。",
+      "note": "2024年の歴史比較用。最新年の2025年は別府市の2025年要覧を参照。",
       "sourceId": "M02",
       "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r06toukei.pdf",
       "category": "観光客・宿泊",
@@ -3486,17 +3750,17 @@
       "areaCode": "44202",
       "period": "2024年",
       "metric": "外国人観光客数",
-      "value": 451894,
+      "value": 1034716,
       "unit": "人",
       "originalUnit": "人",
       "series": "別府市観光動態調査・外国人調査",
       "method": "市の対象施設等による外国人調査",
-      "note": "国全体・県全体統計とカバレッジが異なる",
-      "sourceId": "M02",
-      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r06toukei.pdf",
+      "note": "2026年7月10日の推計見直し後の遡及改訂値。旧要覧の451,894人とは比較しない。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10",
       "category": "月次・地区",
       "status": "公表値",
-      "verification": "共有調査ブックに基づく",
+      "verification": "2025年別府市公式要覧の2024年遡及改訂値",
       "provenance": {
         "sheet": "06_別府詳細",
         "row": 19
@@ -3508,17 +3772,17 @@
       "areaCode": "44202",
       "period": "2024年",
       "metric": "外国人宿泊客数",
-      "value": 335286,
+      "value": 918108,
       "unit": "人",
       "originalUnit": "人",
       "series": "別府市観光動態調査・外国人調査",
       "method": "同市調査",
-      "note": "市総宿泊客数の内数として推計に使用 市の宿泊客数は入湯税を基に集計。課税対象外施設を含む全宿泊市場の数値ではない。",
-      "sourceId": "M02",
-      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r06toukei.pdf",
+      "note": "2026年7月10日の推計見直し後の遡及改訂値。旧要覧の335,286人とは比較しない。",
+      "sourceId": "M13",
+      "sourceUrl": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10",
       "category": "月次・地区",
       "status": "公表値",
-      "verification": "共有調査ブックに基づく",
+      "verification": "2025年別府市公式要覧の2024年遡及改訂値",
       "provenance": {
         "sheet": "06_別府詳細",
         "row": 20
@@ -4091,6 +4355,72 @@
         "sheet": "公式カタログ",
         "row": null
       }
+    },
+    {
+      "id": "o26-11-0",
+      "area": "大分県",
+      "areaCode": "44",
+      "period": "2026年11月",
+      "metric": "延べ宿泊客数",
+      "value": 524101,
+      "unit": "人泊",
+      "originalUnit": "人泊",
+      "series": "大分県観光統計調査（毎月調査）",
+      "method": "従業員10人以上の県内施設｜速報",
+      "note": "前年同月比4.6%増。年次確報や全国の全施設集計とは区別。",
+      "sourceId": "P06",
+      "sourceUrl": "https://www.pref.oita.jp/uploaded/attachment/2283495.pdf",
+      "category": "観光客・宿泊",
+      "status": "速報",
+      "verification": "大分県公式月次PDF",
+      "provenance": {
+        "sheet": "2026年11月 公式速報",
+        "row": 1
+      }
+    },
+    {
+      "id": "o26-11-1",
+      "area": "大分県",
+      "areaCode": "44",
+      "period": "2026年11月",
+      "metric": "うち外国人延べ宿泊客数",
+      "value": 122204,
+      "unit": "人泊",
+      "originalUnit": "人泊",
+      "series": "大分県観光統計調査（毎月調査）",
+      "method": "従業員10人以上の県内施設｜速報",
+      "note": "前年同月比0.2%増。年次確報や全国の全施設集計とは区別。",
+      "sourceId": "P06",
+      "sourceUrl": "https://www.pref.oita.jp/uploaded/attachment/2283495.pdf",
+      "category": "観光客・宿泊",
+      "status": "速報",
+      "verification": "大分県公式月次PDF",
+      "provenance": {
+        "sheet": "2026年11月 公式速報",
+        "row": 1
+      }
+    },
+    {
+      "id": "o26-11-2",
+      "area": "大分県",
+      "areaCode": "44",
+      "period": "2026年11月",
+      "metric": "うち国内延べ宿泊客数",
+      "value": 401897,
+      "unit": "人泊",
+      "originalUnit": "人泊",
+      "series": "大分県観光統計調査（毎月調査）",
+      "method": "従業員10人以上の県内施設｜速報",
+      "note": "前年同月比6%増。年次確報や全国の全施設集計とは区別。",
+      "sourceId": "P06",
+      "sourceUrl": "https://www.pref.oita.jp/uploaded/attachment/2283495.pdf",
+      "category": "観光客・宿泊",
+      "status": "速報",
+      "verification": "大分県公式月次PDF",
+      "provenance": {
+        "sheet": "2026年11月 公式速報",
+        "row": 1
+      }
     }
   ],
   "sources": [
@@ -4263,6 +4593,26 @@
       "locator": "各事業者のデータと出典は交通画面に表示",
       "note": "CC BY 4.0。便数は実乗車人数・座席の空きではない。",
       "url": "https://odcs.bodik.jp/440001/2023/03/30/gtfs_bus/"
+    },
+    {
+      "id": "M13",
+      "publisher": "別府市",
+      "title": "令和7年（2025年）別府市観光動態要覧",
+      "period": "2025年／2026-10-28公表",
+      "coverage": "市全体・地区別宿泊・消費推計・外国人内訳",
+      "locator": "PDF 7・10・12頁",
+      "note": "外国人宿泊は2024年と2025年を遡及改訂。市内の宿泊客数は入湯税申告を基に集計。",
+      "url": "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf"
+    },
+    {
+      "id": "P06",
+      "publisher": "大分県／ツーリズムおおいた",
+      "title": "令和8年11月 発地別延べ宿泊者数割合（速報）",
+      "period": "2026年11月／2026-12-15公表",
+      "coverage": "従業員10人以上の県内宿泊施設",
+      "locator": "PDF 1頁",
+      "note": "速報。全施設対象の全国統計や年確報と区別。",
+      "url": "https://www.pref.oita.jp/uploaded/attachment/2283495.pdf"
     }
   ],
   "tables": {
@@ -5476,21 +5826,21 @@
         "外国人調査",
         "2024年",
         "外国人観光客数",
-        451894,
+        1034716,
         "人",
         "市の対象施設等による外国人調査",
-        "国全体・県全体統計とカバレッジが異なる",
-        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r06toukei.pdf"
+        "2026年7月10日の推計見直し後の遡及改訂値。旧要覧の451,894人とは比較しない。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10"
       ],
       [
         "外国人調査",
         "2024年",
         "外国人宿泊客数",
-        335286,
+        918108,
         "人",
         "同市調査",
-        "市総宿泊客数の内数として推計に使用",
-        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r06toukei.pdf"
+        "2026年7月10日の推計見直し後の遡及改訂値。旧要覧の335,286人とは比較しない。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10"
       ],
       [
         "外国人調査",
@@ -5511,6 +5861,126 @@
         "県月次調査",
         "前年比7.7%増。市2024年調査と単純接続しない",
         "https://www.pref.oita.jp/uploaded/attachment/2273969.pdf"
+      ],
+      [
+        "客数",
+        "2025年",
+        "総観光客数",
+        7330300,
+        "人",
+        "市観光動態調査",
+        "前年比3.6%増",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7"
+      ],
+      [
+        "客数",
+        "2025年",
+        "日帰り客数",
+        4578107,
+        "人",
+        "総観光客数から宿泊客数を差し引く",
+        "前年比1.5%増",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7"
+      ],
+      [
+        "客数",
+        "2025年",
+        "宿泊客数",
+        2752193,
+        "人",
+        "市の入湯税申告を基に集計",
+        "前年比7.3%増。入湯税の課税対象外施設は含まない。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7"
+      ],
+      [
+        "市推計消費額",
+        "2025年",
+        "観光消費額",
+        129076220000,
+        "円",
+        "区分別客数×県の消費単価による市推計",
+        "前年比7.1%減。市内で実測した金額ではない。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7"
+      ],
+      [
+        "外国人調査",
+        "2025年",
+        "外国人観光客数",
+        1099582,
+        "人",
+        "市観光動態調査の推計",
+        "宿泊と日帰りの合計。2024年比較は市の遡及改訂値を使用。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10"
+      ],
+      [
+        "外国人調査",
+        "2025年",
+        "外国人宿泊客数",
+        962230,
+        "人",
+        "観光予報プラットフォームに基づく市推計",
+        "2026年7月10日の拡大推計方法変更を反映。県の人泊集計とは別。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10"
+      ],
+      [
+        "外国人調査",
+        "2025年",
+        "外国人日帰り客数",
+        137352,
+        "人",
+        "市の関連団体資料を用いた推計",
+        "外国人観光客数の内数。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=10"
+      ],
+      [
+        "宿泊割合",
+        "2025年",
+        "宿泊客数÷総観光客数",
+        0.3754543470253605,
+        "割合",
+        "市観光動態要覧掲載値から計算",
+        "平均泊数・施策の因果効果ではない。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=7"
+      ],
+      [
+        "地区別宿泊",
+        "2025年",
+        "北浜・中央",
+        1391050,
+        "人",
+        "市の入湯税申告を基に集計",
+        "構成比50.5%、前年比3.4%増。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12"
+      ],
+      [
+        "地区別宿泊",
+        "2025年",
+        "鉄輪・明礬",
+        404562,
+        "人",
+        "市の入湯税申告を基に集計",
+        "構成比14.7%、前年比7.3%減。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12"
+      ],
+      [
+        "地区別宿泊",
+        "2025年",
+        "堀田・観海寺",
+        812039,
+        "人",
+        "市の入湯税申告を基に集計",
+        "構成比29.5%、前年比28.7%増。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12"
+      ],
+      [
+        "地区別宿泊",
+        "2025年",
+        "その他",
+        144542,
+        "人",
+        "市の入湯税申告を基に集計",
+        "構成比5.3%、前年比5.1%減。",
+        "https://www.city.beppu.oita.jp/doc/sangyou/kankou/toukei_r07toukei.pdf#page=12"
       ]
     ],
     "07_GW2026": [
@@ -6079,6 +6549,14 @@
     {
       "sourceId": "P05",
       "note": "県公式カタログ掲載値は独立した系列として追加。県宿泊統計と合算しない。"
+    },
+    {
+      "sourceId": "M13",
+      "note": "別府市2025年要覧を追加。外国人宿泊の2024年は同要覧の見直し後数値へ訂正。"
+    },
+    {
+      "sourceId": "P06",
+      "note": "県の2026年11月速報を追加。交通時刻表の取得・対象日は変更していない。"
     }
   ]
 }
