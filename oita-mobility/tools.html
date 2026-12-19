@@ -33,13 +33,38 @@
 .atoc .atoc-jumps a.atoc-data-jump{background:#e5f4fa;border-color:#a1c5d3;color:#124b69}
 .atoc .atoc-jumps a:hover{border-color:var(--at-blue);text-decoration:underline}
 .atoc .atoc-groups{display:grid;gap:clamp(18px,4vw,35px);grid-template-columns:repeat(2,minmax(0,1fr))}
-.atoc .atoc-groups #references{grid-column:1/-1}
-.atoc .atoc-groups #references .atoc-list{display:grid;gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.atoc .atoc-groups :is(#references,#tourism){grid-column:1/-1}
+.atoc .atoc-groups :is(#references,#tourism) .atoc-list{display:grid;gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .atoc .atoc-group details{margin:6px 0 0!important;padding:0!important;border:0!important;background:none!important}
 .atoc .atoc-group summary{font-weight:800;font-size:.83rem;cursor:pointer;min-height:44px;padding:12px 4px;color:#234551}
-@media(max-width:680px){.atoc{width:calc(100% - 24px);padding-bottom:23px}.atoc .atoc-board,.atoc .atoc-groups,.atoc .atoc-groups #references .atoc-list{grid-template-columns:minmax(0,1fr)}.atoc .atoc-mast{padding-top:9px;gap:6px}.atoc .atoc-mast h1{font-size:clamp(1.85rem,7.8vw,2.55rem)}.atoc .atoc-plain{font-size:.73rem}.atoc a.atoc-row{min-height:48px}.atoc .atoc-jumps{margin-bottom:14px}}
+@media(max-width:680px){.atoc{width:calc(100% - 24px);padding-bottom:23px}.atoc .atoc-board,.atoc .atoc-groups,.atoc .atoc-groups :is(#references,#tourism) .atoc-list{grid-template-columns:minmax(0,1fr)}.atoc .atoc-mast{padding-top:9px;gap:6px}.atoc .atoc-mast h1{font-size:clamp(1.85rem,7.8vw,2.55rem)}.atoc .atoc-plain{font-size:.73rem}.atoc a.atoc-row{min-height:48px}.atoc .atoc-jumps{margin-bottom:14px}}
 @media(max-width:350px){.atoc .atoc-mast{grid-template-columns:minmax(0,1fr)}.atoc .atoc-mast .atoc-plain{margin:-4px 0 -6px}}
-</style></head>
+</style><style>.atoc-site-crumb [data-atlas-parent],.atoc-site-crumb [data-atlas-separator]{display:none!important}</style>
+<script>document.addEventListener('DOMContentLoaded',()=>{(() => {
+  const root=document.querySelector('main[data-atlas-index]');
+  const shell=document.querySelector('.atlas-shell');
+  if(!root||!shell)return;
+  const base='/oita-mobility/';
+  const cityPattern=/^44\d{3}$/;
+  function tidyIndex(){
+    for(const el of shell.querySelectorAll('[data-atlas-tab][aria-current]'))el.removeAttribute('aria-current');
+    const current=shell.querySelector('[data-atlas-current]');
+    if(current){current.textContent='全機能の目次';current.title=current.textContent;}
+    const state=new URL(location.href);
+    let city=state.searchParams.get('city');
+    if(!cityPattern.test(city||'')){try{city=sessionStorage.getItem('atlas-nav-city');}catch{}}
+    if(!cityPattern.test(city||''))return;
+    for(const el of root.querySelectorAll('a.atoc-row')){
+      const u=new URL(el.href,location.href);
+      if(u.origin!==location.origin||!u.pathname.startsWith(base)||[base+'guide/',base+'data-catalog.html',base+'analysis.html'].includes(u.pathname))continue;
+      u.searchParams.set('city',city);
+      el.href=u.pathname+u.search+u.hash;
+    }
+  }
+  tidyIndex();
+  window.addEventListener('hashchange',tidyIndex);
+  window.addEventListener('popstate',tidyIndex);
+})();},{once:true});</script></head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="atlas-shell" data-atlas-group="data" data-atlas-label="全機能の目次" data-atlas-label-url=""><div class="atlas-shell__row">
@@ -47,9 +72,9 @@
 <nav class="atlas-shell__tabs" aria-label="アトラスの大項目"><a href="/oita-mobility/" data-atlas-tab="map">地図</a><a href="/oita-mobility/overview.html" data-atlas-tab="overview">現状分析</a><a href="/oita-mobility/overview.html#next-check" data-atlas-tab="trials">これまでの実証</a><a href="/oita-mobility/policy.html" data-atlas-tab="improve">改善を考える</a></nav>
 <details class="atlas-shell__directory"><summary>全体<span class="atlas-shell__arrow" aria-hidden="true">⌄</span></summary>
 <div class="atlas-shell__panel" aria-label="アトラス全体の構成"><noscript><a href="/oita-mobility/tools.html">全体の目次・資料</a></noscript></div></details>
-</div><nav class="atlas-shell__crumb" aria-label="現在地"><a href="/oita-mobility/">大分市</a><span aria-hidden="true">›</span><a href="/oita-mobility/overview.html" data-atlas-parent>改善を考える</a><span aria-hidden="true" data-atlas-separator>›</span><b aria-current="location" data-atlas-current>全機能の目次</b></nav></header>
+</div><nav class="atlas-shell__crumb atoc-site-crumb" aria-label="現在地"><a href="/oita-mobility/">大分市</a><span aria-hidden="true">›</span><a href="/oita-mobility/overview.html" data-atlas-parent>改善を考える</a><span aria-hidden="true" data-atlas-separator>›</span><b aria-current="location" data-atlas-current>全機能の目次</b></nav></header>
 <main id="main" class="atoc" data-atlas-index="directory-v1"><div class="atoc-mast"><div><span class="atoc-label">大分モビリティ・アトラス</span><h1>全機能の目次</h1><p>経路検索から、地域分析、データの出典まで。</p></div><a class="atoc-plain" href="./">最初の画面へ ↗</a></div>
-<nav class="atoc-jumps" aria-label="目次の項目へ移動"><a href="#trip">経路・地図</a><a href="#area">分析・改善</a><a href="#references">データ・資料</a><a class="atoc-data-jump" href="data-catalog.html?layers=bus-stops%2Chospitals%2Cboundaries#data-map">データ地図を開く ↗</a></nav>
+<nav class="atoc-jumps" aria-label="目次の項目へ移動"><a href="#trip">経路・地図</a><a href="#area">分析・改善</a><a href="#tourism">観光・訪日客</a><a href="#references">データ・資料</a><a class="atoc-data-jump" href="data-catalog.html?layers=bus-stops%2Chospitals%2Cboundaries#data-map">データ地図を開く ↗</a></nav>
 <div class="atoc-groups"><section class="atoc-group" id="trip" aria-labelledby="trip-heading"><div class="atoc-section"><h2 id="trip-heading">経路・地図</h2><small>TRIP</small></div><ol class="atoc-list"><li><a class="atoc-row" href="./?view=trip"><span class="atoc-n" aria-hidden="true">01</span><span><strong class="atoc-name">行って帰れる？</strong><span class="atoc-copy">病院やお店への往復。市町村をまたぐ検索にも。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="./?view=map"><span class="atoc-n" aria-hidden="true">02</span><span><strong class="atoc-name">時間帯別に乗れる場所</strong><span class="atoc-copy">場所や時間を変えて、乗れる便があるかを見る。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="./?points=tourism"><span class="atoc-n" aria-hidden="true">03</span><span><strong class="atoc-name">観光地を探す</strong><span class="atoc-copy">地図で観光地を選び、行き帰りを調べる。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li></ol><details><summary>施設や地域交通を詳しく調べる</summary><ol class="atoc-list"><li><a class="atoc-row" href="accessibility.html"><span class="atoc-n" aria-hidden="true">04</span><span><strong class="atoc-name">施設別の詳細</strong><span class="atoc-copy">施設周辺の地図とアクセス。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
@@ -65,7 +90,10 @@
 <li><a class="atoc-row" href="/oita-mobility/?view=detail#demand"><span class="atoc-n" aria-hidden="true">08</span><span><strong class="atoc-name">実現しなかった移動</strong><span class="atoc-copy">この端末に記録した検索と本人申告。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="../co-creation-atlas/yufuin-mobility/"><span class="atoc-n" aria-hidden="true">09</span><span><strong class="atoc-name">湯布院の観光と交通</strong><span class="atoc-copy">宿泊・周遊・町歩きの地域事例。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="../co-creation-atlas/beppu-mobility/"><span class="atoc-n" aria-hidden="true">10</span><span><strong class="atoc-name">別府の観光と交通</strong><span class="atoc-copy">観光・宿泊・交通を公表資料から見る。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li></ol></details></section>
-<section class="atoc-group" id="references" aria-labelledby="references-heading"><div class="atoc-section"><h2 id="references-heading">データ・資料</h2><small>DATA</small></div><ol class="atoc-list"><li><a class="atoc-row is-data" href="data-catalog.html?layers=bus-stops%2Chospitals%2Cboundaries#data-map"><span class="atoc-n" aria-hidden="true">00</span><span><strong class="atoc-name">データ地図を開く</strong><span class="atoc-copy">バス停・病院・境界を重ねて確認。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li><li><a class="atoc-row" href="data-catalog.html"><span class="atoc-n" aria-hidden="true">01</span><span><strong class="atoc-name">データ・出典</strong><span class="atoc-copy">収録範囲、基準日、利用条件。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
+<section class="atoc-group" id="tourism" aria-labelledby="atoc-tourism-heading"><div class="atoc-section"><h2 id="atoc-tourism-heading">観光・訪日客</h2><small>TOURISM</small></div><ol class="atoc-list">
+<li><a class="atoc-row" href="../oita-tourism/#overview"><span class="atoc-n" aria-hidden="true">01</span><span><strong class="atoc-name">大分観光・周遊データマップ</strong><span class="atoc-copy">大分の観光地、宿泊・消費、現地での移動。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
+<li><a class="atoc-row" href="../inbound-mobility-map/"><span class="atoc-n" aria-hidden="true">02</span><span><strong class="atoc-name">訪日客は、どこへ向かう？</strong><span class="atoc-copy">全国の国・地域別推移から、九州と大分の流入・流出へ。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
+</ol></section><section class="atoc-group" id="references" aria-labelledby="references-heading"><div class="atoc-section"><h2 id="references-heading">データ・資料</h2><small>DATA</small></div><ol class="atoc-list"><li><a class="atoc-row is-data" href="data-catalog.html?layers=bus-stops%2Chospitals%2Cboundaries#data-map"><span class="atoc-n" aria-hidden="true">00</span><span><strong class="atoc-name">データ地図を開く</strong><span class="atoc-copy">バス停・病院・境界を重ねて確認。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li><li><a class="atoc-row" href="data-catalog.html"><span class="atoc-n" aria-hidden="true">01</span><span><strong class="atoc-name">データ・出典</strong><span class="atoc-copy">収録範囲、基準日、利用条件。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="guide/"><span class="atoc-n" aria-hidden="true">02</span><span><strong class="atoc-name">使い方マニュアル</strong><span class="atoc-copy">現行のメニューと操作順。PDFもあります。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="analysis.html"><span class="atoc-n" aria-hidden="true">03</span><span><strong class="atoc-name">旧版 1.0</strong><span class="atoc-copy">従来の分析・報告書・データ。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="../oita-tourism/catalog/"><span class="atoc-n" aria-hidden="true">04</span><span><strong class="atoc-name">観光マップの資料</strong><span class="atoc-copy">来訪前の経路と現地の周遊を調べる。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
