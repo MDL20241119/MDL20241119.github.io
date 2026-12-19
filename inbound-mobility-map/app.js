@@ -40,32 +40,32 @@ function table(head,rr){return `<table><thead><tr>${head.map(x=>'<th scope="col"
 function compareRows(a,b){return (b.value??-1)-(a.value??-1)}
 function pref(p,g,mode,chosen){
 const raw=rows(p), hasVisitors=raw.some(r=>ok(r.visitorCount));mode=mode||(hasVisitors?'visitors':'stay');
-const visitors=mode==='visitors', visit=mode==='visit', y24=mode==='y24', estimate=visitors||visit, year=y24?2024:p?.year;
-const data=raw.map(r=>({...r, value:visitors?r.visitorCount:visit?r.visitRate:y24?r.value2024:r.value}));
+const visitors=mode==='visitors', visit=mode==='visit', y24=mode==='y24', latest=mode==='latest', estimate=visitors||visit, year=latest?p?.latest?.year:y24?2024:p?.year;
+const data=raw.map(r=>({...r, value:visitors?r.visitorCount:visit?r.visitRate:latest?r.latestStay2026:y24?r.value2024:r.value}));
 const unit=visitors?'人':visit?'%':p?.unit||'人泊';
 const rate=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})+'%';
 const val=n=>ok(n)?(visit?rate(n):visitors?'約'+big(n)+'人':format(n)+' '+unit):'—', fmt=n=>ok(n)?(visit?rate(n):format(n)):'—';
-const mapCuts=visit?[1,3,6,12]:cuts;
+const mapCuts=visit?[1,3,6,12]:latest?[25000,100000,300000,1000000]:cuts;
 chosen=chosen||Number($('pref-select').value)||44;
-const switchModes=[...(hasVisitors?[['visitors',(p?.year||'')+'年｜推計訪問者数']]:[]),['stay',(p?.year||'')+'年｜宿泊'],...(raw.some(r=>ok(r.value2024))?[['y24','2024年｜宿泊']]:[]),...(raw.some(r=>ok(r.visitRate))?[['visit',(p?.year||'')+'年｜訪問率']]:[])];
+const switchModes=[...(hasVisitors?[['visitors',(p?.year||'')+'年｜推計訪問者数']]:[]),['stay',(p?.year||'')+'年｜宿泊'],...(raw.some(r=>ok(r.latestStay2026))?[['latest',p.latest.year+'年'+p.latest.month+'月｜宿泊速報']]:[]),...(raw.some(r=>ok(r.value2024))?[['y24','2024年｜宿泊']]:[]),...(raw.some(r=>ok(r.visitRate))?[['visit',(p?.year||'')+'年｜訪問率']]:[])];
 put('map-switch',switchModes.map(([key,name])=>'<button type="button" class="btn" data-mode="'+key+'" aria-pressed="'+(key===mode)+'">'+esc(name)+'</button>').join(''));
 $('map-switch').querySelectorAll('button').forEach(b=>b.onclick=()=>{pref(p,g,b.dataset.mode,+$('pref-select').value);$('map-switch').querySelector('[aria-pressed=true]')?.focus()});
 const all=(g.length?g:data).map(geo=>{const row=data.find(d=>+d.code===+geo.code)||data.find(d=>d.name===geo.name);return {...geo,...row}}), ranked=all.slice().sort(compareRows), total=validRows(all).reduce((sum,r)=>sum+r.value,0), sel=$('pref-select');
-text('map-heading',visitors?'訪日客の都道府県別訪問者数（推計）':visit?'訪日客の都道府県訪問率':p?.metric||'外国人延べ宿泊者数');text('pref-period',(year?year+'年｜':'')+'47都道府県');
-put('pref-source',source(estimate?p?.visitSource:p?.source,estimate?'同じ旅行者が複数県を訪問。クルーズ客除外。':p?.sourceNote));csv('pref-csv',[['都道府県コード','都道府県','2025年 外国人延べ宿泊者数（人泊）','2024年 外国人延べ宿泊者数（人泊）','2025年 訪日客の訪問率（%）','2025年 訪日客の訪問者数（推計・人）'],...raw.map(d=>[d.code,d.name,d.value,d.value2024,d.visitRate,d.visitorCount])],'japan-inbound-prefecture.csv');
+text('map-heading',visitors?'訪日客の都道府県別訪問者数（推計）':visit?'訪日客の都道府県訪問率':p?.metric||'外国人延べ宿泊者数');text('pref-period',(latest?year+'年'+p.latest.month+'月・'+p.latest.status+'｜':year?year+'年｜':'')+'47都道府県');
+put('pref-source',source(latest?p?.latest?.source:estimate?p?.visitSource:p?.source,latest?'2026年11月30日公表。1カ月分の速報で、年計とは別。2026年1月から調査の層化基準が従業者数から客室数に変わりました。':estimate?'同じ旅行者が複数県を訪問。クルーズ客除外。':p?.sourceNote));csv('pref-csv',[['都道府県コード','都道府県','2025年 外国人延べ宿泊者数（人泊）','2024年 外国人延べ宿泊者数（人泊）','2025年 訪日客の訪問率（%）','2025年 訪日客の訪問者数（推計・人）','2026年9月 外国人延べ宿泊者数（第2次速報・人泊）','2026年9月 前年同月比（%）'],...raw.map(d=>[d.code,d.name,d.value,d.value2024,d.visitRate,d.visitorCount,d.latestStay2026??'',d.latestStayYoy2026??''])],'japan-inbound-prefecture.csv');
 if(!all.length){put('japanmap',empty('都道府県データを掲載していません。'));return}
 sel.replaceChildren(...all.map(a=>new Option(a.name,a.code)));sel.value=String(all.find(x=>+x.code===chosen)?.code??all[0].code);sel.onchange=()=>select(+sel.value);
 if(g.length){const paths=all.map(a=>`<path id="pref-${+a.code}" class="prefshape" ${+a.code===47?'transform="translate(320 290) scale(.48)"':''} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(a.name)}：${esc(val(a.value))}" fill="${(ok(a.value)?scaleColors[mapCuts.filter(c=>a.value>=c).length]:'#2a3025')}" d="${a.d??''}"><title>${esc(a.name)}：${esc(val(a.value))}</title></path>`).join('');
 put('japanmap',`<svg viewBox="245 -20 800 880" aria-label="都道府県別のデータ地図"><defs><clipPath id="landcut"><rect x="255" y="-10" width="789" height="895"/></clipPath></defs><g clip-path="url(#landcut)">${paths}</g><g aria-hidden="true" pointer-events="none"><rect x="310" y="721" width="196" height="133" fill="none" stroke="#63705b" stroke-width="2" stroke-dasharray="5 5"/><text x="314" y="713" class="axis-text" style="font-size:28px">沖縄（別枠）</text></g></svg>`);
 $('japanmap').querySelectorAll('path[data-code],path.prefshape').forEach(el=>{let f=()=>select(+el.id.slice(5),true);el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }else put('japanmap',empty('地図は現在表示できません。都道府県の選択欄と下の表をご利用ください。'));
-put('map-scale',`<span>少ない</span><span class="scale-swatches">${scaleColors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>多い</span>${data.length?' <span>｜ 区切り '+(visit?'1%・3%・6%・12%':'25万・100万・300万・1,000万'+esc(unit))+'</span>':''}`);
+put('map-scale',`<span>少ない</span><span class="scale-swatches">${scaleColors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>多い</span>${data.length?' <span>｜ 区切り '+(visit?'1%・3%・6%・12%':(latest?'2.5万・10万・30万・100万':'25万・100万・300万・1,000万')+esc(unit))+'</span>':''}`);
 put('pref-ranking',ranked.filter(a=>ok(a.value)).slice(0,5).map((a,i)=>`<div class="rankrow"><span>${i+1}</span><button type="button" data-pref="${+a.code}">${esc(a.name)}</button><b>${esc(visit?fmt(a.value):big(a.value))}</b></div>`).join('')||empty('公表値なし'));
 $('pref-ranking').querySelectorAll('button').forEach(b=>b.onclick=()=>select(+b.dataset.pref,true));
 put('pref-table',table(['順位','都道府県',unit],ranked.map((a,i)=>[ok(a.value)?(estimate?(a.visitRank??i+1):i+1):'—',a.name,fmt(a.value)])));
 select(+sel.value);
 function select(code){const a=all.find(d=>+d.code===code);if(!a)return;sel.value=String(code);text('pref-name',a.name);text('pref-value',val(a.value));const rank=estimate?(a.visitRank??ranked.indexOf(a)+1):ranked.indexOf(a)+1;prefVisual(ranked,a,mode,unit);const p0=ranked.find(x=>+x.code===code);const prev=p0?.previousValue??p0?.prevValue??p0?.value2024;
-text('pref-meta',visitors?(ok(a.value)?'約 '+format(a.value)+'人（推計） ／ 47都道府県中 '+rank+'位':'公表値なし'):visit?(ok(a.value)?'47都道府県中 '+rank+'位 ／ 訪日客がこの県を訪れた割合':'公表値なし'):ok(a.value)&&total>0?`47都道府県中 ${rank}位 ／ 47都道府県合計の ${(a.value/total*100).toFixed(1)}%${!y24&&ok(prev)&&prev>0?' ／ 前年比 '+(a.value>=prev?'+':'')+((a.value/prev-1)*100).toFixed(1)+'%':''}`:'公表値なし');$('japanmap').querySelectorAll('.prefshape').forEach(el=>el.setAttribute('aria-pressed',String(el.id==='pref-'+code)))}
+text('pref-meta',visitors?(ok(a.value)?'約 '+format(a.value)+'人（推計） ／ 47都道府県中 '+rank+'位':'公表値なし'):visit?(ok(a.value)?'47都道府県中 '+rank+'位 ／ 訪日客がこの県を訪れた割合':'公表値なし'):ok(a.value)&&total>0?`47都道府県中 ${rank}位 ／ 47都道府県合計の ${(a.value/total*100).toFixed(1)}%${latest&&ok(a.latestStayYoy2026)?' ／ 前年同月比 '+(a.latestStayYoy2026>=0?'+':'')+Number(a.latestStayYoy2026).toFixed(1)+'%':''}${!latest&&!y24&&ok(prev)&&prev>0?' ／ 前年比 '+(a.value>=prev?'+':'')+((a.value/prev-1)*100).toFixed(1)+'%':''}`:'公表値なし');$('japanmap').querySelectorAll('.prefshape').forEach(el=>el.setAttribute('aria-pressed',String(el.id==='pref-'+code)))}
 }
 function bars(a,u='',opt={}){const ar=validRows(a), max=Math.max(1,...ar.map(x=>x.value));return ar.length?ar.map(x=>`<div class="barrow${x.name==='大分県'?' hot':''}" title="${esc(value(x.value,u))}"><span>${esc(x.name)}</span><span class="track" aria-hidden="true"><i style="width:${Math.max(0,x.value/max*100)}%"></i></span><b>${format(x.value)}</b></div>`).join(''):empty(opt.empty||'掲載できる公表値がありません。')}
 function locale(id,d){
@@ -109,7 +109,7 @@ return `<div class="flowviz"><div class="flowmap"><svg role="img" aria-label="�
 function refs(d){const list=[...array(d?.sources),...['national','pref','kyushu','oita','flow','gateway'].flatMap(k=>[d?.[k]?.source,d?.[k]?.visitSource,d?.[k]?.detailSource,d?.[k]?.latest?.source,d?.[k]?.citySource]).filter(Boolean)], unique=[...new Map(list.filter(x=>x?.url).map(x=>[x.url,x])).values()];put('sources-list',`<ul>${unique.map(x=>`<li><a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>${x.note?'：'+esc(x.note):''}</li>`).join('')}<li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth（地図境界）</a>・<a href="https://github.com/miruky/nihonmap">nihonmap（形状の簡略化）</a>・<a href="GEOGRAPHY-LICENSE.txt">利用条件</a></li></ul><p>訪日外客数・延べ宿泊者数・旅客流動は、対象・単位・調査方法が異なります。数字どうしの単純比較や合算はできません。地図は比較のための簡略図で、一部離島は省略しています。</p>${d?.national?.definition?'<p>訪日外客数：'+esc(d.national.definition)+'</p>':''}`)}
 function init(d,g){trend(d.national);pref(d.pref,g);locale('kyushu',d.kyushu);locale('oita',d.oita);cities(d.oita);flows(d.flow,d.gateway,g);refs(d);visuals(d)}
 async function load(p,fallback){try{const r=await fetch(p);if(!r.ok)throw Error(String(r.status));return await r.json()}catch{return fallback}}
-Promise.all([load('data.json',{}),load('geography.json',[])]).then(([d,g])=>init(d,g));
+Promise.all([load('data.json?v=lodging202609',{}),load('geography.json',[])]).then(([d,g])=>init(d,g));
 const sections=[...document.querySelectorAll('.chapter-nav a')];if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){sections.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}}),{rootMargin:'-25% 0px -55% 0px'});sections.forEach(a=>{const id=a.hash.slice(1);if(id){const s=document.getElementById(id);if(s)observer.observe(s)}})}
 
 
