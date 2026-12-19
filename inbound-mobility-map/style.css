@@ -25,3 +25,18 @@
 @media(max-width:650px){.hero-media{inset:0 0 27% 1%;}.hero-media img{opacity:.48}.hero-media::after{background:linear-gradient(90deg,#11120fbe,#11120f25),linear-gradient(0deg,#11120f 0%,transparent 52%)}.hero-media figcaption{position:absolute;bottom:4px;font-size:9px;right:5px}.hero-media figcaption small{font-size:9px}.photo-triptych{gap:5px;margin:8px 0 16px}.photo-triptych img{aspect-ratio:1.42}.photo-triptych figcaption{font-size:10px;padding:5px 4px;line-height:1.3}.photo-triptych small{font-size:8px}}
 
 .hero h1{font-size:clamp(46px,6.25vw,92px);letter-spacing:-.085em;line-height:1.01}.hero h1 .headline-row{display:block;font:inherit;white-space:nowrap}@media(max-width:760px){.hero h1{font-size:clamp(32px,11.4vw,70px)}}
+
+/* City-level evidence: two 100% bars, independent municipal estimates. */
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field-card .micro{margin:0 0 10px}.field-card h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:.12em .32em;margin:0 0 14px}
+.field-card h3 strong{font-size:clamp(2.4rem,5.4vw,4.45rem);line-height:.95;color:var(--lime)}
+.field-card:nth-child(2) h3 strong{color:var(--mint)}
+.field-meter{display:flex;width:100%;height:14px;border-radius:20px;overflow:hidden;transform-origin:left}
+.field-meter i{width:var(--share);height:100%;background:var(--lime)}.field-meter i+i{background:var(--mint)}
+.field-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.field-legend>div{border-left:2px solid var(--lime);padding-left:8px}.field-legend>div+div{border-color:var(--mint)}
+.field-legend dt{font-size:.89rem}.field-legend dd{margin:0;color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
+.field-total{color:var(--muted);font-size:.875rem;margin:12px 0}.field-question{margin:15px 0;font-size:.98rem}.field-question b{display:block;color:var(--light);font-size:.78rem}
+.field-links{display:flex;gap:5px 18px;flex-wrap:wrap}.field-links a{font-size:.875rem;text-decoration:underline;text-underline-offset:.2em;padding-block:5px}
+.field-note{margin:12px 0 16px}.field-next{display:flex;gap:12px;align-items:center;justify-content:space-between}.field-next .micro{display:block;margin-bottom:4px}.field-next strong{font-size:clamp(1rem,2.2vw,1.4rem)}.field-next:hover{border-color:var(--lime)}
+@media(max-width:660px){.field-grid{grid-template-columns:minmax(0,1fr);gap:10px}.field-card,.field-next{padding:16px}}
