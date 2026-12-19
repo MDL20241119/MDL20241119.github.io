@@ -17,7 +17,7 @@
     docs:['資料・出典',A+'tools.html#references',[
       ['データ・出典',A+'data-catalog.html'],['使い方マニュアル',A+'guide/'],['旧版アーカイブ',A+'analysis.html']]]
   };
-  const primary={map:A,overview:A+'overview.html',trials:A+'overview.html#next-check',improve:A+'policy.html'};
+  const primary={map:A+'?view=trip',overview:A+'overview.html',trials:A+'overview.html#next-check',improve:A+'policy.html'};
   const trialsAnchor=/^(?:next-check|road-trials(?:-title)?|air-trials(?:-title)?)$/;
   const link=(href,label)=>Object.assign(document.createElement('a'),{href,textContent:label});
   const dir=shell.querySelector('details'),panel=dir.querySelector('.atlas-shell__panel');
@@ -45,7 +45,7 @@
   function state(url){
     let group=shell.dataset.atlasGroup,label=shell.dataset.atlasLabel,key=shell.dataset.atlasLabelUrl,detail='';
     const hash=url.hash.slice(1);
-    if(isHome){
+    if(isHome&&!document.documentElement.classList.contains('atlas-cover-mode')){
       const view=url.searchParams.get('view'),selected=document.querySelector('.start-tabs a[aria-current]')?.id;
       const tour=view!=='trip'&&url.searchParams.get('points')==='tourism';
       const map=view==='map'||selected==='tab-map'||['atlas-time-gaps','tourism'].includes(hash);
@@ -96,7 +96,8 @@
       const target=new URL(card.href,url);
       if(target.origin===url.origin&&target.pathname.startsWith(A))card.href=scoped(target.href,city);
     }
-    shell.querySelector('.atlas-shell__brand').href=scoped(A,city);
+    const brand=shell.querySelector('.atlas-shell__brand');
+    brand.href=A;brand.textContent='アトラスの表紙';brand.setAttribute('aria-label','何を調べたい？ アトラスの表紙');
     const crumb=shell.querySelector('.atlas-shell__crumb');
     crumb.firstElementChild.href=scoped(A,city);
     const parent=crumb.querySelector('[data-atlas-parent]');
