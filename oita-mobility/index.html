@@ -145,29 +145,58 @@ window.addEventListener('hashchange',()=>render());
 window.addEventListener('popstate',()=>render());
 render(true);
 </script><link rel="stylesheet" href="/oita-mobility/nav/shell.css?v=four-routes1"><script defer src="/oita-mobility/nav/shell.js?v=unified1"></script><link rel="stylesheet" href="v2/desktop-map.css?v=1" media="screen and (min-width:960px)"><style id="atlas-task-style">
-/* Atlas entry only. Keep route, map, and data behaviors unchanged. */
-.atlas30 .atlas-start .atlas-task-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
-.atlas30 .atlas-start .atlas-task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;justify-items:start;align-items:center;text-align:left;min-height:66px;gap:8px;padding:7px 9px;line-height:1.25;border:1px solid #242024;border-radius:4px;font-size:clamp(.85rem,1.6vw,1.05rem)}
-.atlas-task b,.atlas-task small{display:block;overflow-wrap:anywhere}
-.atlas-task small{margin-top:3px;font-size:.75rem;font-weight:600;line-height:1.35}
-.atlas-task__num{font-size:.64rem;letter-spacing:.03em;font-variant-numeric:tabular-nums;font-weight:850;opacity:.78}
-.atlas-task__arrow{font-size:1.18em}
-.atlas30 .atlas-start .atlas-task:not([aria-current=page]):hover{background:#ffeef5}
-.atlas-task-links{display:flex;flex-wrap:wrap;column-gap:clamp(9px,2vw,22px);align-items:center}
-.atlas-task-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.78rem;font-weight:750;text-underline-offset:.2em}
-.atlas-task-links a[aria-current=page]{color:#841445;text-decoration-thickness:2px}
-.atlas-task-links a:focus-visible,.atlas-task:focus-visible{outline:3px solid #a31967;outline-offset:2px}
-.atlas-trip-steps{list-style:none;counter-reset:atlas-step;display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin:1px 0 7px;padding:0;font-size:clamp(.72rem,2.8vw,.88rem);font-weight:800}
-.atlas-trip-steps li{display:inline-flex;align-items:center;gap:4px}
-.atlas-trip-steps li::before{counter-increment:atlas-step;content:counter(atlas-step);display:grid;place-items:center;border:1px solid #cda7bc;background:#fff5fa;border-radius:50%;width:1.25rem;height:1.25rem;font-size:.69rem}
-@media(max-width:650px){
- .atlas30 .atlas-start .atlas-task-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- .atlas30 .atlas-start .atlas-task{display:grid;min-height:44px;gap:5px;padding:5px 7px;font-size:.83rem}
- .atlas30 .atlas-start .atlas-task:first-child{grid-column:1/-1}
- .atlas-task:not(:first-child) small{display:none}
- .atlas-task small{font-size:.71rem;margin-top:1px}
- .atlas-task__num{font-size:.57rem}
- .atlas-task-links a{font-size:.71rem}
+
+/* Compact controls for the Atlas app entry. Does not restyle other Atlas pages. */
+body.atlas30:has(#atlas-task-style)>.atlas-shell .atlas-shell__crumb{display:none}
+html:has(#atlas-task-style){scroll-padding-top:66px;--atlas-shell-h:56px}
+body.atlas30:has(#atlas-task-style)>.atlas-shell .atlas-shell__row{min-height:48px}
+body.atlas30:has(#atlas-task-style)>.atlas-shell .atlas-shell__tabs a{min-height:44px}
+body.atlas30 .atlas-start .start-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;margin:0 0 5px;padding:6px 0!important;border-bottom:1px solid #c5d8d9}
+body.atlas30 .atlas-start .atlas-editorial-title{display:flex;gap:6px 9px;align-items:baseline;flex-wrap:wrap;padding:0;margin:0;min-width:0}
+body.atlas30 .atlas-start .atlas-editorial-kicker{order:1}
+body.atlas30 .atlas-start .atlas-editorial-kicker>span:first-child{display:none}
+body.atlas30 .atlas-start #start-title{flex:none;width:auto;min-width:0;font-size:clamp(22px,5.5vw,36px);line-height:1.12;text-wrap:initial}
+body.atlas30 .atlas-start #start-task-context{display:none}
+body.atlas30 .atlas-start .atlas-task-nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:3px;border:1px solid #c5d8d9;background:#edf5f3;border-radius:8px;min-width:0}
+body.atlas30 .atlas-start .atlas-task{display:flex;place-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 3px;line-height:1.18;font-size:clamp(.79rem,3.5vw,.96rem);border-radius:5px;white-space:normal}
+.atlas-task b{overflow-wrap:anywhere}
+.atlas-task :is(.atlas-task__num,.atlas-task__arrow,small){display:none}
+.atlas-task-more{grid-row:1;grid-column:2;position:relative;margin:0;padding:0;align-self:center;background:none;border:0}
+.atlas-task-more summary{display:flex;gap:5px;align-items:center;min-height:44px;padding:2px 7px;white-space:nowrap;font-size:.81rem;font-weight:800;cursor:pointer;list-style:none;color:#183d4a}
+.atlas-task-more summary::-webkit-details-marker{display:none}
+.atlas-task-more summary::after{content:"⌄";font-size:1.14em}
+.atlas-task-more[open] summary::after{transform:rotate(180deg)}
+.atlas-task-more .atlas-task-links{position:absolute;z-index:1100;inset-inline-end:0;top:100%;width:min(220px,90vw);display:grid;background:#fff;border:1px solid #c5d8d9;border-radius:7px;box-shadow:0 9px 20px #10263224;padding:4px}
+.atlas-task-links a{display:flex;align-items:center;min-height:44px;font-size:.86rem;font-weight:750;padding:3px 8px}
+.atlas-task-links a[aria-current=page]{background:#edf5f3}
+.atlas-task-links a:focus-visible,.atlas-task:focus-visible,.atlas-task-more summary:focus-visible{outline:3px solid #175e8b;outline-offset:2px}
+.atlas-trip-steps{list-style:none;display:flex;align-items:center;gap:5px;margin:0;padding:0;font-size:.78rem;font-weight:700;color:#34535c}
+.atlas-trip-steps li+li::before{content:"›";padding-inline-end:5px;color:#52736f}
+body.atlas30 #trip-view .map-route-controls{padding:4px 6px;margin:0}
+body.atlas30 #trip-view :is(.map-route-endpoints .map-endpoint,#map-swap){min-height:44px}
+body.atlas30 #trip-view .map-route-actions{margin:0;padding:0 6px;border-top:0;border-bottom:0;min-height:48px}
+body.atlas30 #trip-view .map-route-actions #map-search,body.atlas30 #trip-view #map-edit-conditions{min-height:44px}
+body.atlas30 #trip-view .map-route-actions>div{min-width:0}
+body.atlas30 #trip-view #map-conditions-summary{margin:0}
+body.atlas30 #trip-view .trip-map-wrap{margin-top:0}
+body.atlas30 .atlas-start #detail-view .detail-intro{padding-block:4px 8px}
+body.atlas30 .atlas-start #detail-view .detail-intro h2{font-size:clamp(21px,5vw,34px);line-height:1.14;margin-block:3px}
+body.atlas30 .atlas-start #detail-view .detail-intro p{margin-block:3px}
+@media(max-width:769px){
+ body.atlas30 .atlas-shell .atlas-shell__row{padding-inline:7px}
+ body.atlas30 .atlas-shell .atlas-shell__tabs a{padding-inline:5px;font-size:clamp(.69rem,3.25vw,.82rem)}
+ body.atlas30 .atlas-shell .atlas-shell__directory summary{padding-inline:4px}
+ .atlas-trip-steps{display:none}
+ body.atlas30 #trip-view .area-choices .detail-route-link{margin-inline-start:auto;font-size:.73rem;min-height:44px;display:inline-flex;align-items:center}
+ body.atlas30 #trip-view .map-route-actions>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+ body.atlas30 #trip-view #map-edit-conditions{padding-inline:6px}
+ body.atlas30 #trip-view #map-conditions-summary{font-size:.73rem}
+}
+@media(min-width:960px){
+ body.atlas30 .atlas-start .start-head{grid-template-columns:minmax(230px,1fr) minmax(380px,1.35fr) auto;gap:12px}
+ body.atlas30 .atlas-start .atlas-task-nav{grid-row:1;grid-column:2}
+ body.atlas30 .atlas-start .atlas-task-more{grid-column:3}
+ body.atlas30 #trip-view .main-map{height:clamp(305px,calc(100svh - 310px),680px)!important}
 }
 </style></head><body class="atlas30"><a class="skip" href="#main">本文へ移動</a><header class="atlas-shell" data-atlas-group="map" data-atlas-label="行って帰れる？" data-atlas-label-url=""><div class="atlas-shell__row">
 <a class="atlas-shell__brand" href="/oita-mobility/" aria-label="大分市の交通空白マップの入口">交通空白マップ</a>
@@ -183,15 +212,15 @@ render(true);
     <p class="atlas-editorial-context" id="start-task-context">行きの便も、用事を済ませた後の帰りの便も。</p>
   </div>
   <nav class="start-tabs atlas-task-nav" aria-label="やりたいことから選ぶ">
-    <a class="atlas-task" id="tab-trip" href="?view=trip" aria-current="page"><span class="atlas-task__num" aria-hidden="true">01</span><span><b>行きと帰りを調べる</b><small>出発地と行き先から、往復のバスを検索</small></span><span class="atlas-task__arrow" aria-hidden="true">›</span></a>
-    <a class="atlas-task" id="tab-map" href="?view=map"><span class="atlas-task__num" aria-hidden="true">02</span><span><b>バス停・便が少ない場所を探す</b><small>バス停の場所と、時間帯ごとの便数を確認</small></span><span class="atlas-task__arrow" aria-hidden="true">›</span></a>
+    <a class="atlas-task" id="tab-trip" href="?view=trip" aria-current="page"><span class="atlas-task__num" aria-hidden="true">01</span><span><b>往復を調べる</b><small>出発地と行き先から、往復のバスを検索</small></span><span class="atlas-task__arrow" aria-hidden="true">›</span></a>
+    <a class="atlas-task" id="tab-map" href="?view=map"><span class="atlas-task__num" aria-hidden="true">02</span><span><b>バス停・便数</b><small>バス停の場所と、時間帯ごとの便数を確認</small></span><span class="atlas-task__arrow" aria-hidden="true">›</span></a>
     <a class="atlas-task" href="policy.html?city=44201" data-city-link><span class="atlas-task__num" aria-hidden="true">03</span><span><b>改善案を比べる</b><small>増便・時刻変更などを、費用と効果で比較</small></span><span class="atlas-task__arrow" aria-hidden="true">›</span></a>
   </nav>
-  <nav class="atlas-task-links" aria-label="目的別の地図とデータ">
+  <details class="atlas-task-more"><summary>観光・データ</summary><nav class="atlas-task-links" aria-label="観光とデータ">
     <a id="tab-tour" href="?view=map&amp;points=tourism">観光地への行き方</a>
     <a href="data-catalog.html">人口・交通データ</a>
     <a href="ridership.html">乗降データを分析</a>
-  </nav>
+  </nav></details>
 </section>
 <section class="start-map" id="atlas-time-gaps" hidden aria-labelledby="start-map-title">
   <h2 class="visually-hidden" id="start-map-title">時間帯で変わる交通空白</h2>
@@ -209,11 +238,10 @@ render(true);
 </section>
 <section id="trip-view" aria-labelledby="trip-title">
 <h2 class="visually-hidden" id="trip-title">行きと帰りを調べる</h2>
-<ol class="atlas-trip-steps" aria-label="往復検索の手順"><li>出発地</li><li>行き先</li><li>往復を調べる</li></ol>
-<section class="area-entry" id="area-entry" aria-labelledby="area-title"><h3 class="visually-hidden" id="area-title">出発エリア</h3><div class="area-choices"><button id="area-current" class="primary" type="button" disabled>現在地</button><label for="area-city">出発エリア<select id="area-city" disabled><option>市町村を準備しています…</option></select></label><a href="/oita-mobility/?view=detail#city-form" class="detail-route-link" data-detail-entry>地域を詳しく分析 →</a></div><p id="area-status" role="status">大分県の地域情報を読み込んでいます…</p></section><section class="people-work" id="people-work" hidden><div class="map-column"><div class="map-heading" hidden><span id="selected-area-label">大分市</span><label class="check"><input id="show-resources" type="checkbox">送迎資源</label></div><div class="map-route-controls" aria-label="地図でルート検索">
+<section class="area-entry" id="area-entry" aria-labelledby="area-title"><h3 class="visually-hidden" id="area-title">出発エリア</h3><div class="area-choices"><button id="area-current" class="primary" type="button" disabled>現在地</button><label for="area-city">出発エリア<select id="area-city" disabled><option>市町村を準備しています…</option></select></label><a href="/oita-mobility/?view=detail#city-form" class="detail-route-link" data-detail-entry>地域を詳しく分析 →</a><ol class="atlas-trip-steps" aria-label="往復検索の手順"><li>出発地</li><li>行き先</li><li>往復を調べる</li></ol></div><p id="area-status" role="status">大分県の地域情報を読み込んでいます…</p></section><section class="people-work" id="people-work" hidden><div class="map-column"><div class="map-heading" hidden><span id="selected-area-label">大分市</span><label class="check"><input id="show-resources" type="checkbox">送迎資源</label></div><div class="map-route-controls" aria-label="地図でルート検索">
 <div class="map-route-endpoints"><button class="map-endpoint origin" id="map-pick-origin" type="button" aria-pressed="false"><small>出発地</small><b id="map-origin-label">出発地を選ぶ</b></button><button id="map-swap" class="quiet" type="button" aria-label="出発地と目的地を入れ替える" disabled>⇄</button><button class="map-endpoint destination" id="map-pick-destination" type="button" aria-pressed="false"><small>行き先</small><b id="map-destination-label">目的地を選ぶ</b></button></div>
 <p id="map-route-status" role="status">地図で出発地を選ぶ</p></div>
-<div class="trip-map-wrap"><button class="quiet" id="fit" type="button">県全体</button><div id="people-map" class="main-map" aria-label="大分県の目的地・ルート検索マップ"></div></div><div class="map-route-actions"><div><p id="map-conditions-summary"></p><button type="button" class="quiet" id="map-edit-conditions">日時を変える</button></div><button class="primary" type="button" id="map-search" disabled>往復を調べる</button><button class="quiet" type="button" id="map-cancel" hidden>中止</button><button class="quiet" type="button" id="map-pick-cancel" hidden>地点選択をやめる</button></div><p class="map-planning-note">通常検索：バス · <button type="button" class="quiet" id="regional-jump">グリスロ・ふれあい交通</button> <button type="button" class="quiet" id="jr-jump">JRの判定・対応状況</button></p><p id="map-note" class="map-note" role="status">施設の丸や地図の地点から出発地・目的地を選べます。ピンクは出発地、青は目的地。</p><div class="map-route-display"><div id="map-route-directions" class="map-route-directions" hidden><div role="group" aria-label="表示する経路"><button type="button" data-route-direction="both" aria-pressed="true">往復</button><button type="button" data-route-direction="outbound" aria-pressed="false">行き</button><button type="button" data-route-direction="inbound" aria-pressed="false">帰り</button></div><button type="button" class="quiet" id="map-route-fit">経路全体</button><button type="button" class="quiet" id="map-clear">経路を消す</button></div><p class="route-legend"><span class="legend-out">行き</span><span class="legend-back">帰り</span><span>バス：公開走行経路 ／ 徒歩：概略線</span></p><div id="map-route-result" hidden aria-live="polite"></div><p id="automatic-rail-result" class="note" role="status" hidden></p></div>
+<div class="map-route-actions"><div><p id="map-conditions-summary"></p><button type="button" class="quiet" id="map-edit-conditions">日時を変える</button></div><button class="primary" type="button" id="map-search" disabled>往復を調べる</button><button class="quiet" type="button" id="map-cancel" hidden>中止</button><button class="quiet" type="button" id="map-pick-cancel" hidden>地点選択をやめる</button></div><div class="trip-map-wrap"><button class="quiet" id="fit" type="button">県全体</button><div id="people-map" class="main-map" aria-label="大分県の目的地・ルート検索マップ"></div></div><p class="map-planning-note">通常検索：バス · <button type="button" class="quiet" id="regional-jump">グリスロ・ふれあい交通</button> <button type="button" class="quiet" id="jr-jump">JRの判定・対応状況</button></p><p id="map-note" class="map-note" role="status">施設の丸や地図の地点から出発地・目的地を選べます。ピンクは出発地、青は目的地。</p><div class="map-route-display"><div id="map-route-directions" class="map-route-directions" hidden><div role="group" aria-label="表示する経路"><button type="button" data-route-direction="both" aria-pressed="true">往復</button><button type="button" data-route-direction="outbound" aria-pressed="false">行き</button><button type="button" data-route-direction="inbound" aria-pressed="false">帰り</button></div><button type="button" class="quiet" id="map-route-fit">経路全体</button><button type="button" class="quiet" id="map-clear">経路を消す</button></div><p class="route-legend"><span class="legend-out">行き</span><span class="legend-back">帰り</span><span>バス：公開走行経路 ／ 徒歩：概略線</span></p><div id="map-route-result" hidden aria-live="polite"></div><p id="automatic-rail-result" class="note" role="status" hidden></p></div>
 <div class="map-data-strip"><div><b id="facility-count">—</b><span id="facility-scope">この地域の収録施設</span></div><div><b>18</b><span>市町村</span></div><div><b id="resource-count">—</b><span>送迎の公表事例</span></div><div><b id="feed-count">—</b><span>公開時刻表</span></div></div></div><div class="search-panel"><details id="trip-options"><summary>場所を入力・日時や条件を変更</summary><form id="journey-form"><div class="journey-places"><div class="number-label"><span>1</span>どこから、どこへ？</div><label>出発地<input id="origin" list="origin-list" placeholder="施設・バス停名、または地図から" autocomplete="off" required><datalist id="origin-list"></datalist></label><div class="button-row compact"><button type="button" class="quiet" id="current-location">現在地を使う</button><button type="button" class="quiet" id="pick-origin">地図から選ぶ</button></div><label>行きたい場所<input id="destination" list="destination-list" placeholder="店名・施設名・住所で絞り込み" aria-describedby="destination-count" autocomplete="off" required><datalist id="destination-list"></datalist></label><label class="check cross-city"><input type="checkbox" id="other-cities" checked>市外の目的地も探す</label><div class="purpose-chips" id="purpose-chips" aria-label="目的地の種類"><button type="button" data-purpose="all" aria-pressed="true">すべて</button><button type="button" data-purpose="shopping" aria-pressed="false">買物</button><button type="button" data-purpose="hospital" aria-pressed="false">病院</button><button type="button" data-purpose="school" aria-pressed="false">学校</button><button type="button" data-purpose="civic" aria-pressed="false">公共施設</button><button type="button" id="pick-destination">地図で目的地</button></div><div class="destination-picker"><label id="shop-filter" hidden>買物のお店の種類<select id="shop-kind"><option value="all">買物のお店すべて</option></select></label><p id="destination-count" role="status"></p><div id="destination-options"></div><div class="button-row"><button id="destination-more" class="quiet" type="button" hidden>次の12件を表示</button><button id="destination-reset" class="quiet" type="button" hidden>絞り込みを解除</button></div><p class="note">全店舗を網羅していません。候補にない場所は地図で指定できます。近い店でも、交通・営業時間の条件は別途確認が必要です。</p><div id="destination-selected" class="destination-selected" aria-live="polite" hidden></div></div></div><div class="journey-when" id="journey-when"><div class="number-label"><span>2</span>いつ、どのくらい？</div><div class="quick-times"><button type="button" id="now">今から</button><button type="button" id="tomorrow">明日</button></div><div class="form-grid"><label>日付<input type="date" id="date" data-today required></label><label>家を出られる時刻<input type="time" id="departure" value="09:00" required></label><label>用事を始めたい時刻<input type="time" id="activity-time" value="10:00" required></label><label>用事の時間（分）<input id="dwell" type="number" min="1" max="720" value="60" required></label><label class="span2">家に戻りたい時刻<input type="time" id="deadline" value="18:00" required></label></div><details class="advanced"><summary>徒歩・乗換と利用条件</summary><div class="form-grid"><label>歩く条件<select id="profile"><option value="standard">標準：時速4km</option><option value="slow">ゆっくり：時速2.5km</option><option value="wheelchair">車いす対応を確認</option></select></label><label>片道の乗換<select id="transfers"><option value="0">乗換なし</option><option value="1" selected>1回まで</option><option value="2">2回まで</option></select></label><label>1区間の徒歩上限（m）<input id="max-walk" type="number" min="0" max="2000" value="500" required></label><label>往復の徒歩合計上限（m）<input id="total-walk" type="number" min="0" max="12000" value="2000" required></label><label>片道の上限（分）<input id="leg-minutes" type="number" min="1" max="240" value="90" required></label><label>予約が必要な交通<select id="reservation"><option value="no">利用しない</option><option value="unknown">利用条件も確認</option></select></label></div><p class="note">徒歩は直線距離×1.3の概算。歩道・坂・信号は未確認です。普通の乗換には3分を見込みます。</p></details><details class="advanced"><summary>使う時刻表を確認する</summary><p class="note">出発地・目的地近くの事業者を自動選択。遠回りの乗換は追加してください。</p><div id="feeds" class="feed-list"></div></details></div><div class="journey-submit"><button class="primary search-submit" id="search-button" type="submit">行って帰れるか調べる <span>→</span></button><button class="quiet" id="cancel" type="button" hidden>計算を中止</button></div></form></details><p id="progress" role="status"></p><p class="scope-note">公開時刻表：2026年11月28日に配布中の16ファイルを照合し、13ファイルを更新。通常検索はバスのみ。JRの判定・市をまたぐ検証例は下にあります。運賃・運休・遅延・施設送迎は未統合。実際の運行と受付は出発前に確認してください。</p><details id="jr-check" class="advanced"><summary>JRを含めた往復を判定する</summary>
 <details id="jr-web-check" class="advanced"><summary>ファイルなしで判定する：公開ダイヤの確認事例</summary>
 <p>2026年11月28日（土）にJR＋大分きゃんバスで大分市美術館停留所へ。11:00〜11:05から用事を始める想定です。</p>
