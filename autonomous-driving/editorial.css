@@ -1,0 +1,73 @@
+/* MDL Field Notes typography and hierarchy. The existing navigation and media behavior are unchanged. */
+:root{
+ --bg:#0e1316; --panel:#162328; --ink:#f8f6ec; --muted:#c4cecd;
+ --line:#455253; --cyan:#a5ffdd; --gold:#ffd18a; --pink:#ffb8d9;
+ font-family:system-ui,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+}
+body{background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.65}
+.wrap{width:min(75rem,calc(100% - clamp(28px,7vw,88px)))}
+.nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .brand{font-size:.92rem;letter-spacing:.045em;font-weight:850}
+.world-link,.chapter-nav a,.cta,.case-play,.case .badge,.case .status{border-radius:0}
+.chapter-nav a{color:var(--muted)}
+.chapter-nav a[aria-current=location]{background:var(--cyan);color:#071210;border-color:var(--cyan)}
+.reading-lane{background:#263a3b;border-color:#506361}
+.hero{background:none;padding:clamp(28px,5vw,65px) 0 clamp(28px,4vw,55px)}
+.hero-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,4.2vw,64px);align-items:center}
+.eyebrow{font-family:ui-monospace,"Cascadia Code",monospace;font-weight:850;font-size:clamp(.74rem,1.1vw,.95rem);letter-spacing:.058em;color:var(--cyan);margin:0 0 .62rem}
+.hero h1{font-size:clamp(3rem,5.55vw,4.85rem);line-height:1.035;letter-spacing:-.068em;font-weight:950;margin:.08em 0 .19em}
+.hero h1 span{color:var(--cyan)}
+.lead{font-size:clamp(1rem,1.7vw,1.22rem);color:var(--ink);margin:.8rem 0 1rem}
+.cta,.cta:visited{background:var(--cyan);color:#071210;font-weight:880;padding:.56rem .83rem}
+.cta:hover,.case-play:hover{background:#d5ffef;color:#071210}
+.road-quick{margin:0;gap:12px}
+.road-quick a,.road-quick a:nth-child(2){background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:0;padding:0 0 .72rem}
+.road-quick a>:not(img){margin-inline:.8rem}
+.road-quick a:hover,.road-quick a:focus-visible{border-color:var(--cyan)}
+.road-quick .road-photo{height:clamp(115px,19vw,255px);margin-bottom:.85rem;object-fit:cover}
+.road-quick .road-id,.road-quick a:nth-child(2) .road-id{color:var(--cyan);font-size:clamp(1.45rem,3vw,2.2rem)}
+.road-quick b{font-size:clamp(1.55rem,3.2vw,2.85rem);line-height:1.14;font-weight:930;letter-spacing:-.06em}
+.road-quick .road-detail{color:var(--muted);font-size:.86rem}
+.road-quick p{font-size:1rem;color:var(--muted);margin:0}
+.road-quick p strong,.road-key,.chapter-meter strong{color:var(--cyan)}
+main section{padding-block:clamp(35px,4.9vw,68px)}
+h2,.chapter-copy h2{color:var(--ink);font-size:clamp(2.12rem,4.2vw,3.57rem);font-weight:930;letter-spacing:-.05em;line-height:1.13}
+.intro,.chapter-copy p{color:var(--muted);font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.65}
+.chapter-copy .road-key{font-size:1em}
+.chapter-meter strong{font-size:clamp(2.3rem,4vw,3.75rem);line-height:1}
+.chapter-meter span{font-size:.93rem;color:var(--muted)}
+.chapter-frame,.editorial-drive .drive-demo,.panel,.case,.case-more,.note,.case-media-view,.chapter-visual,.case-scenario-photo,.field-photo{border:1px solid var(--line);border-radius:0}
+.chapter-frame,.editorial-drive .drive-demo{background:var(--panel);padding:clamp(14px,2vw,24px)}
+.editorial-drive-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;gap:clamp(16px,4vw,58px)}
+.editorial-drive .intro{max-width:26rem}
+.level-guide{gap:3px}
+.level-at-a-glance{border-radius:0;background:var(--panel);border-color:var(--line);min-height:54px}
+.level-at-a-glance b{font-size:clamp(1rem,1.55vw,1.24rem);line-height:1.32;color:var(--ink)}
+.level-at-a-glance strong{font-size:clamp(1.65rem,3.4vw,2.8rem);color:var(--cyan)}
+.level-at-a-glance:hover,.level-at-a-glance:focus-visible{border-color:var(--cyan)}
+.chapter-examples>h3{font-size:clamp(1.42rem,2.2vw,2rem);font-weight:900;letter-spacing:-.025em}
+.case{padding:clamp(14px,1.6vw,22px);background:var(--panel)}
+.case h3{font-size:clamp(1.33rem,1.9vw,1.86rem);font-weight:900;line-height:1.24;letter-spacing:-.028em}
+.case p{font-size:1rem;line-height:1.62}
+.case .caution{color:var(--muted);font-size:.92rem}
+.case .refs,.case .place{font-size:.86rem}
+.case .status{background:#253738;color:var(--ink)}
+.case-play{border-color:var(--cyan);color:#071210;background:var(--cyan);font-weight:900}
+.case-media figcaption a{color:var(--cyan)}
+@media(max-width:740px){
+ .wrap{width:calc(100% - 32px)}
+ .hero-grid,.editorial-drive-grid{grid-template-columns:1fr;gap:18px}
+ .hero h1{font-size:clamp(2.48rem,10.8vw,4rem);line-height:1.055;letter-spacing:-.066em}
+ .lead{margin:.52rem 0 .72rem}
+ .road-quick{gap:8px}
+ .road-quick .road-photo{height:clamp(83px,26vw,175px);margin-bottom:.55rem}
+ .road-quick a>:not(img){margin-inline:.55rem}
+ .road-quick b{font-size:clamp(1.35rem,6.6vw,2.35rem)}
+ .road-quick .road-detail{font-size:.82rem}
+ .road-quick p{font-size:.95rem}
+ h2,.chapter-copy h2{font-size:clamp(1.95rem,8vw,3rem);line-height:1.17}
+ .chapter-copy .road-key{font-size:1.08em}
+ .level-at-a-glance{min-height:50px}
+ .case h3{font-size:1.27rem}
+}
+.hero h1 span{font-size:.91em;display:inline-block}
