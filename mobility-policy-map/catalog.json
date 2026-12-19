@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T22:43:02.125Z",
+  "checkedAt": "2026-12-19T19:03:48.954Z",
   "groups": [
     {
       "id": "cao",
@@ -128,6 +128,38 @@
       "lane": "道路・通信",
       "role": "歩行者の移動を支える段差・幅員などのデータ整備",
       "url": "https://www.mlit.go.jp/sogoseisaku/soukou/sogoseisaku_soukou_fr_000064.html"
+    },
+    {
+      "id": "logistics-policy",
+      "agency": "国土交通省",
+      "name": "物流政策",
+      "lane": "地域実装",
+      "role": "荷物を届け続けるための制度・運用",
+      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001056.html"
+    },
+    {
+      "id": "rail-policy",
+      "agency": "国土交通省",
+      "name": "鉄道政策",
+      "lane": "地域実装",
+      "role": "鉄道ネットワークの計画・検討",
+      "url": "https://www.mlit.go.jp/policy/shingikai/s304_hokurikushinkansen01.html"
+    },
+    {
+      "id": "local-transport",
+      "agency": "国土交通省",
+      "name": "地域公共交通・交通空白",
+      "lane": "地域実装",
+      "role": "住民の足を地域の輸送資源で支える",
+      "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000554.html"
+    },
+    {
+      "id": "cabinet-policy",
+      "agency": "内閣府",
+      "name": "経済財政諮問会議・骨太方針",
+      "lane": "司令塔・計画",
+      "role": "国の重点政策、制度整備と予算編成の方向",
+      "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/cabinet/honebuto/2026/decision0721.html"
     }
   ],
   "meetings": [
@@ -179,6 +211,13 @@
           "note": "技術動向や各局の施策を継続確認。第5回本部は2027年夏頃を想定。",
           "url": "https://www.mlit.go.jp/jidosha/content/002051050.pdf",
           "flag": "資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "本部長指示｜安全制度・優良L2++・道路支援",
+          "note": "事故調査制度の検討、次期通常国会を見据えた準備、優良L2++の具体化。法成立や認定開始ではない。",
+          "url": "https://www.mlit.go.jp/page/kanbo01_hy_011301.html",
+          "flag": "本部長指示"
         }
       ],
       "labels": [
@@ -276,9 +315,9 @@
     },
     {
       "id": "maritime-safety",
-      "date": "2026-12-14",
+      "date": "2026-12-18",
       "title": "第112回 IMO海上安全委員会｜自動運航船の遠隔操船者",
-      "note": "国交省が12月10日に開催予定を公表。12月14〜18日の会合で、陸上から監視・操船する遠隔操船者の訓練と資格証明を審議予定。2026年5月に自動運航船の国際基準を策定済みだが、今回の資格要件は未決定。",
+      "note": "12月14〜18日の会合が閉会。任意の自動運航船コードを実運用で検証するための経験蓄積・報告の枠組みを整理。遠隔操船者の新たな拘束力ある資格要件は確認されていない。",
       "url": "https://www.mlit.go.jp/report/press/kaiji06_hh_000411.html",
       "docs": [
         {
@@ -287,6 +326,13 @@
           "note": "自動運航船の遠隔操船者に関する審議予定を掲載。会合結果は後日公表予定。",
           "url": "https://www.mlit.go.jp/report/press/content/002049763.pdf",
           "flag": "開催案内"
+        },
+        {
+          "author": "国際海事機関（IMO）",
+          "title": "MSC 112 閉会報告",
+          "note": "任意コードを検証する段階。新たな拘束力のある資格認定ではない。",
+          "url": "https://www.imo.org/en/mediacentre/secretarygeneral/pages/maritime%20safety%20committee%20(msc%20112)%20-%20closing%20remarks.aspx",
+          "flag": "閉会報告"
         }
       ],
       "labels": [
@@ -295,10 +341,10 @@
         "遠隔操船",
         "国際基準"
       ],
-      "state": "開催案内・結果未確認",
+      "state": "閉会・結果公表",
       "takeaway": {
-        "label": "審議・結果未確認",
-        "text": "IMOで自動運航船の遠隔操船者を審議する日程を公表。新たな資格要件の決定は確認できない。"
+        "label": "閉会報告",
+        "text": "12月14〜18日の会合が閉会。任意の自動運航船コードを実運用で検証するための経験蓄積・報告の枠組みを整理。遠隔操船者の新たな拘束力ある資格要件は確認されていない。"
       }
     },
     {
@@ -919,6 +965,186 @@
         "label": "最終版公表",
         "text": "5月の作業部会で扱った案を経て、モビリティ・ロードマップ2026の最終版を公表。"
       }
+    },
+    {
+      "id": "logistics-policy",
+      "date": "2026-12-18",
+      "title": "宅配便の受取方法を選べるよう標準約款を改正",
+      "note": "置き配・宅配ボックス等を引渡し方法として整理。対面が原則で、別の方法は受取人が選ぶ。ガイドラインを公表し、改正標準約款は2027年4月1日施行。",
+      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001056.html",
+      "state": "告示・ガイドライン公表",
+      "takeaway": {
+        "label": "公表",
+        "text": "置き配・宅配ボックス等を引渡し方法として整理。対面が原則で、別の方法は受取人が選ぶ。ガイドラインを公表し、改正標準約款は2027年4月1日施行。"
+      },
+      "labels": [
+        "物流",
+        "宅配",
+        "再配達"
+      ],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "標準宅配便運送約款の一部を改正する告示",
+          "note": "附則に2027年4月1日施行を明記。",
+          "url": "https://www.mlit.go.jp/report/press/content/002051111.pdf",
+          "flag": "告示"
+        },
+        {
+          "author": "国土交通省",
+          "title": "多様な受取方法のガイドライン",
+          "note": "受取人の選択、受渡し、トラブル時の考え方。",
+          "url": "https://www.mlit.go.jp/seisakutokatsu/freight/re_delivery_reduce.html#section-3",
+          "flag": "ガイドライン"
+        }
+      ]
+    },
+    {
+      "id": "rail-policy",
+      "date": "2026-12-18",
+      "title": "北陸新幹線 整備に関する第3回小委員会",
+      "note": "小浜・京都ルートについて、着工5条件を踏まえた検討の会議資料を公表。着工決定や事業認可とは別。",
+      "url": "https://www.mlit.go.jp/policy/shingikai/s304_hokurikushinkansen01.html",
+      "state": "審議・資料公開",
+      "takeaway": {
+        "label": "審議",
+        "text": "小浜・京都ルートについて、着工5条件を踏まえた検討の会議資料を公表。着工決定や事業認可とは別。"
+      },
+      "labels": [
+        "鉄道",
+        "北陸新幹線",
+        "着工条件"
+      ],
+      "docs": []
+    },
+    {
+      "id": "local-transport",
+      "date": "2026-10-16",
+      "title": "改正地域交通法が施行、相模原の計画を初認定",
+      "note": "スクールバス車両の空き時間を使う有償の公共ライドシェア計画を、改正法で全国初認定。計画認定は運行開始や効果の確認ではない。",
+      "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000554.html",
+      "state": "法施行・計画認定",
+      "takeaway": {
+        "label": "施行・認定",
+        "text": "スクールバス車両の空き時間を使う有償の公共ライドシェア計画を、改正法で全国初認定。計画認定は運行開始や効果の確認ではない。"
+      },
+      "labels": [
+        "交通空白",
+        "公共ライドシェア",
+        "地域交通法"
+      ],
+      "docs": []
+    },
+    {
+      "id": "cabinet-policy",
+      "date": "2026-07-21",
+      "title": "骨太方針2026を閣議決定",
+      "note": "自動運転の早期実現に向けた環境整備など、政府全体の方向を示す。個別サービスの運行許可や配分を決めたものではない。",
+      "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/cabinet/honebuto/2026/decision0721.html",
+      "state": "閣議決定",
+      "takeaway": {
+        "label": "方針決定",
+        "text": "自動運転の早期実現に向けた環境整備など、政府全体の方向を示す。個別サービスの運行許可や配分を決めたものではない。"
+      },
+      "labels": [
+        "骨太方針",
+        "自動運転",
+        "地域交通"
+      ],
+      "docs": []
+    },
+    {
+      "id": "local-transport",
+      "date": "2026-06-10",
+      "title": "「交通空白」解消に向けた取組方針2026",
+      "note": "地域交通の担い手・車両・データを組み合わせ、持続可能な運行へ進める方針。本部決定であり、地域ごとの事業採択とは別。",
+      "url": "https://www.mlit.go.jp/page/kanbo01_hy_010925.html",
+      "state": "方針公表",
+      "takeaway": {
+        "label": "方針",
+        "text": "地域交通の担い手・車両・データを組み合わせ、持続可能な運行へ進める方針。本部決定であり、地域ごとの事業採択とは別。"
+      },
+      "labels": [
+        "交通空白",
+        "地域交通",
+        "COMmmmONS"
+      ],
+      "docs": []
+    },
+    {
+      "id": "local-transport",
+      "date": "2026-01-16",
+      "title": "第3次交通政策基本計画（2025〜30年度）",
+      "note": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。",
+      "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_fr_000106.html",
+      "state": "閣議決定",
+      "takeaway": {
+        "label": "方針決定",
+        "text": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。"
+      },
+      "labels": [
+        "交通政策基本計画",
+        "地域交通"
+      ],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "第3次交通政策基本計画（2025〜30年度）",
+          "note": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_fr_000106.html",
+          "flag": "方針決定"
+        }
+      ]
+    },
+    {
+      "id": "logistics-policy",
+      "date": "2026-03-31",
+      "title": "総合物流施策大綱2026–2030",
+      "note": "持続可能な物流の確保に向け、2026～2030年度の施策の柱を閣議決定。取組ごとの実施や実績は別。",
+      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_000998.html",
+      "state": "閣議決定",
+      "takeaway": {
+        "label": "方針決定",
+        "text": "持続可能な物流の確保に向け、2026～2030年度の施策の柱を閣議決定。取組ごとの実施や実績は別。"
+      },
+      "labels": [
+        "物流",
+        "大綱"
+      ],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "総合物流施策大綱2026–2030",
+          "note": "持続可能な物流の確保に向け、2026～2030年度の施策の柱を閣議決定。取組ごとの実施や実績は別。",
+          "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_000998.html",
+          "flag": "方針決定"
+        }
+      ]
+    },
+    {
+      "id": "logistics-policy",
+      "date": "2026-12-22",
+      "title": "標準仕様パレットの推進分科会（第2回）",
+      "note": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。",
+      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001054.html",
+      "state": "開催予定",
+      "takeaway": {
+        "label": "予定",
+        "text": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。"
+      },
+      "labels": [
+        "物流",
+        "標準化"
+      ],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "標準仕様パレットの推進分科会（第2回）",
+          "note": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。",
+          "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001054.html",
+          "flag": "予定"
+        }
+      ]
     }
   ],
   "photos": [
