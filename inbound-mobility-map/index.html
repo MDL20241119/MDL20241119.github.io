@@ -90,7 +90,7 @@ function mapSvg(entry,id){
  const border=bycode.get(entry.code);if(!border)return '';
  const all=points(border.d);const main=border.d.split('M').slice(1).map(points).sort((a,b)=>b.length-a.length)[0]||all;
  const fixes=entry.rows.map((r,index)=>({r,index,pt:r.kind==='other'?null:center(r)})).filter(o=>o.pt);
- const source=entry.code===44?[...all,...Object.values(mapLabels)]:[...main,...fixes.map(p=>p.pt)];
+ const source=entry.code===44?[...all,...Object.values(mapLabels).flatMap(([x,y])=>[[x-10,y-3.3],[x+10,y+3.3]])]:[...main,...fixes.map(p=>p.pt)];
  const X=source.map(x=>x[0]),Y=source.map(x=>x[1]);const xm=Math.min(...X),xx=Math.max(...X),ym=Math.min(...Y),yy=Math.max(...Y);
  const long=Math.max(xx-xm,yy-ym,25), inset=long*.11;
  const view=[xm-inset,ym-inset,xx-xm+2*inset,yy-ym+2*inset].map(n=>n.toFixed(2)).join(' ');
