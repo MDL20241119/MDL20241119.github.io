@@ -9,8 +9,6 @@
 .atoc .atoc-mast p{font-size:clamp(.83rem,2vw,1rem);line-height:1.45;margin:0;color:var(--at-muted)}
 .atoc .atoc-plain{color:var(--at-ink);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px;font-weight:750;font-size:.82rem}
 .atoc .atoc-group{margin:0!important;padding:0!important;border:0!important;background:none!important;scroll-margin-top:100px}
-.atoc .atoc-board{display:grid;gap:clamp(12px,2.6vw,26px);grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:start}
-.atoc .atoc-board:has(>.atoc-group:only-child){grid-template-columns:minmax(0,1fr)}
 .atoc .atoc-section{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:2px solid var(--at-ink);padding:0 0 7px;margin:0!important;background:none}
 .atoc .atoc-section h2{font-weight:900;line-height:1.13;letter-spacing:-.055em;font-size:clamp(1.08rem,2.4vw,1.45rem);margin:0!important;padding:0!important;border:0;color:var(--at-ink)}
 .atoc .atoc-section small{color:var(--at-muted);font-size:.68rem;font-weight:800;letter-spacing:.065em}
@@ -25,19 +23,27 @@
 .atoc .atoc-n{color:var(--at-blue);padding:3px 0 3px 5px;border-left:3px solid var(--at-blue)}
 .atoc li:nth-child(odd) .atoc-n{color:var(--at-pink);border-color:var(--at-pink)}
 .atoc .atoc-arrow{font-size:1.05rem;font-weight:850;color:var(--at-blue);white-space:nowrap}
-.atoc .atoc-quick .atoc-row{grid-template-columns:minmax(0,1fr) auto;padding-inline:9px}
-.atoc .atoc-quick .atoc-row.is-data{background:#e5f4fa;border-bottom-color:#a1c5d3;box-shadow:inset 3px 0 0 var(--at-blue)}
-.atoc .atoc-quick .atoc-row.is-data:hover{background:#d5ebf2}
-.atoc .atoc-jumps{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 20px}
-.atoc .atoc-jumps a{font-size:.8rem;font-weight:850;text-decoration:none;padding:7px 10px;min-height:44px;border:1px solid var(--at-line);color:var(--at-ink);display:inline-flex;align-items:center;white-space:nowrap;background:#fff}
+.atoc .atoc-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.26fr);gap:7px;margin:0 0 clamp(15px,2.2vw,26px)}
+.atoc .atoc-jumps a{font-size:clamp(.78rem,1.2vw,.9rem);font-weight:850;text-decoration:none;padding:8px 6px;min-height:44px;border:1px solid var(--at-line);color:var(--at-ink);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.28;background:#fff;border-radius:8px}
 .atoc .atoc-jumps a.atoc-data-jump{background:#e5f4fa;border-color:#a1c5d3;color:#124b69}
-.atoc .atoc-jumps a:hover{border-color:var(--at-blue);text-decoration:underline}
-.atoc .atoc-groups{display:grid;gap:clamp(18px,4vw,35px);grid-template-columns:repeat(2,minmax(0,1fr))}
-.atoc .atoc-groups :is(#references,#tourism){grid-column:1/-1}
-.atoc .atoc-groups :is(#references,#tourism) .atoc-list{display:grid;gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.atoc .atoc-group details{margin:6px 0 0!important;padding:0!important;border:0!important;background:none!important}
+.atoc .atoc-jumps a:hover{border-color:var(--at-blue);text-decoration:underline;text-underline-offset:3px}
+.atoc .atoc-groups{display:grid;gap:clamp(12px,2vw,22px);grid-template-columns:minmax(0,1fr);align-items:start}
+.atoc .atoc-groups>.atoc-group{position:relative;min-width:0;background:#fff!important;border:1px solid var(--at-line)!important;border-top:3px solid var(--at-accent,var(--at-blue))!important;box-shadow:0 2px 8px #1026320a;border-radius:12px!important;padding:clamp(12px,1.9vw,20px)!important;scroll-margin-top:10px}
+.atoc #area{--at-accent:#326956}.atoc #tourism{--at-accent:#a82268}.atoc #references{--at-accent:#4c6692}
+.atoc .atoc-section{border-bottom:1px solid var(--at-line);padding-bottom:9px}
+.atoc .atoc-section small{white-space:nowrap;color:var(--at-accent,var(--at-blue))}
+.atoc .atoc-list{display:block}
+.atoc .atoc-list a.is-data{background:#edf7fa}
+.atoc .atoc-list li:last-child a{border-bottom-color:transparent}
+.atoc .atoc-group details{border-top:1px solid var(--at-line)!important}
+.atoc .atoc-group summary{text-wrap:pretty}
+.atoc .atoc-name,.atoc .atoc-copy{line-break:strict;overflow-wrap:break-word}
+@media(min-width:720px){.atoc .atoc-groups{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+@media(max-width:719px){.atoc .atoc-jumps{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.atoc .atoc-data-jump{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html:has(.atoc){scroll-behavior:auto}}
+.atoc .atoc-group details{margin:6px 0 0!important;padding:0!important;border:0!important;border-top:1px solid var(--at-line)!important;background:none!important}
 .atoc .atoc-group summary{font-weight:800;font-size:.83rem;cursor:pointer;min-height:44px;padding:12px 4px;color:#234551}
-@media(max-width:680px){.atoc{width:calc(100% - 24px);padding-bottom:23px}.atoc .atoc-board,.atoc .atoc-groups,.atoc .atoc-groups :is(#references,#tourism) .atoc-list{grid-template-columns:minmax(0,1fr)}.atoc .atoc-mast{padding-top:9px;gap:6px}.atoc .atoc-mast h1{font-size:clamp(1.85rem,7.8vw,2.55rem)}.atoc .atoc-plain{font-size:.73rem}.atoc a.atoc-row{min-height:48px}.atoc .atoc-jumps{margin-bottom:14px}}
+@media(max-width:680px){.atoc{width:calc(100% - 24px);padding-bottom:23px}.atoc .atoc-mast{padding-top:9px;gap:6px}.atoc .atoc-mast h1{font-size:clamp(1.85rem,7.8vw,2.55rem)}.atoc .atoc-plain{font-size:.73rem}.atoc a.atoc-row{min-height:48px}.atoc .atoc-jumps{margin-bottom:14px}}
 @media(max-width:350px){.atoc .atoc-mast{grid-template-columns:minmax(0,1fr)}.atoc .atoc-mast .atoc-plain{margin:-4px 0 -6px}}
 </style><style>.atoc-site-crumb [data-atlas-parent],.atoc-site-crumb [data-atlas-separator]{display:none!important}</style>
 <script>document.addEventListener('DOMContentLoaded',()=>{(() => {
@@ -65,7 +71,7 @@
   window.addEventListener('hashchange',tidyIndex);
   window.addEventListener('popstate',tidyIndex);
 })();},{once:true});</script></head>
-<body>
+<body class="atlas-tools-page">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="atlas-shell" data-atlas-group="data" data-atlas-label="全機能の目次" data-atlas-label-url=""><div class="atlas-shell__row">
 <a class="atlas-shell__brand" href="/oita-mobility/" aria-label="大分市の交通空白マップの入口">交通空白マップ</a>
@@ -73,7 +79,7 @@
 <details class="atlas-shell__directory"><summary>全体<span class="atlas-shell__arrow" aria-hidden="true">⌄</span></summary>
 <div class="atlas-shell__panel" aria-label="アトラス全体の構成"><noscript><a href="/oita-mobility/tools.html">全体の目次・資料</a></noscript></div></details>
 </div><nav class="atlas-shell__crumb atoc-site-crumb" aria-label="現在地"><a href="/oita-mobility/">大分市</a><span aria-hidden="true">›</span><a href="/oita-mobility/overview.html" data-atlas-parent>改善を考える</a><span aria-hidden="true" data-atlas-separator>›</span><b aria-current="location" data-atlas-current>全機能の目次</b></nav></header>
-<main id="main" class="atoc" data-atlas-index="directory-v1"><div class="atoc-mast"><div><span class="atoc-label">大分モビリティ・アトラス</span><h1>全機能の目次</h1><p>経路検索から、地域分析、データの出典まで。</p></div><a class="atoc-plain" href="./">最初の画面へ ↗</a></div>
+<main id="main" class="atoc" data-atlas-index="directory-v2-responsive"><div class="atoc-mast"><div><span class="atoc-label">大分モビリティ・アトラス</span><h1>全機能の目次</h1><p>経路検索から、地域分析、データの出典まで。</p></div><a class="atoc-plain" href="./">最初の画面へ ↗</a></div>
 <nav class="atoc-jumps" aria-label="目次の項目へ移動"><a href="#trip">経路・地図</a><a href="#area">分析・改善</a><a href="#tourism">観光・訪日客</a><a href="#references">データ・資料</a><a class="atoc-data-jump" href="data-catalog.html?layers=bus-stops%2Chospitals%2Cboundaries#data-map">データ地図を開く ↗</a></nav>
 <div class="atoc-groups"><section class="atoc-group" id="trip" aria-labelledby="trip-heading"><div class="atoc-section"><h2 id="trip-heading">経路・地図</h2><small>TRIP</small></div><ol class="atoc-list"><li><a class="atoc-row" href="./?view=trip"><span class="atoc-n" aria-hidden="true">01</span><span><strong class="atoc-name">行って帰れる？</strong><span class="atoc-copy">病院やお店への往復。市町村をまたぐ検索にも。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
 <li><a class="atoc-row" href="./?view=map"><span class="atoc-n" aria-hidden="true">02</span><span><strong class="atoc-name">時間帯別に乗れる場所</strong><span class="atoc-copy">場所や時間を変えて、乗れる便があるかを見る。</span></span><span class="atoc-arrow" aria-hidden="true">→</span></a></li>
