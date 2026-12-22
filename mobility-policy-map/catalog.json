@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T22:12:15.063Z",
+  "checkedAt": "2026-12-22T22:06:29.172Z",
   "groups": [
     {
       "id": "cao-committee",
@@ -168,6 +168,22 @@
       "lane": "司令塔・計画",
       "role": "国の重点政策、制度整備と予算編成の方向",
       "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/cabinet/honebuto/2026/decision0721.html"
+    },
+    {
+      "id": "energy-security",
+      "agency": "国土交通省",
+      "name": "エネルギー・経済安全保障小委員会",
+      "lane": "地域実装",
+      "role": "地域交通・インフラのエネルギー自律性と災害時の機能維持を検討",
+      "url": "https://www.mlit.go.jp/policy/shingikai/s404_anzenhosho.html"
+    },
+    {
+      "id": "ppp-sounding",
+      "agency": "国土交通省",
+      "name": "PPP/PFI 官民対話",
+      "lane": "地域実装",
+      "role": "駅・港・公共施設等の官民連携に向け、事業の可能性を民間と検討",
+      "url": "https://www.mlit.go.jp/sogoseisaku/kanminrenkei/sosei_kanminrenkei_rd1_000266.html"
     }
   ],
   "meetings": [
@@ -187,6 +203,103 @@
       "takeaway": {
         "label": "開催予定",
         "text": "集中対策期間後の考え方を議論する段階。新制度・予算の決定ではなく、会議資料の公開を待つ。"
+      }
+    },
+    {
+      "id": "logistics-policy",
+      "date": "2026-12-22",
+      "title": "標準仕様パレットの推進分科会（第2回）",
+      "note": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。",
+      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001054.html",
+      "state": "開催予定",
+      "takeaway": {
+        "label": "予定",
+        "text": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。"
+      },
+      "labels": [
+        "物流",
+        "標準化"
+      ],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "標準仕様パレットの推進分科会（第2回）",
+          "note": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。",
+          "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001054.html",
+          "flag": "予定"
+        }
+      ]
+    },
+    {
+      "id": "ppp-sounding",
+      "date": "2026-12-22",
+      "title": "全国23案件の官民対話｜2027年1月28日開催",
+      "state": "募集開始",
+      "note": "民間事業者・金融機関の参加受付は12月22日14時から1月18日17時まで。オンラインで1月28日に開催。駅周辺、港、道の駅、交流施設等を含む23案件が対象。",
+      "url": "https://www.mlit.go.jp/report/press/sogo21_hh_000317.html",
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "23案件の個別資料・検討段階",
+          "note": "相模原・村上の駅周辺、亀山の駅と水辺、大津港、田尻町の交流拠点など。案件ごとに発案・事業化・事業者選定の検討段階が異なる。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/kanminrenkei/sosei_kanminrenkei_rd1_000266.html",
+          "flag": "募集"
+        }
+      ],
+      "labels": [
+        "PPP/PFI",
+        "交通結節点",
+        "地域拠点"
+      ],
+      "takeaway": {
+        "label": "参加募集",
+        "text": "事業のアイデア・関心を把握する官民対話で、事業者決定や補助金採択ではない。"
+      }
+    },
+    {
+      "id": "walking-data",
+      "date": "2026-12-21",
+      "title": "歩行空間の移動支援データWG",
+      "state": "配布資料公開",
+      "note": "12月21日開催。自治体によるデータ整備と民間によるサービス開発をつなぐ今後の方向性を議論。神戸高専での段差・傾斜・幅員の現地調査など、既存の取組を報告した。資料の公表は制度決定ではない。",
+      "url": "https://www.mlit.go.jp/report/press/sogo23_hh_000198.html",
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "資料1-1｜神戸高専での現地授業",
+          "note": "段差、傾斜、幅員の現地調査を教育機関と連携して実施。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051475.pdf",
+          "flag": "配布資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料1-2｜歩行空間DXアイデアソン",
+          "note": "歩行空間データを活用したサービス案を検討。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051476.pdf",
+          "flag": "配布資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料1-3｜その他の取組状況",
+          "note": "歩行空間データの整備と利活用に関する関連施策の進捗資料。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051477.pdf",
+          "flag": "配布資料"
+        },
+        {
+          "author": "国土交通省",
+          "title": "資料2｜移動支援サービスの今後の展望",
+          "note": "仕様・ガイドラインの整備状況と、自治体のデータ整備を民間サービスにつなぐ課題を整理。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051478.pdf",
+          "flag": "配布資料"
+        }
+      ],
+      "labels": [
+        "バリアフリー",
+        "オープンデータ"
+      ],
+      "takeaway": {
+        "label": "議論・資料公開",
+        "text": "段差・傾斜・幅員などを整備し、利用者に合った経路案内につなげる。自治体での更新体制と民間での利活用が論点。"
       }
     },
     {
@@ -223,6 +336,91 @@
         "label": "施行目標",
         "text": "優良L2++の制度施行目標は2027年10月。遠隔監視・タクシー制度・駅前広場の使い方は年明け以降の検討。"
       }
+    },
+    {
+      "id": "maritime-safety",
+      "date": "2026-12-18",
+      "title": "第112回 IMO海上安全委員会｜自動運航船の遠隔操船者",
+      "note": "12月14〜18日の会合が閉会。任意の自動運航船コードを実運用で検証するための経験蓄積・報告の枠組みを整理。遠隔操船者の新たな拘束力ある資格要件は確認されていない。",
+      "url": "https://www.mlit.go.jp/report/press/kaiji06_hh_000411.html",
+      "docs": [
+        {
+          "author": "国土交通省 海事局",
+          "title": "第112回 海上安全委員会の開催概要",
+          "note": "自動運航船の遠隔操船者に関する審議予定を掲載。会合結果は後日公表予定。",
+          "url": "https://www.mlit.go.jp/report/press/content/002049763.pdf",
+          "flag": "開催案内"
+        },
+        {
+          "author": "国際海事機関（IMO）",
+          "title": "MSC 112 閉会報告",
+          "note": "任意コードを検証する段階。新たな拘束力のある資格認定ではない。",
+          "url": "https://www.imo.org/en/mediacentre/secretarygeneral/pages/maritime%20safety%20committee%20(msc%20112)%20-%20closing%20remarks.aspx",
+          "flag": "閉会報告"
+        }
+      ],
+      "labels": [
+        "自動運航船",
+        "海のモビリティ",
+        "遠隔操船",
+        "国際基準"
+      ],
+      "state": "閉会・結果公表",
+      "takeaway": {
+        "label": "閉会報告",
+        "text": "12月14〜18日の会合が閉会。任意の自動運航船コードを実運用で検証するための経験蓄積・報告の枠組みを整理。遠隔操船者の新たな拘束力ある資格要件は確認されていない。"
+      }
+    },
+    {
+      "id": "logistics-policy",
+      "date": "2026-12-18",
+      "title": "宅配便の受取方法を選べるよう標準約款を改正",
+      "note": "置き配・宅配ボックス等を引渡し方法として整理。対面が原則で、別の方法は受取人が選ぶ。ガイドラインを公表し、改正標準約款は2027年4月1日施行。",
+      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001056.html",
+      "state": "告示・ガイドライン公表",
+      "takeaway": {
+        "label": "公表",
+        "text": "置き配・宅配ボックス等を引渡し方法として整理。対面が原則で、別の方法は受取人が選ぶ。ガイドラインを公表し、改正標準約款は2027年4月1日施行。"
+      },
+      "labels": [
+        "物流",
+        "宅配",
+        "再配達"
+      ],
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "標準宅配便運送約款の一部を改正する告示",
+          "note": "附則に2027年4月1日施行を明記。",
+          "url": "https://www.mlit.go.jp/report/press/content/002051111.pdf",
+          "flag": "告示"
+        },
+        {
+          "author": "国土交通省",
+          "title": "多様な受取方法のガイドライン",
+          "note": "受取人の選択、受渡し、トラブル時の考え方。",
+          "url": "https://www.mlit.go.jp/seisakutokatsu/freight/re_delivery_reduce.html#section-3",
+          "flag": "ガイドライン"
+        }
+      ]
+    },
+    {
+      "id": "rail-policy",
+      "date": "2026-12-18",
+      "title": "北陸新幹線 整備に関する第3回小委員会",
+      "note": "小浜・京都ルートについて、着工5条件を踏まえた検討の会議資料を公表。着工決定や事業認可とは別。",
+      "url": "https://www.mlit.go.jp/policy/shingikai/s304_hokurikushinkansen01.html",
+      "state": "審議・資料公開",
+      "takeaway": {
+        "label": "審議",
+        "text": "小浜・京都ルートについて、着工5条件を踏まえた検討の会議資料を公表。着工決定や事業認可とは別。"
+      },
+      "labels": [
+        "鉄道",
+        "北陸新幹線",
+        "着工条件"
+      ],
+      "docs": []
     },
     {
       "id": "mlit",
@@ -375,37 +573,21 @@
       }
     },
     {
-      "id": "maritime-safety",
-      "date": "2026-12-18",
-      "title": "第112回 IMO海上安全委員会｜自動運航船の遠隔操船者",
-      "note": "12月14〜18日の会合が閉会。任意の自動運航船コードを実運用で検証するための経験蓄積・報告の枠組みを整理。遠隔操船者の新たな拘束力ある資格要件は確認されていない。",
-      "url": "https://www.mlit.go.jp/report/press/kaiji06_hh_000411.html",
-      "docs": [
-        {
-          "author": "国土交通省 海事局",
-          "title": "第112回 海上安全委員会の開催概要",
-          "note": "自動運航船の遠隔操船者に関する審議予定を掲載。会合結果は後日公表予定。",
-          "url": "https://www.mlit.go.jp/report/press/content/002049763.pdf",
-          "flag": "開催案内"
-        },
-        {
-          "author": "国際海事機関（IMO）",
-          "title": "MSC 112 閉会報告",
-          "note": "任意コードを検証する段階。新たな拘束力のある資格認定ではない。",
-          "url": "https://www.imo.org/en/mediacentre/secretarygeneral/pages/maritime%20safety%20committee%20(msc%20112)%20-%20closing%20remarks.aspx",
-          "flag": "閉会報告"
-        }
-      ],
+      "id": "mlit",
+      "date": "2026-12-16",
+      "title": "国土交通大臣がトヨタ東富士・Woven Cityを視察",
+      "state": "視察",
+      "note": "L2++の試乗やインフラ連携、Woven Cityでの取り組みを視察。制度変更や事業採択ではない。",
+      "url": "https://www.mlit.go.jp/page/kanbo01_hy_011298.html",
+      "docs": [],
       "labels": [
-        "自動運航船",
-        "海のモビリティ",
-        "遠隔操船",
-        "国際基準"
+        "自動運転",
+        "Woven City",
+        "L2++"
       ],
-      "state": "閉会・結果公表",
       "takeaway": {
-        "label": "閉会報告",
-        "text": "12月14〜18日の会合が閉会。任意の自動運航船コードを実運用で検証するための経験蓄積・報告の枠組みを整理。遠隔操船者の新たな拘束力ある資格要件は確認されていない。"
+        "label": "実証視察",
+        "text": "L2++の試乗やインフラ連携、Woven Cityでの取り組みを視察。制度変更や事業採択ではない。"
       }
     },
     {
@@ -432,6 +614,69 @@
       "takeaway": {
         "label": "投資想定",
         "text": "自動運転分野の官民投資を2040年度までに8.2兆円と想定。確定予算ではない。"
+      }
+    },
+    {
+      "id": "cao",
+      "date": "2026-12-08",
+      "title": "第3回 自動運転・モビリティ サブWG",
+      "note": "内閣府の12月8日会合（13:00〜14:45）。空のドローンの認証・通信、水上ドローンの通信拡充要望、道路のETCとの電波共用を扱う資料6本。議事録・この会合での決定は未確認。",
+      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_agenda.html",
+      "docs": [
+        {
+          "author": "内閣府事務局",
+          "title": "規制改革実施計画の進捗",
+          "note": "条件付きのレベル3.5飛行に関する9月の審査要領改定を報告。垂直離着陸型の操縦試験、衛星との直接通信、ロードマップの見直しは検討中。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_01.pdf",
+          "flag": "進捗報告"
+        },
+        {
+          "author": "日本産業用無人航空機工業会",
+          "title": "無人航空機の認証・通信に関する提案",
+          "note": "運航リスクに応じた第一種型式認証の証明方法や、ドローン通信の利用環境の見直しを要望。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_02.pdf",
+          "flag": "団体提案"
+        },
+        {
+          "author": "国土交通省 航空局",
+          "title": "無人航空機の安全認証",
+          "note": "レベル4飛行などに必要な認証の仕組みを説明。安全水準を保ち、運航条件に応じた証明方法の見直しを年度内の成案に向け検討。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_03.pdf",
+          "flag": "省庁説明"
+        },
+        {
+          "author": "日本水上ドローン協会",
+          "title": "携帯電波が届かない水域での通信",
+          "note": "港湾点検などを想定し、携帯圏外でも使える通信手段の拡充を要望。商用利用の解禁を示す資料ではない。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_04.pdf",
+          "flag": "団体提案"
+        },
+        {
+          "author": "総務省",
+          "title": "ドローン通信の現行制度と実験状況",
+          "note": "5.8GHz帯の実験制度とETCなどとの電波共用を説明。2026年11月末時点で特定実験試験局4局、通常の実験試験局0局（失効済みを除く）。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_05.pdf",
+          "flag": "運用実績"
+        },
+        {
+          "author": "国土交通省 道路局",
+          "title": "ETC・ETC2.0の利用と災害対応",
+          "note": "2026年8月、全国の高速道路でETCを1日約900万台が利用。ETC2.0の走行データは渋滞対策や災害時の通行状況の把握にも活用。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_06.pdf",
+          "flag": "省庁説明"
+        }
+      ],
+      "labels": [
+        "ドローン",
+        "水上ドローン",
+        "型式認証",
+        "通信",
+        "ETC"
+      ],
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "進捗報告",
+        "text": "ドローンの審査要領改定などを報告。今後の制度見直しは検討段階。"
       }
     },
     {
@@ -602,69 +847,6 @@
     },
     {
       "id": "cao",
-      "date": "2026-12-08",
-      "title": "第3回 自動運転・モビリティ サブWG",
-      "note": "内閣府の12月8日会合（13:00〜14:45）。空のドローンの認証・通信、水上ドローンの通信拡充要望、道路のETCとの電波共用を扱う資料6本。議事録・この会合での決定は未確認。",
-      "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_agenda.html",
-      "docs": [
-        {
-          "author": "内閣府事務局",
-          "title": "規制改革実施計画の進捗",
-          "note": "条件付きのレベル3.5飛行に関する9月の審査要領改定を報告。垂直離着陸型の操縦試験、衛星との直接通信、ロードマップの見直しは検討中。",
-          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_01.pdf",
-          "flag": "進捗報告"
-        },
-        {
-          "author": "日本産業用無人航空機工業会",
-          "title": "無人航空機の認証・通信に関する提案",
-          "note": "運航リスクに応じた第一種型式認証の証明方法や、ドローン通信の利用環境の見直しを要望。",
-          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_02.pdf",
-          "flag": "団体提案"
-        },
-        {
-          "author": "国土交通省 航空局",
-          "title": "無人航空機の安全認証",
-          "note": "レベル4飛行などに必要な認証の仕組みを説明。安全水準を保ち、運航条件に応じた証明方法の見直しを年度内の成案に向け検討。",
-          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_03.pdf",
-          "flag": "省庁説明"
-        },
-        {
-          "author": "日本水上ドローン協会",
-          "title": "携帯電波が届かない水域での通信",
-          "note": "港湾点検などを想定し、携帯圏外でも使える通信手段の拡充を要望。商用利用の解禁を示す資料ではない。",
-          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_04.pdf",
-          "flag": "団体提案"
-        },
-        {
-          "author": "総務省",
-          "title": "ドローン通信の現行制度と実験状況",
-          "note": "5.8GHz帯の実験制度とETCなどとの電波共用を説明。2026年11月末時点で特定実験試験局4局、通常の実験試験局0局（失効済みを除く）。",
-          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_05.pdf",
-          "flag": "運用実績"
-        },
-        {
-          "author": "国土交通省 道路局",
-          "title": "ETC・ETC2.0の利用と災害対応",
-          "note": "2026年8月、全国の高速道路でETCを1日約900万台が利用。ETC2.0の走行データは渋滞対策や災害時の通行状況の把握にも活用。",
-          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261208/mobility03_06.pdf",
-          "flag": "省庁説明"
-        }
-      ],
-      "labels": [
-        "ドローン",
-        "水上ドローン",
-        "型式認証",
-        "通信",
-        "ETC"
-      ],
-      "state": "資料掲載",
-      "takeaway": {
-        "label": "進捗報告",
-        "text": "ドローンの審査要領改定などを報告。今後の制度見直しは検討段階。"
-      }
-    },
-    {
-      "id": "cao",
       "date": "2026-12-03",
       "title": "第1回 自動運転・モビリティ サブWG",
       "note": "企業3社と静岡県の提出資料4本。提出資料は決定事項ではありません。",
@@ -799,209 +981,37 @@
       }
     },
     {
-      "id": "digital",
-      "date": "2026-05-20",
-      "title": "第16回 モビリティワーキンググループ",
-      "note": "総務省の通信信頼性モデル集、社会的ルールの進捗、ロードマップ2026案。",
-      "url": "https://www.digital.go.jp/councils/mobility-working-group/f2f10a04-15de-4a03-95d0-61224a443fb0",
-      "docs": [],
-      "labels": [
-        "レベル4通信",
-        "ロードマップ案"
-      ],
+      "id": "energy-security",
+      "date": "2026-11-27",
+      "title": "モビリティ・エネリンク構想｜基本方針の中間報告",
       "state": "資料掲載",
-      "takeaway": {
-        "label": "案を議論",
-        "text": "モビリティ・ロードマップ2026の案を審議。この会合は最終版の公表ではない。"
-      }
-    },
-    {
-      "id": "digital",
-      "date": "2026-03-24",
-      "title": "第15回 モビリティワーキンググループ",
-      "note": "会合資料と議事録を収録。",
-      "url": "https://www.digital.go.jp/councils/mobility-working-group/57849d08-38bd-4c73-be1d-7b38606a6ee0",
-      "docs": [
-        {
-          "author": "デジタル庁",
-          "title": "第15回 資料2",
-          "note": "個別資料の原本。会議ページに他資料・議事録。",
-          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/57849d08-38bd-4c73-be1d-7b38606a6ee0/1e166997/20260324_meeting_mobility-working-group15_outline_02.pdf",
-          "flag": "資料"
-        }
-      ],
-      "labels": [],
-      "state": "資料掲載",
-      "takeaway": {
-        "label": "検討",
-        "text": "モビリティ政策の論点を継続審議。結論ではなく、当時の検討過程。"
-      }
-    },
-    {
-      "id": "mlit",
-      "date": "2026-06-08",
-      "title": "第3回 自動運転社会実現本部",
-      "note": "道路・都市、L2++、交通空白、安全受容、物流など7施策を取りまとめ。",
-      "url": "https://www.mlit.go.jp/jidosha/content/002005395.pdf",
+      "note": "モビリティとインフラを核にエネルギーの生産・利用・供給を統合し、地域の公共交通・物流の継続性と災害対応を強化する中間報告。",
+      "url": "https://www.mlit.go.jp/policy/shingikai/sogo10_sg_000263.html",
       "docs": [
         {
           "author": "国土交通省",
-          "title": "第3回の議事概要",
-          "note": "当日の議題・議事を確認する。",
-          "url": "https://www.mlit.go.jp/jidosha/content/002005772.pdf",
-          "flag": "議事概要"
+          "title": "中間報告 概要",
+          "note": "交通・物流結節点の充電・蓄電、EMS、次世代エネルギー、平時の需給調整と災害時の輸送・給電を一体化する方向。",
+          "url": "https://www.mlit.go.jp/policy/shingikai/content/002048213.pdf",
+          "flag": "中間報告"
         },
         {
           "author": "国土交通省",
-          "title": "自動運転の社会実装に向けた7施策",
-          "note": "12月のアクションプランに先立つ、6月の取りまとめ。",
-          "url": "https://www.mlit.go.jp/jidosha/content/002005396.pdf#page=2",
-          "flag": "取りまとめ"
+          "title": "中間報告 本文",
+          "note": "地域交通・物流、大規模インフラ、地域エネルギー拠点の3類型を示し、国の支援方法や評価指標は今後の検討事項とする。",
+          "url": "https://www.mlit.go.jp/policy/shingikai/content/002048087.pdf",
+          "flag": "中間報告"
         }
       ],
       "labels": [
-        "省内横断"
-      ],
-      "state": "取りまとめ",
-      "takeaway": {
-        "label": "取りまとめ",
-        "text": "L2++の普及、道路・まちづくり、交通空白対策など、自動運転を進める7施策を取りまとめ。"
-      }
-    },
-    {
-      "id": "cities",
-      "date": "2026-02-25",
-      "title": "第1回 都市交通における自動運転技術の活用方策",
-      "note": "自動運転普及後の都市像、施策の方向性、社会実現本部の検討状況。",
-      "url": "https://www.mlit.go.jp/toshi/toshi_gairo_fr_000144.html",
-      "docs": [],
-      "labels": [
-        "まちづくり",
-        "会議資料"
-      ],
-      "state": "資料掲載",
-      "takeaway": {
-        "label": "検討開始",
-        "text": "都市交通に自動運転をどう取り入れるか、活用方策の検討を開始。導入地域の決定ではない。"
-      }
-    },
-    {
-      "id": "infra",
-      "date": null,
-      "title": "自動運転インフラ検討会｜開催一覧",
-      "note": "道路構造、路車協調、道路情報の収集・提供。配布資料と議事要旨の入口。",
-      "url": "https://www.mlit.go.jp/road/ir/ir-council/jido-infra/",
-      "docs": [],
-      "labels": [],
-      "state": "公式一覧",
-      "takeaway": {
-        "label": "公式資料",
-        "text": "自動運転を支える道路インフラに関する会議と資料への入口。"
-      }
-    },
-    {
-      "id": "its",
-      "date": null,
-      "title": "次世代ITS検討会｜開催一覧",
-      "note": "道路管理と民間の双方から自動運転時代の交通システムを設計。",
-      "url": "https://www.mlit.go.jp/road/ir/ir-council/jisedai_its/index.html",
-      "docs": [],
-      "labels": [],
-      "state": "公式一覧",
-      "takeaway": {
-        "label": "公式資料",
-        "text": "次世代ITSに関する会議と資料への入口。"
-      }
-    },
-    {
-      "id": "industry",
-      "date": "2025-06-09",
-      "title": "モビリティDX戦略 2025年更新",
-      "note": "SDV・モビリティサービス・データの3領域。日系SDV販売シェア3割は目標。",
-      "url": "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html",
-      "docs": [],
-      "labels": [
-        "3つの戦略領域",
-        "自動運転・SDV"
-      ],
-      "state": "資料掲載",
-      "takeaway": {
-        "label": "戦略更新",
-        "text": "モビリティDX戦略を更新。SDVの世界販売に占める日系シェア3割は目標。"
-      }
-    },
-    {
-      "id": "lifeline",
-      "date": null,
-      "title": "第2期 デジタルライフライン全国総合整備実現会議",
-      "note": "自動運転支援道など、先行取組を社会に広げるための基盤を整える。",
-      "url": "https://www.meti.go.jp/policy/mono_info_service/digital_architecture/lifeline.html",
-      "docs": [],
-      "labels": [],
-      "state": "公式一覧",
-      "takeaway": {
-        "label": "公式資料",
-        "text": "デジタルライフラインの実装を進める会議と資料への入口。"
-      }
-    },
-    {
-      "id": "safety",
-      "date": null,
-      "title": "警察庁｜自動運転の会議・制度資料",
-      "note": "調査検討委員会、交通ルールの意見交換会と、特定自動運行の許可制度の案内。",
-      "url": "https://www.npa.go.jp/bureau/traffic/selfdriving/",
-      "docs": [],
-      "labels": [],
-      "state": "公式一覧",
-      "takeaway": {
-        "label": "公式資料",
-        "text": "警察庁の自動運転に関する会議・制度資料への入口。"
-      }
-    },
-    {
-      "id": "walking-data",
-      "date": "2026-12-21",
-      "title": "歩行空間の移動支援データWG",
-      "state": "配布資料公開",
-      "note": "12月21日開催。自治体によるデータ整備と民間によるサービス開発をつなぐ今後の方向性を議論。神戸高専での段差・傾斜・幅員の現地調査など、既存の取組を報告した。資料の公表は制度決定ではない。",
-      "url": "https://www.mlit.go.jp/report/press/sogo23_hh_000198.html",
-      "docs": [
-        {
-          "author": "国土交通省",
-          "title": "資料1-1｜神戸高専での現地授業",
-          "note": "段差、傾斜、幅員の現地調査を教育機関と連携して実施。",
-          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051475.pdf",
-          "flag": "配布資料"
-        },
-        {
-          "author": "国土交通省",
-          "title": "資料1-2｜歩行空間DXアイデアソン",
-          "note": "歩行空間データを活用したサービス案を検討。",
-          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051476.pdf",
-          "flag": "配布資料"
-        },
-        {
-          "author": "国土交通省",
-          "title": "資料1-3｜その他の取組状況",
-          "note": "歩行空間データの整備と利活用に関する関連施策の進捗資料。",
-          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051477.pdf",
-          "flag": "配布資料"
-        },
-        {
-          "author": "国土交通省",
-          "title": "資料2｜移動支援サービスの今後の展望",
-          "note": "仕様・ガイドラインの整備状況と、自治体のデータ整備を民間サービスにつなぐ課題を整理。",
-          "url": "https://www.mlit.go.jp/sogoseisaku/soukou/content/002051478.pdf",
-          "flag": "配布資料"
-        }
-      ],
-      "labels": [
-        "バリアフリー",
-        "オープンデータ"
+        "エネルギー",
+        "蓄電・充電",
+        "水素",
+        "レジリエンス"
       ],
       "takeaway": {
-        "label": "議論・資料公開",
-        "text": "段差・傾斜・幅員などを整備し、利用者に合った経路案内につなげる。自治体での更新体制と民間での利活用が論点。"
+        "label": "中間報告",
+        "text": "交通結節点をエネルギー拠点として活用する政策方向が示された。補助金・交付金・規制緩和等の具体的措置は今後検討。"
       }
     },
     {
@@ -1022,22 +1032,22 @@
       }
     },
     {
-      "id": "mlit",
-      "date": "2026-12-16",
-      "title": "国土交通大臣がトヨタ東富士・Woven Cityを視察",
-      "state": "視察",
-      "note": "L2++の試乗やインフラ連携、Woven Cityでの取り組みを視察。制度変更や事業採択ではない。",
-      "url": "https://www.mlit.go.jp/page/kanbo01_hy_011298.html",
-      "docs": [],
-      "labels": [
-        "自動運転",
-        "Woven City",
-        "L2++"
-      ],
+      "id": "local-transport",
+      "date": "2026-10-16",
+      "title": "改正地域交通法が施行、相模原の計画を初認定",
+      "note": "スクールバス車両の空き時間を使う有償の公共ライドシェア計画を、改正法で全国初認定。計画認定は運行開始や効果の確認ではない。",
+      "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000554.html",
+      "state": "法施行・計画認定",
       "takeaway": {
-        "label": "実証視察",
-        "text": "L2++の試乗やインフラ連携、Woven Cityでの取り組みを視察。制度変更や事業採択ではない。"
-      }
+        "label": "施行・認定",
+        "text": "スクールバス車両の空き時間を使う有償の公共ライドシェア計画を、改正法で全国初認定。計画認定は運行開始や効果の確認ではない。"
+      },
+      "labels": [
+        "交通空白",
+        "公共ライドシェア",
+        "地域交通法"
+      ],
+      "docs": []
     },
     {
       "id": "digital",
@@ -1055,75 +1065,6 @@
         "label": "最終版公表",
         "text": "5月の作業部会で扱った案を経て、モビリティ・ロードマップ2026の最終版を公表。"
       }
-    },
-    {
-      "id": "logistics-policy",
-      "date": "2026-12-18",
-      "title": "宅配便の受取方法を選べるよう標準約款を改正",
-      "note": "置き配・宅配ボックス等を引渡し方法として整理。対面が原則で、別の方法は受取人が選ぶ。ガイドラインを公表し、改正標準約款は2027年4月1日施行。",
-      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001056.html",
-      "state": "告示・ガイドライン公表",
-      "takeaway": {
-        "label": "公表",
-        "text": "置き配・宅配ボックス等を引渡し方法として整理。対面が原則で、別の方法は受取人が選ぶ。ガイドラインを公表し、改正標準約款は2027年4月1日施行。"
-      },
-      "labels": [
-        "物流",
-        "宅配",
-        "再配達"
-      ],
-      "docs": [
-        {
-          "author": "国土交通省",
-          "title": "標準宅配便運送約款の一部を改正する告示",
-          "note": "附則に2027年4月1日施行を明記。",
-          "url": "https://www.mlit.go.jp/report/press/content/002051111.pdf",
-          "flag": "告示"
-        },
-        {
-          "author": "国土交通省",
-          "title": "多様な受取方法のガイドライン",
-          "note": "受取人の選択、受渡し、トラブル時の考え方。",
-          "url": "https://www.mlit.go.jp/seisakutokatsu/freight/re_delivery_reduce.html#section-3",
-          "flag": "ガイドライン"
-        }
-      ]
-    },
-    {
-      "id": "rail-policy",
-      "date": "2026-12-18",
-      "title": "北陸新幹線 整備に関する第3回小委員会",
-      "note": "小浜・京都ルートについて、着工5条件を踏まえた検討の会議資料を公表。着工決定や事業認可とは別。",
-      "url": "https://www.mlit.go.jp/policy/shingikai/s304_hokurikushinkansen01.html",
-      "state": "審議・資料公開",
-      "takeaway": {
-        "label": "審議",
-        "text": "小浜・京都ルートについて、着工5条件を踏まえた検討の会議資料を公表。着工決定や事業認可とは別。"
-      },
-      "labels": [
-        "鉄道",
-        "北陸新幹線",
-        "着工条件"
-      ],
-      "docs": []
-    },
-    {
-      "id": "local-transport",
-      "date": "2026-10-16",
-      "title": "改正地域交通法が施行、相模原の計画を初認定",
-      "note": "スクールバス車両の空き時間を使う有償の公共ライドシェア計画を、改正法で全国初認定。計画認定は運行開始や効果の確認ではない。",
-      "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000554.html",
-      "state": "法施行・計画認定",
-      "takeaway": {
-        "label": "施行・認定",
-        "text": "スクールバス車両の空き時間を使う有償の公共ライドシェア計画を、改正法で全国初認定。計画認定は運行開始や効果の確認ではない。"
-      },
-      "labels": [
-        "交通空白",
-        "公共ライドシェア",
-        "地域交通法"
-      ],
-      "docs": []
     },
     {
       "id": "cabinet-policy",
@@ -1162,29 +1103,52 @@
       "docs": []
     },
     {
-      "id": "local-transport",
-      "date": "2026-01-16",
-      "title": "第3次交通政策基本計画（2025〜30年度）",
-      "note": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。",
-      "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_fr_000106.html",
-      "state": "閣議決定",
-      "takeaway": {
-        "label": "方針決定",
-        "text": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。"
-      },
-      "labels": [
-        "交通政策基本計画",
-        "地域交通"
-      ],
+      "id": "mlit",
+      "date": "2026-06-08",
+      "title": "第3回 自動運転社会実現本部",
+      "note": "道路・都市、L2++、交通空白、安全受容、物流など7施策を取りまとめ。",
+      "url": "https://www.mlit.go.jp/jidosha/content/002005395.pdf",
       "docs": [
         {
           "author": "国土交通省",
-          "title": "第3次交通政策基本計画（2025〜30年度）",
-          "note": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。",
-          "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_fr_000106.html",
-          "flag": "方針決定"
+          "title": "第3回の議事概要",
+          "note": "当日の議題・議事を確認する。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002005772.pdf",
+          "flag": "議事概要"
+        },
+        {
+          "author": "国土交通省",
+          "title": "自動運転の社会実装に向けた7施策",
+          "note": "12月のアクションプランに先立つ、6月の取りまとめ。",
+          "url": "https://www.mlit.go.jp/jidosha/content/002005396.pdf#page=2",
+          "flag": "取りまとめ"
         }
-      ]
+      ],
+      "labels": [
+        "省内横断"
+      ],
+      "state": "取りまとめ",
+      "takeaway": {
+        "label": "取りまとめ",
+        "text": "L2++の普及、道路・まちづくり、交通空白対策など、自動運転を進める7施策を取りまとめ。"
+      }
+    },
+    {
+      "id": "digital",
+      "date": "2026-05-20",
+      "title": "第16回 モビリティワーキンググループ",
+      "note": "総務省の通信信頼性モデル集、社会的ルールの進捗、ロードマップ2026案。",
+      "url": "https://www.digital.go.jp/councils/mobility-working-group/f2f10a04-15de-4a03-95d0-61224a443fb0",
+      "docs": [],
+      "labels": [
+        "レベル4通信",
+        "ロードマップ案"
+      ],
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "案を議論",
+        "text": "モビリティ・ロードマップ2026の案を審議。この会合は最終版の公表ではない。"
+      }
     },
     {
       "id": "logistics-policy",
@@ -1212,29 +1176,141 @@
       ]
     },
     {
-      "id": "logistics-policy",
-      "date": "2026-12-22",
-      "title": "標準仕様パレットの推進分科会（第2回）",
-      "note": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。",
-      "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001054.html",
-      "state": "開催予定",
+      "id": "digital",
+      "date": "2026-03-24",
+      "title": "第15回 モビリティワーキンググループ",
+      "note": "会合資料と議事録を収録。",
+      "url": "https://www.digital.go.jp/councils/mobility-working-group/57849d08-38bd-4c73-be1d-7b38606a6ee0",
+      "docs": [
+        {
+          "author": "デジタル庁",
+          "title": "第15回 資料2",
+          "note": "個別資料の原本。会議ページに他資料・議事録。",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/57849d08-38bd-4c73-be1d-7b38606a6ee0/1e166997/20260324_meeting_mobility-working-group15_outline_02.pdf",
+          "flag": "資料"
+        }
+      ],
+      "labels": [],
+      "state": "資料掲載",
       "takeaway": {
-        "label": "予定",
-        "text": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。"
+        "label": "検討",
+        "text": "モビリティ政策の論点を継続審議。結論ではなく、当時の検討過程。"
+      }
+    },
+    {
+      "id": "cities",
+      "date": "2026-02-25",
+      "title": "第1回 都市交通における自動運転技術の活用方策",
+      "note": "自動運転普及後の都市像、施策の方向性、社会実現本部の検討状況。",
+      "url": "https://www.mlit.go.jp/toshi/toshi_gairo_fr_000144.html",
+      "docs": [],
+      "labels": [
+        "まちづくり",
+        "会議資料"
+      ],
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "検討開始",
+        "text": "都市交通に自動運転をどう取り入れるか、活用方策の検討を開始。導入地域の決定ではない。"
+      }
+    },
+    {
+      "id": "local-transport",
+      "date": "2026-01-16",
+      "title": "第3次交通政策基本計画（2025〜30年度）",
+      "note": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。",
+      "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_fr_000106.html",
+      "state": "閣議決定",
+      "takeaway": {
+        "label": "方針決定",
+        "text": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。"
       },
       "labels": [
-        "物流",
-        "標準化"
+        "交通政策基本計画",
+        "地域交通"
       ],
       "docs": [
         {
           "author": "国土交通省",
-          "title": "標準仕様パレットの推進分科会（第2回）",
-          "note": "12月18日公表。12月22日に、物流で使う荷台の標準化と普及に向けた方策を議論予定。決定事項ではない。",
-          "url": "https://www.mlit.go.jp/report/press/tokatsu01_hh_001054.html",
-          "flag": "予定"
+          "title": "第3次交通政策基本計画（2025〜30年度）",
+          "note": "政府全体の交通施策を定める基本計画を閣議決定。個別地域の運行開始を決めたものではない。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_fr_000106.html",
+          "flag": "方針決定"
         }
       ]
+    },
+    {
+      "id": "industry",
+      "date": "2025-06-09",
+      "title": "モビリティDX戦略 2025年更新",
+      "note": "SDV・モビリティサービス・データの3領域。日系SDV販売シェア3割は目標。",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/index.html",
+      "docs": [],
+      "labels": [
+        "3つの戦略領域",
+        "自動運転・SDV"
+      ],
+      "state": "資料掲載",
+      "takeaway": {
+        "label": "戦略更新",
+        "text": "モビリティDX戦略を更新。SDVの世界販売に占める日系シェア3割は目標。"
+      }
+    },
+    {
+      "id": "infra",
+      "date": null,
+      "title": "自動運転インフラ検討会｜開催一覧",
+      "note": "道路構造、路車協調、道路情報の収集・提供。配布資料と議事要旨の入口。",
+      "url": "https://www.mlit.go.jp/road/ir/ir-council/jido-infra/",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "自動運転を支える道路インフラに関する会議と資料への入口。"
+      }
+    },
+    {
+      "id": "its",
+      "date": null,
+      "title": "次世代ITS検討会｜開催一覧",
+      "note": "道路管理と民間の双方から自動運転時代の交通システムを設計。",
+      "url": "https://www.mlit.go.jp/road/ir/ir-council/jisedai_its/index.html",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "次世代ITSに関する会議と資料への入口。"
+      }
+    },
+    {
+      "id": "lifeline",
+      "date": null,
+      "title": "第2期 デジタルライフライン全国総合整備実現会議",
+      "note": "自動運転支援道など、先行取組を社会に広げるための基盤を整える。",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/digital_architecture/lifeline.html",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "デジタルライフラインの実装を進める会議と資料への入口。"
+      }
+    },
+    {
+      "id": "safety",
+      "date": null,
+      "title": "警察庁｜自動運転の会議・制度資料",
+      "note": "調査検討委員会、交通ルールの意見交換会と、特定自動運行の許可制度の案内。",
+      "url": "https://www.npa.go.jp/bureau/traffic/selfdriving/",
+      "docs": [],
+      "labels": [],
+      "state": "公式一覧",
+      "takeaway": {
+        "label": "公式資料",
+        "text": "警察庁の自動運転に関する会議・制度資料への入口。"
+      }
     }
   ],
   "photos": [
