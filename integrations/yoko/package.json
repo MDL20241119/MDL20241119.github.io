@@ -8,6 +8,6 @@
     "test:connected-ui": "node tests/connected-ui.cjs"
   },
   "devDependencies": {
-    "jsdom": "26.1.0"
+    "jsdom": "31.3.0"
   }
 }
