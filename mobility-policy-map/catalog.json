@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T22:06:29.172Z",
+  "checkedAt": "2026-12-23T22:16:14.538Z",
   "groups": [
     {
       "id": "cao-committee",
@@ -191,18 +191,47 @@
       "id": "local-transport",
       "date": "2026-12-23",
       "title": "第7回 交通空白解消本部｜集中対策期間後と自動運転への移行",
-      "state": "開催予定",
-      "note": "12月23日11:30～12:00。2025～2027年度の集中対策期間後を見据えた方向性を議論予定。会議資料と議事要旨は後日公開予定。",
-      "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000562.html",
-      "docs": [],
+      "state": "資料公開",
+      "note": "12月23日開催。集中対策期間後を見据えた方向性の資料を公表。2027年夏頃の取組方針2027策定、地域輸送資源の共用・自治体と事業者の基盤強化・自動運転実装加速を提示。2030年度の自動運転車両1万台（L2++含む）は目標。資料公開時点で議事要旨は未掲載。",
+      "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_tk_000264.html",
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "集中対策期間の先も見据えた基本的な取組の方向性",
+          "note": "p.2 ロードマップ、p.6 地域コーディネーター（トヨタ自動車等）の例示と支援方針、p.7 岡山県笠岡市の岡山トヨタによる伴走。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/content/002052128.pdf",
+          "flag": "方向性"
+        },
+        {
+          "author": "国土交通省",
+          "title": "持続可能な地域公共交通の実現に向けた体制づくり 第1回認定市町村一覧",
+          "note": "第1回認定市町村の一覧。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/content/002052050.pdf",
+          "flag": "認定一覧"
+        },
+        {
+          "author": "国土交通省",
+          "title": "持続可能な地域公共交通の実現に向けた体制づくりの認定制度に係るガイドライン v1.0",
+          "note": "認定制度のガイドライン。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/content/002052158.pdf",
+          "flag": "ガイドライン"
+        },
+        {
+          "author": "国土交通省",
+          "title": "第7回交通空白解消本部 議事次第",
+          "note": "開催日、配布資料を確認。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/content/002052157.pdf",
+          "flag": "資料"
+        }
+      ],
       "labels": [
         "交通空白",
         "地域交通",
         "自動運転"
       ],
       "takeaway": {
-        "label": "開催予定",
-        "text": "集中対策期間後の考え方を議論する段階。新制度・予算の決定ではなく、会議資料の公開を待つ。"
+        "label": "方向性・目標",
+        "text": "地域のコーディネーターとしてトヨタ販売店網などを例示。連携促進団体の活用・立ち上げに係る財政支援と自治体とのマッチング支援を進める方向。補助額・採択・制度適用の確約ではない。"
       }
     },
     {
