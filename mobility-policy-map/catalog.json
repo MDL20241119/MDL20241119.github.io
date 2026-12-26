@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T22:22:03.130Z",
+  "checkedAt": "2026-12-26T22:34:56.044Z",
   "groups": [
     {
       "id": "cao-committee",
@@ -187,6 +187,92 @@
     }
   ],
   "meetings": [
+    {
+      "id": "vehicle-safety",
+      "date": "2026-12-25",
+      "title": "自動運転システム国際基準の国内導入｜保安基準改正",
+      "state": "公布・12/27施行",
+      "note": "12月25日公布。レベル4を含むシステムの車両安全性、メーカー管理体制、市場投入後の監視等を国内基準へ導入。12月27日施行。運転席のない車両向けの運転操作前提基準見直しは2027年1月30日施行。",
+      "url": "https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html",
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "自動運転システム国際基準の国内導入",
+          "note": "公布・施行日と技術要件。",
+          "url": "https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html",
+          "flag": "公布・施行"
+        }
+      ],
+      "labels": [
+        "自動運転",
+        "車両安全",
+        "国際基準",
+        "レベル4"
+      ],
+      "takeaway": {
+        "label": "車両基準の施行",
+        "text": "車両の安全基準・認証の前提を整備。個別サービスの運行許可を自動的に得るものではない。"
+      }
+    },
+    {
+      "id": "growth-strategy",
+      "date": "2026-12-25",
+      "title": "日本成長戦略実行計画｜閣議決定",
+      "state": "閣議決定",
+      "note": "12月25日、日本成長戦略実行計画を閣議決定。17の戦略分野で官民連携投資を進める方針。自動運転技術は12月8日ロードマップの対象。",
+      "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/index.html",
+      "docs": [
+        {
+          "author": "内閣官房",
+          "title": "第3回 日本成長戦略本部",
+          "note": "12月25日の議事次第と実行計画案等。",
+          "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/honbu/dai3/gijishidai.html",
+          "flag": "会議資料"
+        }
+      ],
+      "labels": [
+        "成長戦略",
+        "官民投資",
+        "自動運転"
+      ],
+      "takeaway": {
+        "label": "政策決定",
+        "text": "投資や事業化を進める政策決定。個別自治体・企業への予算配分や補助金採択とは区別する。"
+      }
+    },
+    {
+      "id": "local-transport",
+      "date": "2026-12-24",
+      "title": "第3回 新時代の幹線公共交通ネットワークのあり方に関する検討会",
+      "state": "開催案内・資料待ち",
+      "note": "12月21日、12月24日開催を公表。関係事業者へのヒアリング等を予定。会議資料・議事概要は国交省で後日公開予定。第3回資料・結論は未確認。",
+      "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000561.html",
+      "docs": [
+        {
+          "author": "国土交通省",
+          "title": "第3回開催案内",
+          "note": "開催日時と予定議題。",
+          "url": "https://www.mlit.go.jp/report/press/sogo12_hh_000561.html",
+          "flag": "開催案内"
+        },
+        {
+          "author": "国土交通省",
+          "title": "検討会資料掲載ページ",
+          "note": "公開資料を確認する公式一覧。",
+          "url": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_tk_000279.html",
+          "flag": "資料掲載先"
+        }
+      ],
+      "labels": [
+        "幹線公共交通",
+        "鉄道",
+        "長期交通政策"
+      ],
+      "takeaway": {
+        "label": "継続検討",
+        "text": "幹線交通ネットワークの将来像の議論。検討結果や採択された方針ではない。"
+      }
+    },
     {
       "id": "logistics-policy",
       "date": "2026-12-24",
