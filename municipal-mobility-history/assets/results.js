@@ -543,6 +543,6 @@
   document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.matches?.('[data-topic-button]')){e.preventDefault();e.target.click();}});
   window.MOBILITY_RESULTS={adoptionProfiles,discoveryIndex,kindCounts,recordKind,observationDetail,groupCatalog,catalogSource,filterCatalog,catalog,catalogDetail,catalogKinds,shell,mount,mountTeasers,numberMarkup,resultFigures,releaseUrl,validateData,index,searchState,map,topicCodes,classificationTags,filter,hash,content,canonicalRoute,sortProjects,cache};
   (document.querySelectorAll?.('[data-deep-count]')||[]).forEach(el=>{el.textContent='取組を探す';});
-  (document.querySelectorAll?.('[data-results-asof]')||[]).forEach(el=>{el.textContent='調査基準日 '+asOf()+' ／ 収録事例と公開資料';});
+  (document.querySelectorAll?.('[data-results-asof]')||[]).forEach(el=>{el.textContent='調査基準日 '+asOf()+(summary?.observation_review_date?' ／ 地域評価・資料結果の追補 '+summary.observation_review_date:'')+' ／ 収録事例と公開資料';});
   if(standalone){if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('hashchange',render);window.addEventListener('popstate',render);let timer;window.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(saveScroll,140);},{passive:true});render();}
 })();
