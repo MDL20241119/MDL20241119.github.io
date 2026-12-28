@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T22:08:32.439Z",
+  "checkedAt": "2026-12-28T22:04:30.000Z",
   "groups": [
     {
       "id": "cao-committee",
@@ -122,6 +122,14 @@
       "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/index.html"
     },
     {
+      "id": "regional-future-strategy",
+      "agency": "内閣官房",
+      "name": "地域未来戦略本部",
+      "lane": "司令塔・計画",
+      "role": "地域産業の計画と投資・人材育成等の支援方針（公式合同会議資料へのリンク）",
+      "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224agenda.html"
+    },
+    {
       "id": "maritime-safety",
       "agency": "国土交通省",
       "name": "自動運航船・国際海事安全",
@@ -233,25 +241,80 @@
       "date": "2026-12-25",
       "title": "日本成長戦略実行計画｜閣議決定",
       "state": "閣議決定",
-      "note": "12月25日、日本成長戦略実行計画を閣議決定。17の戦略分野で官民連携投資を進める方針。自動運転技術は12月8日ロードマップの対象。",
-      "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/index.html",
+      "note": "12月25日に日本成長戦略実行計画を閣議決定。担当大臣談話では、17の戦略分野における概ね5年間の官民投資想定を約160兆円と示した。個別の自動運転技術の投資額・制度は、12月8日官民投資ロードマップの別記録から確認する。12月25日最終本文の直リンクは再確認待ち。",
+      "url": "https://www5.cao.go.jp/keizai1/danwa/261225_yosandanwa.pdf",
       "docs": [
         {
-          "author": "内閣官房",
-          "title": "第3回 日本成長戦略本部",
-          "note": "12月25日の議事次第と実行計画案等。",
-          "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/honbu/dai3/gijishidai.html",
-          "flag": "会議資料"
+          "author": "内閣府",
+          "title": "城内担当大臣談話（12月25日）",
+          "note": "2件の閣議決定と令和9年度予算政府案。集中投資期間の17戦略分野の官民投資想定約160兆円を確認。",
+          "url": "https://www5.cao.go.jp/keizai1/danwa/261225_yosandanwa.pdf",
+          "flag": "大臣談話"
+        },
+        {
+          "author": "内閣府",
+          "title": "12月24日 合同会議（実行計画案）",
+          "note": "経済財政諮問会議と日本成長戦略会議の合同会議資料。前日の案であり、閣議決定本文とは区別。",
+          "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224agenda.html",
+          "flag": "決定前の資料"
         }
       ],
       "labels": [
         "成長戦略",
         "官民投資",
-        "自動運転"
+        "自動運転",
+        "L2++",
+        "レベル4",
+        "地域未来戦略"
       ],
       "takeaway": {
-        "label": "政策決定",
-        "text": "投資や事業化を進める政策決定。個別自治体・企業への予算配分や補助金採択とは区別する。"
+        "label": "官民投資想定と予算成立・採択は別",
+        "text": "約160兆円は17戦略分野全体における概ね5年間の官民投資想定。自動運転だけの金額ではなく、国費・予算成立・個別事業採択を意味しない。"
+      }
+    },
+    {
+      "id": "regional-future-strategy",
+      "date": "2026-12-25",
+      "title": "地域未来戦略実現フレーム｜閣議決定",
+      "state": "閣議決定",
+      "note": "12月25日に地域未来戦略実現フレームを閣議決定。12月24日の公表案は、戦略産業クラスター計画、地域産業クラスター計画、地場産業成長プランの3類型に沿って支援を整理。案では令和9年度国費約1.2兆円、うち地域未来特別枠約1兆円、同枠の令和9～13年度国費見込み5兆円以上。別途、令和8・9年度の地方財政計画に地域未来基金費1兆円。閣議決定本文の直リンクは再確認待ち。",
+      "url": "https://www5.cao.go.jp/keizai1/danwa/261225_yosandanwa.pdf",
+      "docs": [
+        {
+          "author": "内閣府",
+          "title": "城内担当大臣談話（12月25日）",
+          "note": "地域未来戦略実現フレームの閣議決定日を確認。以下の12月24日資料は決定前の案。",
+          "url": "https://www5.cao.go.jp/keizai1/danwa/261225_yosandanwa.pdf",
+          "flag": "大臣談話"
+        },
+        {
+          "author": "内閣府",
+          "title": "地域未来戦略実現フレーム（案・12月24日）",
+          "note": "3類型の計画を基に、複数年度の支援方向と規模を整理した決定前の原案。",
+          "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_08.pdf",
+          "flag": "決定前の案"
+        },
+        {
+          "author": "内閣府",
+          "title": "地域未来戦略実現フレーム（案・概要）",
+          "note": "令和9年度の国費総額と特別枠の内訳、別途の地方財政措置、産業関連インフラ等を整理した決定前の原案。",
+          "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_09.pdf",
+          "flag": "決定前の案"
+        }
+      ],
+      "labels": [
+        "地域未来戦略",
+        "地域交通",
+        "産業クラスター",
+        "地場産業",
+        "地域未来交付金",
+        "人材育成",
+        "自治体",
+        "官民投資"
+      ],
+      "takeaway": {
+        "label": "国費・地方財政措置・個別の採択は別",
+        "text": "前日の案では特別枠は令和9年度国費計約1.2兆円に含まれ、地方財政基金費は別。モビリティ関連の支援適格性や採択は各制度・計画・公募条件で確認する。"
       }
     },
     {
