@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T22:04:30.000Z",
+  "checkedAt": "2026-12-29T22:21:01.538Z",
   "groups": [
     {
       "id": "cao-committee",
@@ -1115,7 +1115,7 @@
       "id": "cao",
       "date": "2026-12-03",
       "title": "第1回 自動運転・モビリティ サブWG",
-      "note": "企業3社と静岡県の提出資料4本。提出資料は決定事項ではありません。",
+      "note": "企業3社と静岡県の提出資料4本。提出資料は決定事項ではありません。 未回答質問への書面回答も掲載。",
       "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_agenda.html",
       "docs": [
         {
@@ -1145,6 +1145,13 @@
           "note": "いすゞ自動車の提出資料。",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_04.pdf",
           "flag": "資料"
+        },
+        {
+          "author": "内閣府（関係省庁・自治体・事業者の回答）",
+          "title": "未回答質問に対する書面回答",
+          "note": "静岡県はSPCによる車両調達への支援制度検討を要望。経産省は2027年度を目途とする先行13地域などを説明。事業者の商用化目標や通信・安全評価等の課題も収録。回答・要望は制度決定ではない。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_ref01.pdf",
+          "flag": "後日回答"
         }
       ],
       "labels": [
