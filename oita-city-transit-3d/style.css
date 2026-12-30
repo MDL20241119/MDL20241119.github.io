@@ -37,3 +37,14 @@
 #fullscreenShell .time-axis{margin-top:3px;height:25px}#fullscreenShell .age-band{top:10px}#fullscreenShell .player p{font-size:10px;line-height:1.25;margin-top:3px}#fullscreenShell .ticks{font-size:10px}
 @media(max-width:850px){#fullscreenShell .top{grid-template-columns:1fr;justify-items:stretch;gap:2px;padding:3px 8px}#fullscreenShell .top .dates{grid-column:1;justify-content:center;justify-self:center;gap:2px 5px}#fullscreenShell .top nav button{min-height:40px}#fullscreenShell .tools,#fullscreenShell:has(.detail-panel:not([hidden])) .tools{display:flex;left:8px;right:auto;bottom:18px;gap:0}#fullscreenShell .fullscreen-toggle{bottom:18px}#fullscreenShell .map-stage[data-focus-panel=numbers] .map-legend{display:none}#fullscreenShell .map-stage[data-focus-panel=areas] .map-nav{right:8px;width:auto}}
 @media(max-height:500px) and (orientation:landscape){#fullscreenShell .top{grid-template-columns:auto 1fr}#fullscreenShell .top .dates{grid-column:auto}}
+
+/* B比較: 時刻だけ明瞭化。既存UI・配色を維持。 */
+.playrow #clock{font-size:32px;min-width:90px}#placeLabelToggle[aria-pressed=true]{color:#ffe1a3;border-color:#c8ad71}
+@media(max-width:850px){.playrow #clock{font-size:23px;min-width:54px}.view-options{max-width:calc(100% - 64px)}}
+@media(max-width:360px){.playrow #clock{font-size:20px;min-width:49px}.view-options button,.view-options select{min-height:36px;padding:3px 5px}.view-options>span{font-size:8px}}
+
+.compact-legend{display:none}@media(max-width:850px){.compact-legend{display:flex;gap:7px;margin-top:4px;flex-wrap:wrap;font-size:10px;color:#e1e7e4}.compact-legend span{display:inline-flex;align-items:center;gap:3px}.compact-legend i{display:inline-block;width:15px;height:4px;border-radius:2px}.map-kpi p{margin-top:4px}}
+
+/* Active must be dark on light; controls retain ≥44px touch target. */
+#placeLabelToggle{min-height:44px}
+#placeLabelToggle[aria-pressed=true]{color:#162a35;background:#f3f1e9;border-color:#c8ad71}
