@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T22:21:01.538Z",
+  "checkedAt": "2026-12-30T22:37:23.658Z",
   "groups": [
     {
       "id": "cao-committee",
@@ -257,6 +257,13 @@
           "note": "経済財政諮問会議と日本成長戦略会議の合同会議資料。前日の案であり、閣議決定本文とは区別。",
           "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224agenda.html",
           "flag": "決定前の資料"
+        },
+        {
+          "author": "内閣官房",
+          "title": "日本成長戦略実行計画（12月25日閣議決定本文）",
+          "note": "17の戦略分野・62の主要製品技術、今後おおむね5年間の集中投資期間を整理。官民投資想定と実際の投資・確定予算は区別する。",
+          "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs_plan2026.pdf",
+          "flag": "閣議決定本文"
         }
       ],
       "labels": [
@@ -300,6 +307,13 @@
           "note": "令和9年度の国費総額と特別枠の内訳、別途の地方財政措置、産業関連インフラ等を整理した決定前の原案。",
           "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_09.pdf",
           "flag": "決定前の案"
+        },
+        {
+          "author": "内閣官房",
+          "title": "地域未来戦略実現フレーム（12月25日閣議決定本文）",
+          "note": "3類型の計画と令和9年度約1.2兆円、令和9〜13年度の特別枠5兆円以上の所要額見込み。企業・自治体の個別事業に交付が確定したものではない。",
+          "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/pdf/20261225_honbun.pdf",
+          "flag": "閣議決定本文"
         }
       ],
       "labels": [
@@ -1077,6 +1091,13 @@
           "note": "提出者・省庁の回答。政策の決定事項ではない。",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_ref05.pdf",
           "flag": "質疑回答"
+        },
+        {
+          "author": "内閣府",
+          "title": "第2回議事録（12月7日開催）",
+          "note": "ヒアリングと意見交換の記録。政府の対応決定ではない。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261207/mobility02_minutes.pdf",
+          "flag": "議事録"
         }
       ],
       "labels": [
@@ -1152,6 +1173,13 @@
           "note": "静岡県はSPCによる車両調達への支援制度検討を要望。経産省は2027年度を目途とする先行13地域などを説明。事業者の商用化目標や通信・安全評価等の課題も収録。回答・要望は制度決定ではない。",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_ref01.pdf",
           "flag": "後日回答"
+        },
+        {
+          "author": "内閣府",
+          "title": "第1回議事録（12月3日開催）",
+          "note": "自動運転の推進に関する各取組のヒアリング・意見交換の記録。制度決定と区別する。",
+          "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_05mobility/261203/mobility01_minutes.pdf",
+          "flag": "議事録"
         }
       ],
       "labels": [
