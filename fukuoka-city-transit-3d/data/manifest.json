@@ -1,0 +1,102 @@
+{
+ "version": "2026-12-31-icons-v1",
+ "exportedAt": "2026-12-30T23:00:23.337238+00:00",
+ "meta": {
+  "ready": true,
+  "updatedAt": "2026-12-30T16:25:07.693Z",
+  "feeds": [
+   {
+    "id": "subway",
+    "name": "福岡市地下鉄（公式時刻表Excel・CC BY）",
+    "version": "2026-12-30 転記",
+    "start": "",
+    "end": "",
+    "routes": 3,
+    "trips": 2640
+   },
+   {
+    "id": "jr",
+    "name": "JR九州（公式駅別時刻表の転記）",
+    "version": "2026-12-30 転記",
+    "start": "",
+    "end": "",
+    "routes": 5,
+    "trips": 1034
+   },
+   {
+    "id": "nishitetsu",
+    "name": "西鉄電車（公式駅別時刻表の転記）",
+    "version": "2026-12-30 転記",
+    "start": "",
+    "end": "",
+    "routes": 3,
+    "trips": 1446
+   },
+   {
+    "id": "bus",
+    "name": "西鉄バス（公式バス停時刻表の転記）",
+    "version": "2026-12-31 転記",
+    "start": "",
+    "end": "",
+    "routes": 186,
+    "trips": 79754
+   }
+  ],
+  "buildings": 24126,
+  "error": null
+ },
+ "parts": [
+  {
+   "file": "core.json.gz.b64",
+   "keys": [
+    "v",
+    "operators",
+    "stops",
+    "services"
+   ],
+   "bytes": 54038
+  },
+  {
+   "file": "routes.json.gz.b64",
+   "keys": [
+    "routes"
+   ],
+   "bytes": 363708
+  },
+  {
+   "file": "shapes.json.gz.b64",
+   "keys": [
+    "shapes"
+   ],
+   "bytes": 298448
+  },
+  {
+   "file": "trips-1.json.gz.b64",
+   "keys": [
+    "trips"
+   ],
+   "bytes": 1114361
+  },
+  {
+   "file": "trips-2.json.gz.b64",
+   "keys": [
+    "trips"
+   ],
+   "bytes": 932479
+  },
+  {
+   "file": "geo-buildings.json.gz.b64",
+   "keys": [
+    "geo"
+   ],
+   "bytes": 1169505
+  },
+  {
+   "file": "geo-base.json.gz.b64",
+   "keys": [
+    "geo"
+   ],
+   "bytes": 516054
+  }
+ ]
+}
