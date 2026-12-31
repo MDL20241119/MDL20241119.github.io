@@ -32,7 +32,29 @@
 .fp-route-legend{display:flex;flex-wrap:wrap;gap:8px;color:#334155;font-size:11px}
 .fp-route-legend i{font-style:normal;white-space:nowrap}
 .fp-route-legend i:before{display:inline-block;content:'';width:12px;height:4px;border-radius:5px;background:var(--c);vertical-align:middle;margin-right:3px}
-.fp-fallback nav{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:7px;z-index:20}
-.fp-fallback nav button{width:44px;height:44px;border-radius:50%;background:white;box-shadow:0 3px 16px #17255422;border:0;font:700 14px system-ui}
+.fp-fallback>nav:not(.fp-shortcuts){position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:7px;z-index:20}
+.fp-fallback>nav:not(.fp-shortcuts) button{width:44px;height:44px;border-radius:50%;background:white;box-shadow:0 3px 16px #17255422;border:0;font:700 14px system-ui}
 .fp-fallback-source{position:absolute;bottom:10px;left:9px;right:9px;z-index:19;background:#ffffffd9;border-radius:9px;padding:5px 8px;font-size:10px;color:#475569;max-width:600px}
 .fp-fallback .fp-map-legend{top:110px}
+/* Flow color vocabulary: independent from the original transit controls. */
+.fp-map-legend{display:grid;grid-template-columns:auto auto;gap:3px 8px;min-height:43px;align-items:center;background:#17212cf5;color:#fdecc0;border:1px solid #495461;box-shadow:0 3px 16px #0006;font-weight:600;line-height:1.2}
+.fp-legend-title{grid-column:1/-1}
+.fp-gradient{font-size:9px;color:#fff5ce;background:linear-gradient(90deg,#774320,#ff851d,#ffc965);border-radius:5px;min-width:56px;text-align:center;padding:1px}
+.fp-legend-unit{font-size:9px;color:#d4dde6}
+.fp-rail{color:#9a4509!important;border:1px solid #f0b76f}
+.fp-status{color:#98430a}
+.fp-panel button,.fp-panel select{color:#754217;background:#fff8e8;border-color:#e5c6a1}
+.fp-panel button[aria-pressed=true]{background:#a8460b;color:white}
+.fp-toggle input{accent-color:#a8460b}
+.fp-detail a{color:#94420c}
+.fp-fallback{background:#161e28}
+.fp-fallback>header{background:#17212cf5;color:#f6f8fb;box-shadow:0 5px 20px #0005}
+.fp-fallback>header>span,.fp-route-legend{color:#b5c2d1}
+.fp-fallback-source{background:#17212cdd;color:#c7d2de}
+@media(max-width:767px){.fp-map-legend{min-height:43px}}
+.fp-shortcuts{display:flex;position:absolute;z-index:19;right:12px;top:112px;gap:4px;background:#17212cdd;border:1px solid #495461;border-radius:12px;padding:3px;box-shadow:0 3px 12px #0004}
+.fp-shortcuts[hidden]{display:none!important}
+.fp-shortcuts button{padding:3px 8px;min-height:44px;min-width:44px;border-radius:7px;background:#273442;color:#f5e6bf;font:600 12px system-ui,sans-serif;border:0}
+.fp-shortcuts button:focus-visible{outline:2px solid #fcd34d;outline-offset:1px}
+.fp-fallback>.fp-shortcuts{top:158px;right:12px;left:auto;width:auto}
+@media(max-width:767px){.fp-shortcuts{top:calc(env(safe-area-inset-top) + 129px)}}
